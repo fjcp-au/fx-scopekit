@@ -6,7 +6,7 @@
 # server fails in the sandbox).
 #
 # Swift 6 language mode, as the package's tools version gives it.
-# MacsSharedCore is emitted as a module first, for the targets that import it.
+# FXLog (no dependencies) and MacsSharedCore are emitted as modules first, for the targets that import them.
 # MicroProtocol is emitted as a module too, for EditorCore.
 # MamaProtocol likewise, for MacroHarness (`MailRecipients`).
 # MacsShared itself (it needs swift-markdown) is left to isoscope's Xcode build.
@@ -42,6 +42,10 @@ targets=("$@")
 # MacsSharedCore, as a module the others import.
 swiftc -emit-module -parse-as-library $common -module-name MacsSharedCore \
   -emit-module-path $emitted/MacsSharedCore.swiftmodule $sources[MacsSharedCore]/**/*.swift
+
+# FXLog, as a module MicroProtocol and MacroHarness import.
+swiftc -emit-module -parse-as-library $common -module-name FXLog \
+  -emit-module-path $emitted/FXLog.swiftmodule $sources[FXLog]/**/*.swift
 
 # MicroProtocol, as a module EditorCore imports.
 swiftc -emit-module -parse-as-library $common -module-name MicroProtocol \
