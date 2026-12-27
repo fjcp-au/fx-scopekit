@@ -1,0 +1,38 @@
+{"link":"agent-json","note":"a folder agent's agent.json","wire":{"format":"fx-agent","version":1,"stamp":"2026-11-27-103000+0800","name":"engineer","role":"coding","starter":"felix","started":"2026-11-27 10:30:00+08:00"}}
+{"link":"agent-json","note":"a file agent's: about is the file beside the package","wire":{"format":"fx-agent","version":1,"stamp":"2026-11-27-110500+0800","starter":"felix","started":"2026-11-27 11:05:00+08:00","about":"README.md"}}
+{"link":"agent-json","note":"a key a newer build added is kept","wire":{"format":"fx-agent","version":1,"stamp":"2026-11-27-120000+0800","name":"later","future":{"a":1}}}
+{"link":"meta","note":"conversation/meta.json of a file agent (home is no longer written)","wire":{"format":"mica-conversation-meta","version":2,"stamp":"2026-11-27-110500+0800","core":"claude","kind":"editor","file_id":{"device":16777234,"inode":9137},"root":"/Users/me/Development/fx-agents/_common/fx-microprotocol","last-active":"2026-11-27T11:20:00+08:00","cwd":"."}}
+{"link":"meta","note":"a meta.json written before the packages: no stamp (it is in the folder's name), a home; every key is kept","wire":{"format":"mica-conversation-meta","version":2,"core":"claude","last-active":"2026-11-27T10:00:00+08:00","cwd":"docs","home":"tools/fx-x"}}
+{"link":"meta","note":"a kind a newer build wrote reads as none and the stamp is still read","wire":{"format":"mica-conversation-meta","version":2,"stamp":"2026-11-27-130000+0800","kind":"diff","starred":"yes"}}
+{"link":"lock","note":"mica.lock with host","wire":{"format":"mica-conversation-lock","version":1,"pid":4242,"started":"2026-11-27T11:05:00+08:00","host":"example-mac"}}
+{"link":"lock","note":"mica.lock from a build before host","wire":{"format":"mica-conversation-lock","version":1,"pid":4242,"started":"2026-11-27T11:05:00+08:00"}}
+{"link":"rescan","dir":"up","wire":{"type":"rescan","location":"ms","req":"r7"}}
+{"link":"rescan","dir":"down","wire":{"type":"rescanned","location":"ms","req":"r7","agents":14,"notices":2}}
+{"link":"summary","note":"a session summary's added fields: a lost file agent","wire":{"starter":"felix","package":"docs/notes.md.agent","lost":true}}
+{"link":"summary","note":"a copy","wire":{"starter":"felix","package":"copies/engineer.agent","copy":true}}
+{"link":"summary","note":"the loser of a name clash","wire":{"starter":"felix","package":"old/engineer.agent","clash":true}}
+{"link":"summary","note":"a fallback placement: the agent was put in the nearest folder the scan reaches, and says why","wire":{"starter":"felix","package":"tools/notes.md.agent","placed":"moved from tools/inner/notes.md: it is in a nested microspace"}}
+{"link":"listing","note":"--list-convos --json: the agent that keeps the name (id is the package's path from the microspace root, as the folder's name was)","wire":{"stamp":"2026-11-27-103000+0800","id":"engineer.agent","slug":"engineer","short":"engineer","last_active":"2026-11-27T11:20:00+08:00","held":false,"about":null,"name":"engineer","holder":null,"placed":"moved from tmp/engineer: no agent may live in tmp"}}
+{"link":"listing","note":"a file agent's slug is its path from the microspace root","wire":{"stamp":"2026-11-27-110500+0800","id":"docs/README.md.agent","slug":"docs/README.md","short":"README.md","last_active":"2026-11-27T11:20:00+08:00","held":true,"about":"docs/README.md","name":null,"holder":"pid 4242"}}
+{"link":"listing","note":"the clash loser has a null slug (as an unnamed agent does) and is reached by its stamp","wire":{"stamp":"2026-11-26-090000+0800","id":"old/engineer.agent","slug":null,"short":"090000","last_active":"2026-11-26T09:10:00+08:00","held":false,"about":null,"name":"engineer","holder":null}}
+{"link":"new-agent-from-copy","dir":"up","wire":{"type":"new-agent-from-copy","location":"ms","path":"docs/Untitled.agent","req":"r8"}}
+{"link":"new-agent-from-copy","dir":"down","wire":{"type":"new-agent-made","location":"ms","path":"docs/Untitled.agent","req":"r8","conversation":"2026-12-02-170000+0800"}}
+{"link":"summary","note":"an agent with a file attached: about is the file's name beside the package","wire":{"starter":"felix","package":"docs/notes.md.agent","about":"notes.md"}}
+{"link":"attach","dir":"up","wire":{"type":"attach-agent","location":"ms","agent":"2026-12-02-170000+0800","path":"docs/notes.md","req":"r9"}}
+{"link":"attach","dir":"down","wire":{"type":"agent-attached","location":"ms","req":"r9","agent":"2026-12-02-170000+0800","path":"docs/notes.md","package":"docs/notes.md.agent"}}
+{"link":"attach","dir":"up","wire":{"type":"detach-agent","location":"ms","agent":"2026-12-02-170000+0800","req":"r10"}}
+{"link":"attach","dir":"down","wire":{"type":"agent-detached","location":"ms","req":"r10","agent":"2026-12-02-170000+0800","package":"docs/untitled.agent"}}
+{"link":"attach-refused","note":"the file has an agent: file_agent is its stamp, so the client can offer to detach it","wire":{"type":"error","req":"r9","message":"docs/taken.md already has an agent (2026-11-12-101500+1100); detach it first","reason":"file-has-agent","file_agent":"2026-11-12-101500+1100"}}
+{"link":"attach-refused","note":"working, or waiting on an approval","wire":{"type":"error","req":"r9","message":"the agent is working: attach it when it is idle","reason":"agent-busy"}}
+{"link":"attach-refused","note":"the path leaves the microspace","wire":{"type":"error","req":"r9","message":"../outside.md is outside the microspace","reason":"outside-microspace"}}
+{"link":"attach-refused","note":"a directory, or nothing there","wire":{"type":"error","req":"r9","message":"docs is not a file","reason":"not-a-file"}}
+{"link":"attach-refused","note":"a session the harness does not run holds the agent","wire":{"type":"error","req":"r9","message":"the agent is held by a session this harness does not run","reason":"held-elsewhere"}}
+{"link":"attach-refused","note":"no such agent","wire":{"type":"error","req":"r9","message":"no agent 2030-01-01-000000+1100 in this microspace","reason":"not-found"}}
+{"link":"attach-refused","note":"a detach of an agent with no file","wire":{"type":"error","req":"r10","message":"the agent has no file","reason":"not-attached"}}
+{"link":"attach-refused","note":"an older harness, or a code this build doesn't know: words only","wire":{"type":"error","req":"r9","message":"an older harness: words only"}}
+{"link":"package-owner","note":"a package at the folder's root belongs to that folder","wire":{"package":"fox.agent","owner":"."}}
+{"link":"package-owner","note":"a package in agents/ belongs to the folder above it","wire":{"package":"agents/bli-1-engineer.agent","owner":"."}}
+{"link":"package-owner","note":"any other folder is its own owner","wire":{"package":"docs/fox.agent","owner":"docs"}}
+{"link":"package-owner","note":"a nested folder with its own agents/","wire":{"package":"tools/x/agents/fox.agent","owner":"tools/x"}}
+{"link":"package-owner","note":"one level only","wire":{"package":"agents/agents/fox.agent","owner":"agents"}}
+{"link":"package-owner","note":"archived: placed nowhere, so the owner does not matter","wire":{"package":"agents/z_archive/fox.agent","owner":"agents/z_archive"}}

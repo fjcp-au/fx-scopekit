@@ -1,0 +1,63 @@
+{"dir":"down","wire":{"type":"editor-state","state":"ok","rev":1,"saved_rev":1}}
+{"dir":"down","wire":{"type":"editor-role","role":"writer"}}
+{"dir":"down","wire":{"type":"editor-content","rev":1,"path":"docs/notes.md","media_type":"text/markdown","length":8,"size":8,"sha256":"365d0b84ae63c2afc293dedd2b00bdf0dc8d6ef70c9297d90f9e5682ab0d72ee","modified":"2026-11-12T23:40:00+11:00","chunk":0,"chunks":1,"data":"# Notes\n"}}
+{"dir":"up","wire":{"type":"editor-edit","base_rev":1,"changes":[{"from":8,"to":8,"text":"Hello, wörld 👋\n"}]}}
+{"dir":"down","wire":{"type":"editor-changes","rev":2,"base_rev":1,"changes":[{"from":8,"to":8,"text":"Hello, wörld 👋\n"}],"origin":"writer"}}
+{"dir":"up","wire":{"type":"editor-edit","base_rev":2,"changes":[{"from":15,"to":20,"text":"world"},{"from":20,"to":23,"text":""}]}}
+{"dir":"down","wire":{"type":"editor-changes","rev":3,"base_rev":2,"changes":[{"from":15,"to":20,"text":"world"},{"from":20,"to":23,"text":""}],"origin":"writer"}}
+{"dir":"down","wire":{"type":"editor-saved","rev":3,"sha256":"2dc13e92d492675d2b9efccfe7fb79512f35841d0f68c96264e0d4b8406a6470","modified":"2026-11-12T23:40:05+11:00"}}
+{"dir":"down","wire":{"type":"editor-changes","rev":4,"base_rev":3,"changes":[{"from":21,"to":21,"text":"Agent line.\n"}],"origin":"disk"}}
+{"dir":"down","wire":{"type":"editor-saved","rev":4,"sha256":"2f4afa0385ce09580505220e84e51eefab53ea99cd69fd269b6497da94d5281e","modified":"2026-11-12T23:40:09+11:00"}}
+{"dir":"up","wire":{"type":"editor-edit","base_rev":3,"changes":[{"from":21,"to":21,"text":"More.\n"}],"tag":"e1"}}
+{"dir":"down","wire":{"type":"editor-edit-refused","reason":"stale","base_rev":3,"rev":4,"tag":"e1"}}
+{"dir":"up","wire":{"type":"editor-refresh","tag":"c1"}}
+{"dir":"down","wire":{"type":"editor-state","state":"ok","rev":4,"saved_rev":4,"tag":"c1"}}
+{"dir":"down","wire":{"type":"editor-content","rev":4,"path":"docs/notes.md","media_type":"text/markdown","length":33,"size":33,"sha256":"2f4afa0385ce09580505220e84e51eefab53ea99cd69fd269b6497da94d5281e","modified":"2026-11-12T23:40:09+11:00","chunk":0,"chunks":1,"data":"# Notes\nHello, world\nAgent line.\n","tag":"c1"}}
+{"dir":"down","wire":{"type":"editor-refreshed","rev":4,"tag":"c1"}}
+{"dir":"up","wire":{"type":"editor-take-over","tag":"t1"}}
+{"dir":"up","wire":{"type":"editor-save","tag":"h1","if_present":true}}
+{"dir":"down","wire":{"type":"editor-saved","rev":4,"sha256":"2f4afa0385ce09580505220e84e51eefab53ea99cd69fd269b6497da94d5281e","modified":"2026-11-12T23:40:09+11:00","tag":"h1"}}
+{"dir":"down","wire":{"type":"editor-role","role":"reader"}}
+{"dir":"down","wire":{"type":"editor-role","role":"writer"}}
+{"dir":"up","wire":{"type":"editor-edit","base_rev":4,"changes":[{"from":0,"to":7,"text":"# My notes"}]}}
+{"dir":"down","wire":{"type":"editor-changes","rev":5,"base_rev":4,"changes":[{"from":0,"to":7,"text":"# My notes"}],"origin":"writer"}}
+{"dir":"down","wire":{"type":"editor-state","state":"merging","detail":{"message":"Changed on disk while your edits waited"},"rev":5,"saved_rev":4}}
+{"dir":"down","wire":{"type":"editor-merge","yours_rev":5,"sha256":"85f8682d37638b5b0d3692fe3eb79a54f98b5c17ffcf92bd9d97ee824c580b71","modified":"2026-11-12T23:41:00+11:00","length":41,"differences":[{"yours":{"from":0,"to":11},"disk":{"from":0,"to":8}},{"yours":{"from":24,"to":36},"disk":{"from":21,"to":41}}],"chunk":0,"chunks":1,"data":"# Notes\nHello, world\nAgent line, edited.\n"}}
+{"dir":"up","wire":{"type":"editor-edit","base_rev":5,"changes":[{"from":36,"to":36,"text":"x"}],"tag":"e2"}}
+{"dir":"down","wire":{"type":"editor-edit-refused","reason":"not-editable","base_rev":5,"rev":5,"tag":"e2"}}
+{"dir":"up","wire":{"type":"editor-save","tag":"h2"}}
+{"dir":"down","wire":{"type":"editor-state","state":"merging","detail":{"message":"Changed on disk while your edits waited"},"rev":5,"saved_rev":4,"tag":"h2"}}
+{"dir":"up","wire":{"type":"editor-resolve","sha256":"85f8682d37638b5b0d3692fe3eb79a54f98b5c17ffcf92bd9d97ee824c580b71","data":"# My notes\nHello, world\nAgent line, edited.\n"}}
+{"dir":"down","wire":{"type":"editor-content","rev":6,"path":"docs/notes.md","media_type":"text/markdown","length":44,"size":44,"sha256":"11bf84020022b0b83cc227dd7777f490e9ac68ece0ba3b6010ce778764dfc525","modified":"2026-11-12T23:41:20+11:00","chunk":0,"chunks":1,"data":"# My notes\nHello, world\nAgent line, edited.\n"}}
+{"dir":"down","wire":{"type":"editor-saved","rev":6,"sha256":"11bf84020022b0b83cc227dd7777f490e9ac68ece0ba3b6010ce778764dfc525","modified":"2026-11-12T23:41:20+11:00"}}
+{"dir":"down","wire":{"type":"editor-state","state":"ok","rev":6,"saved_rev":6}}
+{"dir":"down","wire":{"type":"editor-state","state":"missing","detail":{"message":"File removed"},"rev":6,"saved_rev":6}}
+{"dir":"up","wire":{"type":"editor-save","tag":"s1"}}
+{"dir":"down","wire":{"type":"editor-saved","rev":6,"sha256":"11bf84020022b0b83cc227dd7777f490e9ac68ece0ba3b6010ce778764dfc525","modified":"2026-11-12T23:42:00+11:00","tag":"s1"}}
+{"dir":"down","wire":{"type":"editor-state","state":"ok","rev":6,"saved_rev":6}}
+{"dir":"up","wire":{"type":"editor-edit","base_rev":6,"changes":[{"from":44,"to":44,"text":"x"}]}}
+{"dir":"down","wire":{"type":"editor-changes","rev":7,"base_rev":6,"changes":[{"from":44,"to":44,"text":"x"}],"origin":"writer"}}
+{"dir":"down","wire":{"type":"editor-state","state":"save-failed","detail":{"message":"No space left on device"},"rev":7,"saved_rev":6}}
+{"dir":"up","wire":{"type":"editor-save","tag":"s2"}}
+{"dir":"down","wire":{"type":"editor-saved","rev":7,"sha256":"110887a158edf0d7f0e30d4bfe7337db8ba0fe23abb6fe3b57a9acd9745089c7","modified":"2026-11-12T23:42:30+11:00","tag":"s2"}}
+{"dir":"down","wire":{"type":"editor-state","state":"ok","rev":7,"saved_rev":7}}
+{"dir":"up","wire":{"type":"editor-selection","rev":7,"selection":{"from":11,"to":23}}}
+{"dir":"down","wire":{"type":"editor-selection","rev":7,"selection":{"from":11,"to":23},"origin":"writer"}}
+{"dir":"up","wire":{"type":"editor-refresh","tag":"mica/f1"}}
+{"dir":"down","wire":{"type":"editor-state","state":"ok","rev":7,"saved_rev":7,"tag":"mica/f1"}}
+{"dir":"down","wire":{"type":"editor-content","rev":7,"path":"docs/notes.md","media_type":"text/markdown","length":45,"size":45,"sha256":"110887a158edf0d7f0e30d4bfe7337db8ba0fe23abb6fe3b57a9acd9745089c7","modified":"2026-11-12T23:42:30+11:00","chunk":0,"chunks":1,"data":"# My notes\nHello, world\nAgent line, edited.\nx","tag":"mica/f1"}}
+{"dir":"down","wire":{"type":"editor-selection","rev":7,"selection":{"from":11,"to":23},"origin":"writer","tag":"mica/f1"}}
+{"dir":"down","wire":{"type":"editor-refreshed","rev":7,"tag":"mica/f1"}}
+{"dir":"up","wire":{"type":"editor-edit","base_rev":7,"changes":[{"from":11,"to":23,"text":"Hello, everyone"}],"origin":"conversation","tag":"mica/f2"}}
+{"dir":"down","wire":{"type":"editor-changes","rev":8,"base_rev":7,"changes":[{"from":11,"to":23,"text":"Hello, everyone"}],"origin":"conversation"}}
+{"dir":"up","wire":{"type":"editor-selection","rev":8,"selection":{"from":11,"to":26},"origin":"conversation","tag":"mica/f3"}}
+{"dir":"down","wire":{"type":"editor-selection","rev":8,"selection":{"from":11,"to":26},"origin":"conversation"}}
+{"dir":"up","wire":{"type":"editor-retarget","path":"docs/meeting-notes.md","tag":"h/m1"}}
+{"dir":"down","wire":{"type":"editor-retargeted","from":"docs/notes.md","path":"docs/meeting-notes.md","rev":8,"tag":"h/m1"}}
+{"dir":"down","wire":{"type":"editor-saved","rev":8,"sha256":"c377b4b49773d41afa49fe00e801bf2e36bb585415f0a053e897d15693fe874f","modified":"2026-11-12T23:42:40+11:00"}}
+{"dir":"down","wire":{"type":"editor-state","state":"read-only","detail":{"message":"the sandbox rules don't let this microspace write it","rule":"deny files-write $/docs/"},"rev":8,"saved_rev":8}}
+{"dir":"down","wire":{"type":"editor-state","state":"refused","detail":{"message":"the sandbox rules refuse this file","rule":"deny files-read ~/.ssh/"},"rev":0,"saved_rev":0}}
+{"dir":"down","wire":{"type":"editor-state","state":"not-text","detail":{"message":"not UTF-8 text: open it in a viewer"},"rev":0,"saved_rev":0}}
+{"dir":"down","wire":{"type":"editor-state","state":"too-large","detail":{"message":"6.2 MB is over the 5 MiB cap","size":6200000,"cap":5242880},"rev":0,"saved_rev":0}}
+{"dir":"down","wire":{"type":"editor-state","state":"error","detail":{"message":"Is a directory"},"rev":0,"saved_rev":0}}
+{"dir":"down","wire":{"type":"diagnostic","text":"the viewer takes no editor-edit: write the file with write-file","tag":"mica/f9"}}

@@ -1,0 +1,27 @@
+{"dir":"down","wire":{"type":"viewer-state","state":"ok"}}
+{"dir":"down","wire":{"type":"viewer-content","seq":1,"path":"docs/technical-design.md","media_type":"text/markdown","size":43,"sha256":"ddab3b488f43a1a27845460568e2acf2799f420fef0d0afe7890b5afc08c06e7","modified":"2026-11-10T21:14:02+11:00","chunk":0,"chunks":1,"data":"IyBEZXNpZ24KCiFbY29uY2VwdHNdKGltYWdlcy9jb25jZXB0cy5zdmcpCg=="}}
+{"dir":"up","wire":{"type":"viewer-resource-request","id":"r1","path":"images/concepts.svg"}}
+{"dir":"down","wire":{"type":"viewer-resource","id":"r1","path":"images/concepts.svg","media_type":"image/svg+xml","data":"PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciLz4K"}}
+{"dir":"up","wire":{"type":"viewer-resource-request","id":"r2","path":"../../../.ssh/id_ed25519","tag":"c2"}}
+{"dir":"down","wire":{"type":"viewer-resource-failed","id":"r2","reason":"refused","detail":{"message":"outside the microspace"},"tag":"c2"}}
+{"dir":"up","wire":{"type":"viewer-resource-request","id":"r3","path":"images/gone.png"}}
+{"dir":"down","wire":{"type":"viewer-resource-failed","id":"r3","reason":"missing"}}
+{"dir":"up","wire":{"type":"viewer-resource-request","id":"r4","path":"images/big.png"}}
+{"dir":"down","wire":{"type":"viewer-resource","id":"r4","path":"images/big.png","media_type":"image/png","chunks":2,"data":"iVBORw0KGgo="}}
+{"dir":"down","wire":{"type":"viewer-resource","id":"r4","path":"images/big.png","media_type":"image/png","chunk":1,"chunks":2,"data":"AAAA"}}
+{"dir":"down","wire":{"type":"viewer-content","seq":2,"path":"docs/technical-design.md","media_type":"text/markdown","size":9,"sha256":"2c1f01e37a150fd02e10dd63ce8a268c168a68813b40f16f18c3430319073ce6","modified":"2026-11-10T21:15:40+11:00","chunk":0,"chunks":1,"data":"IyBEZXNpZ24K"}}
+{"dir":"up","wire":{"type":"viewer-refresh","tag":"c2"}}
+{"dir":"down","wire":{"type":"viewer-state","state":"ok","tag":"c2"}}
+{"dir":"down","wire":{"type":"viewer-content","seq":2,"path":"docs/technical-design.md","media_type":"text/markdown","size":9,"sha256":"2c1f01e37a150fd02e10dd63ce8a268c168a68813b40f16f18c3430319073ce6","modified":"2026-11-10T21:15:40+11:00","chunk":0,"chunks":1,"data":"IyBEZXNpZ24K","tag":"c2"}}
+{"dir":"down","wire":{"type":"viewer-state","state":"missing","detail":{"message":"File removed"}}}
+{"dir":"up","wire":{"type":"viewer-refresh"}}
+{"dir":"down","wire":{"type":"viewer-state","state":"missing","detail":{"message":"File removed"}}}
+{"dir":"down","wire":{"type":"viewer-state","state":"refused","detail":{"message":"the sandbox rules refuse this file","rule":"deny read ~/.ssh/**"}}}
+{"dir":"down","wire":{"type":"viewer-state","state":"too-large","detail":{"message":"61.3 MB is over the 50 MiB cap","size":61300000,"cap":52428800}}}
+{"dir":"down","wire":{"type":"viewer-state","state":"error","detail":{"message":"Is a directory"}}}
+{"dir":"up","wire":{"type":"viewer-link-request","id":"w1","target":"z/AAA.md","tag":"c2"}}
+{"dir":"down","wire":{"type":"viewer-link","id":"w1","target":"z/AAA.md","path":"x/y/z/AAA.md","tag":"c2"}}
+{"dir":"up","wire":{"type":"viewer-link-request","id":"w2","target":"AAA.md"}}
+{"dir":"down","wire":{"type":"viewer-link","id":"w2","target":"AAA.md","matches":["x/y/w/AAA.md","x/y/z/AAA.md"]}}
+{"dir":"up","wire":{"type":"viewer-link-request","id":"w3","target":"nowhere.md"}}
+{"dir":"down","wire":{"type":"viewer-link","id":"w3","target":"nowhere.md"}}

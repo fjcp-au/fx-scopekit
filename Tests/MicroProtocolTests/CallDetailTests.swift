@@ -1,0 +1,165 @@
+import Foundation
+import MicroProtocol
+import Testing
+
+/// A call in full (fx-microprotocol 7.20.0's `tool-result` `output` and `output_bytes`,
+/// `docs/tool-output.md`; item 131708): the wire, the transcript keeping each call's result,
+/// live and replayed, and the `CallDetail` a pane draws.
+@MainActor
+struct CallDetailTests {
+  private func banner(_ call: String = "c1") -> MicaMessage {
+    .toolBanner(
+      name: "RUN SHELL", args: "cargo test", attention: .plain, tool: "run-shell",
+      arguments: ["command": .string("cargo test"), "timeout": .number(60)], call: call)
+  }
+
+  private func live() -> MicaTranscript {
+    let t = MicaTranscript()
+    t.started()
+    return t
+  }
+
+  private func rowID(_ t: MicaTranscript) -> Int {
+    t.entries.last(where: { if case .tool = $0.content { true } else { false } })!.id
+  }
+
+  @Test func theResultCarriesItsOutput() {
+    #expect(
+      MicaMessage(
+        line: #"{"type":"tool-result","tool":"run-shell","ok":true,"summary":"exit code 0","call":"c1","output":"a\nb","output_bytes":9000}"#)
+        == .toolResult(
+          tool: "run-shell", ok: true, summary: "exit code 0", call: "c1", output: "a\nb",
+          outputBytes: 9000))
+    #expect(
+      MicaMessage(line: #"{"type":"tool-result","tool":"t","ok":true,"summary":"","call":"c1"}"#)
+        == .toolResult(tool: "t", ok: true, summary: "", call: "c1"),
+      "an older MICA sends no output")
+    #expect(
+      MicaMessage(line: #"{"type":"tool-result","tool":"t","ok":true,"summary":"","output_bytes":-4}"#)
+        == .toolResult(tool: "t", ok: true, summary: ""), "a negative length is none")
+  }
+
+  @Test func aRunningCallShowsItsOutputSoFar() throws {
+    let t = live()
+    t.apply(.message(banner()))
+    t.apply(.message(.toolOutput(call: "c1", stream: .stdout, text: "Compiling\nBuilding\n")))
+    let detail = try #require(t.callDetail(forEntry: rowID(t)))
+    #expect(detail.running)
+    #expect(detail.ok == nil)
+    #expect(detail.name == "RUN SHELL" && detail.args == "cargo test")
+    #expect(detail.output == "Compiling\nBuilding")
+    #expect(detail.argumentLines == ["command: cargo test", "timeout: 60"])
+  }
+
+  @Test func anEndedCallShowsItsResultInPlaceOfTheLiveOutput() throws {
+    let t = live()
+    t.apply(.message(banner()))
+    t.apply(.message(.toolOutput(call: "c1", stream: .stdout, text: "partial")))
+    t.apply(
+      .message(
+        .toolResult(
+          tool: "run-shell", ok: false, summary: "exit code 2", call: "c1", output: "head\n[... 5 bytes left out ...]\ntail",
+          outputBytes: 9000)))
+    let detail = try #require(t.callDetail(forEntry: rowID(t)))
+    #expect(!detail.running)
+    #expect(detail.ok == false)
+    #expect(detail.summary == "exit code 2")
+    #expect(detail.output.hasPrefix("head") && detail.output.hasSuffix("tail"))
+    #expect(detail.outputBytes == 9000)
+    #expect(detail.cutNote == "9,000 bytes in all; the middle is left out")
+  }
+
+  @Test func aWholeResultHasNoCutNote() throws {
+    let t = live()
+    t.apply(.message(banner()))
+    t.apply(.message(.toolResult(tool: "run-shell", ok: true, summary: "", call: "c1", output: "done")))
+    let detail = try #require(t.callDetail(forEntry: rowID(t)))
+    #expect(detail.cutNote == nil)
+    #expect(detail.output == "done")
+  }
+
+  @Test func eachCallKeepsItsOwnResult() throws {
+    let t = live()
+    t.apply(.message(banner("c1")))
+    let first = rowID(t)
+    t.apply(.message(.toolResult(tool: "run-shell", ok: true, summary: "", call: "c1", output: "one")))
+    t.apply(.message(banner("c2")))
+    let second = rowID(t)
+    #expect(t.callDetail(forEntry: first)?.output == "one")
+    #expect(t.callDetail(forEntry: second)?.running == true)
+    #expect(t.latestCall?.entryID == second)
+  }
+
+  @Test func aRowThatIsNotAToolHasNoDetail() {
+    let t = live()
+    t.apply(.message(.answer(text: "hi")))
+    #expect(t.callDetail(forEntry: t.entries[0].id) == nil)
+    #expect(t.latestCall == nil)
+  }
+
+  @Test func aClearForgetsTheResults() {
+    let t = live()
+    t.apply(.message(banner()))
+    t.apply(.message(.toolResult(tool: "run-shell", ok: true, summary: "", call: "c1", output: "x")))
+    t.clear()
+    #expect(t.callResults.isEmpty)
+  }
+
+  // MARK: replay
+
+  private func replay(_ entries: [MicaRecordEntry]) -> MicaTranscript {
+    let t = MicaTranscript()
+    t.started()
+    t.apply(.message(.historyBegin(conversation: "c", reason: .start)))
+    for entry in entries { t.apply(.message(.history(entry))) }
+    t.apply(.message(.historyDone(omitted: 0)))
+    return t
+  }
+
+  @Test func aReplayedCallKeepsItsRecordedResult() throws {
+    let call = MicaRecordEntry(
+      seq: 1, at: "2026-12-02T10:00:00+11:00",
+      body: .toolCall(callID: "c1", tool: "run-shell", arguments: ["command": .string("ls")]))
+    let result = MicaRecordEntry(
+      seq: 2, at: "2026-12-02T10:00:01+11:00", truncated: true, originalLengths: ["/content": 5000],
+      body: .toolResult(callID: "c1", tool: "run-shell", ok: true, content: "a\nb", attachments: []))
+    let t = replay([call, result])
+    let detail = try #require(t.latestCall)
+    #expect(!detail.running)
+    #expect(detail.ok == true)
+    #expect(detail.output == "a\nb")
+    #expect(detail.outputBytes == 5000)
+    #expect(detail.arguments?["command"] == .string("ls"))
+  }
+
+  @Test func aReplayedCallWithNoResultIsStillOpen() throws {
+    let call = MicaRecordEntry(
+      seq: 1, at: "2026-12-02T10:00:00+11:00",
+      body: .toolCall(callID: "c1", tool: "run-shell", arguments: [:]))
+    let t = replay([call])
+    let detail = try #require(t.latestCall)
+    #expect(detail.running)
+    #expect(detail.ok == nil)
+  }
+
+  @Test func aResultWhoseCallIsBeforeTheWindowAttachesToNoRow() {
+    let b = MicaRecordEntry(seq: 2, at: "2026-12-02T10:00:01+11:00", body: .toolCall(callID: "b", tool: "y", arguments: [:]))
+    let early = MicaRecordEntry(
+      seq: 3, at: "2026-12-02T10:00:02+11:00",
+      body: .toolResult(callID: "gone", tool: "x", ok: true, content: "stray", attachments: []))
+    let t = replay([b, early])
+    #expect(t.latestCall?.output == "", "the stray output is not put on the last row")
+  }
+
+  @Test func aReplayedResultGoesToItsCallNotTheLastRow() throws {
+    let a = MicaRecordEntry(seq: 1, at: "2026-12-02T10:00:00+11:00", body: .toolCall(callID: "a", tool: "x", arguments: [:]))
+    let b = MicaRecordEntry(seq: 2, at: "2026-12-02T10:00:01+11:00", body: .toolCall(callID: "b", tool: "y", arguments: [:]))
+    let ra = MicaRecordEntry(
+      seq: 3, at: "2026-12-02T10:00:02+11:00",
+      body: .toolResult(callID: "a", tool: "x", ok: true, content: "for a", attachments: []))
+    let t = replay([a, b, ra])
+    let rows = t.entries.filter { if case .tool = $0.content { true } else { false } }
+    #expect(t.callDetail(forEntry: rows[0].id)?.output == "for a")
+    #expect(t.callDetail(forEntry: rows[1].id)?.output == "")
+  }
+}

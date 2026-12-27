@@ -1,0 +1,23 @@
+{"type":"list-dir","req":"r1","microspace":"."}
+{"type":"dir-listing","req":"r1","microspace":".","path":".","entries":[{"name":"fx-agents","kind":"folder","size":0,"modified":"2026-11-14T20:01:11+11:00"},{"name":"fx-microprotocol","kind":"microspace","size":0,"modified":"2026-11-14T21:20:05+11:00"},{"name":"notes.md","kind":"file","size":2310,"modified":"2026-11-13T09:15:00+11:00"}]}
+{"type":"list-dir","req":"r2","microspace":"fx-microprotocol","path":"docs","dot_files":true}
+{"type":"dir-listing","req":"r2","microspace":"fx-microprotocol","path":"docs","entries":[{"name":"fixtures","kind":"folder","size":0,"modified":"2026-11-14T21:20:05+11:00"},{"name":".DS_Store","kind":"file","size":6148,"modified":"2026-11-10T08:00:00+11:00"},{"name":"scratch.md","kind":"file","size":5120,"modified":"2026-11-14T21:20:05+11:00"}]}
+{"type":"list-dir","req":"r3","microspace":"fx-microprotocol","path":"../secrets"}
+{"type":"browse-refused","req":"r3","reason":"bad-path","message":"../secrets climbs out of the microspace"}
+{"type":"list-dir","req":"r4","microspace":"/Users/me/.ssh"}
+{"type":"browse-refused","req":"r4","reason":"outside","message":"/Users/me/.ssh is outside this window's macrospace"}
+{"type":"list-dir","req":"r5","microspace":"fx-microprotocol","path":"README.md"}
+{"type":"browse-refused","req":"r5","reason":"not-a-folder","message":"README.md is a file"}
+{"type":"list-dir","req":"r6","microspace":"fx-microprotocol","path":"nothing"}
+{"type":"browse-refused","req":"r6","reason":"not-found","message":"nothing does not exist"}
+{"type":"conversation-history","req":"r7","conversation":"2026-11-14-060509+1100","limit":2}
+{"type":"history-page","req":"r7","conversation":"2026-11-14-060509+1100","entries":[{"kind":"user","seq":3,"at":"2026-11-14T06:10:00+11:00","text":"And the proxy?"},{"kind":"assistant","seq":4,"at":"2026-11-14T06:10:05+11:00","text":"Its own suite.","calls":0}],"before":"c3","more":true}
+{"type":"conversation-history","req":"r8","conversation":"2026-11-14-060509+1100","microspace":"fx-microprotocol","before":"c3","limit":2}
+{"type":"history-page","req":"r8","conversation":"2026-11-14-060509+1100","entries":[{"kind":"user","seq":1,"at":"2026-11-14T06:05:09+11:00","text":"Which tests cover the cage?"},{"kind":"assistant","seq":2,"at":"2026-11-14T06:05:20+11:00","text":"cage::tests.","calls":0}],"more":false}
+{"type":"conversation-history","req":"r9","conversation":"2026-11-14-060509+1100","before":"nonsense"}
+{"type":"browse-refused","req":"r9","reason":"bad-cursor","message":"nonsense is not a cursor for this conversation"}
+{"type":"conversation-history","req":"r10","conversation":"2026-01-01-000000+1100"}
+{"type":"browse-refused","req":"r10","reason":"not-found","message":"no conversation 2026-01-01-000000+1100"}
+
+{"type":"list-dir","req":"r11","microspace":"fx-microprotocol","path":"notes","heads":true}
+{"type":"dir-listing","req":"r11","microspace":"fx-microprotocol","path":"notes","entries":[{"name":"archive","kind":"folder","size":0,"modified":"2026-11-14T21:20:05+11:00"},{"name":"empty.md","kind":"file","size":0,"modified":"2026-11-14T21:20:05+11:00"},{"name":"idea.md","kind":"file","size":19,"modified":"2026-11-14T21:20:05+11:00","head":"# An idea\nfor later"}]}

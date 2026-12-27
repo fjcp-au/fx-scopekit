@@ -1,0 +1,24 @@
+{
+  "lines": [
+    {"time": "2026-12-05T00:12:03.481+08:00", "level": "info",     "pid": 4242, "agent": null,                                "target": "hub",        "text": "client connected",
+     "line": "2026-12-05T00:12:03.481+08:00 info pid 4242 hub: client connected"},
+    {"time": "2026-12-05T00:12:03.481+08:00", "level": "warning",  "pid": 7,    "agent": "arch/designer",                     "target": "nav::level", "text": "retry",
+     "line": "2026-12-05T00:12:03.481+08:00 warning pid 7 agent arch/designer nav::level: retry"},
+    {"time": "2026-12-05T00:12:03.481+08:00", "level": "error",    "pid": 31,   "agent": "2026-12-05-001200+0800-designer",   "target": "cores",      "text": "child exited: status 1",
+     "line": "2026-12-05T00:12:03.481+08:00 error pid 31 agent 2026-12-05-001200+0800-designer cores: child exited: status 1"},
+    {"time": "2026-12-05T03:12:03.007+11:00", "level": "debug",    "pid": 1,    "agent": null,                                "target": "net",        "text": "two\nlines",
+     "line": "2026-12-05T03:12:03.007+11:00 debug pid 1 net: two\\nlines"},
+    {"time": "2026-12-04T09:12:03.000-05:00", "level": "critical", "pid": 99,   "agent": null,                                "target": "main",       "text": "panic: out of cheese",
+     "line": "2026-12-04T09:12:03.000-05:00 critical pid 99 main: panic: out of cheese"},
+    {"time": "2026-12-05T00:12:03.481+08:00", "level": "trace",    "pid": 4242, "agent": null,                                "target": "wire",       "text": "",
+     "line": "2026-12-05T00:12:03.481+08:00 trace pid 4242 wire: "},
+    {"time": "2026-12-05T00:12:03.481+08:00", "level": "warning",  "pid": 5,    "agent": null,                                "target": "child",      "text": "a\r\nb\rc",
+     "line": "2026-12-05T00:12:03.481+08:00 warning pid 5 child: a\\r\\nb\\rc"}
+  ],
+  "cut": [
+    {"time": "2026-12-05T00:12:03.481+08:00", "level": "info", "pid": 4242, "agent": null, "target": "hub", "text_char": "a", "text_count": 70000,
+     "len": 65517, "ends_with": "… (cut, 4553 bytes)"},
+    {"time": "2026-12-05T00:12:03.481+08:00", "level": "info", "pid": 4242, "agent": null, "target": "hub", "text_char": "é", "text_count": 40000,
+     "len": 65517, "ends_with": "… (cut, 14554 bytes)"}
+  ]
+}

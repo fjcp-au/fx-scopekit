@@ -1,0 +1,53 @@
+{"link":"process","dir":"down","wire":{"type":"shell-ready","cwd":"/Users/me/ms"}}
+{"link":"process","dir":"down","wire":{"type":"shell-output","data":"JCA="}}
+{"link":"process","dir":"up","wire":{"type":"shell-run","id":"h1","command":"cd docs","origin":"human-shared","stdin":"terminal","cwd":"/Users/me/ms"}}
+{"link":"process","dir":"down","wire":{"type":"shell-started","id":"h1"}}
+{"link":"process","dir":"down","wire":{"type":"shell-output","data":"Y2QgZG9jcw0K"}}
+{"link":"process","dir":"down","wire":{"type":"shell-done","id":"h1","status":0,"cwd":"/Users/me/ms/docs"}}
+{"link":"process","dir":"down","wire":{"type":"shell-output","data":"JCA="}}
+{"link":"process","dir":"up","wire":{"type":"shell-run","id":"h2","command":"cargo build","origin":"agent","stdin":"none","cwd":"/Users/me/ms/docs","env":{"MICA_AGENT":"2026-11-07-212931+1100-engineer","MICA_AGENT_TMP":"/Users/me/ms/tmp/2026-11-07-212931+1100","MICA_CONVERSATION":"2026-11-07-212931+1100-engineer","MICA_CONVERSATION_TMP":"/Users/me/ms/tmp/2026-11-07-212931+1100"}}}
+{"link":"process","dir":"up","wire":{"type":"shell-run","id":"h3","command":"ls","origin":"human","stdin":"terminal","cwd":"/Users/me/ms/docs"}}
+{"link":"process","dir":"down","wire":{"type":"shell-started","id":"h2"}}
+{"link":"process","dir":"down","wire":{"type":"shell-output","id":"h2","data":"Q29tcGlsaW5nIG1pY3JvcHJvdG9jb2wNCg=="}}
+{"link":"process","dir":"up","wire":{"type":"shell-resize","rows":40,"cols":120}}
+{"link":"process","dir":"up","wire":{"type":"shell-interrupt"}}
+{"link":"process","dir":"down","wire":{"type":"shell-output","id":"h2","data":"XkMNCg=="}}
+{"link":"process","dir":"down","wire":{"type":"shell-done","id":"h2","status":130,"cwd":"/Users/me/ms/docs"}}
+{"link":"process","dir":"down","wire":{"type":"shell-started","id":"h3"}}
+{"link":"process","dir":"down","wire":{"type":"shell-output","id":"h3","data":"YS5tZCAgYi5tZA0K"}}
+{"link":"process","dir":"up","wire":{"type":"shell-input","data":"cQ=="}}
+{"link":"process","dir":"down","wire":{"type":"shell-done","id":"h3","status":0,"cwd":"/Users/me/ms/docs"}}
+{"link":"process","dir":"up","wire":{"type":"shell-run","id":"h4","command":"sleep 9","origin":"agent","stdin":"none","cwd":"/Users/me/ms/docs"}}
+{"link":"process","dir":"up","wire":{"type":"shell-run","id":"h5","command":"make","origin":"agent","stdin":"none","cwd":"/Users/me/ms/docs"}}
+{"link":"process","dir":"down","wire":{"type":"shell-started","id":"h4"}}
+{"link":"process","dir":"down","wire":{"type":"shell-sleep","id":"h4","seconds":300}}
+{"link":"process","dir":"down","wire":{"type":"shell-wake","id":"h4"}}
+{"link":"process","dir":"up","wire":{"type":"shell-cancel","id":"h5"}}
+{"link":"process","dir":"down","wire":{"type":"shell-done","id":"h5","status":130,"cwd":"/Users/me/ms/docs"}}
+{"link":"process","dir":"up","wire":{"type":"shell-interrupt"}}
+{"link":"process","dir":"down","wire":{"type":"shell-output","id":"h4","data":"XkMNCg=="}}
+{"link":"process","dir":"down","wire":{"type":"shell-done","id":"h4","status":130,"cwd":"/Users/me/ms/docs"}}
+{"link":"process","dir":"down","wire":{"type":"shell-exited","status":0}}
+{"link":"summary","dir":"down","wire":{"shells":[{"name":"1","sandboxed":true,"busy":true},{"name":"2","sandboxed":true,"busy":false},{"name":"!","sandboxed":false,"busy":false}]}}
+{"link":"summary","dir":"down","wire":{"shells":[{"name":"1","sandboxed":true,"busy":true,"command":{"id":"h4","text":"npm run dev","origin":"agent","state":"background","started":"2026-11-24T06:10:02+08:00"},"uncollected":1},{"name":"2","sandboxed":true,"busy":true,"command":{"id":"h7","text":"cargo build","origin":"agent","state":"running","started":"2026-11-24T06:12:40+08:00"},"queued":2},{"name":"!","sandboxed":false,"busy":false}]}}
+{"link":"summary","dir":"down","wire":{"shells":[{"name":"1","sandboxed":true,"busy":false,"command":{"id":"h2","text":"make test","origin":"agent","state":"finished","started":"2026-11-24T06:01:10+08:00","ended":"2026-11-24T06:03:55+08:00","status":0}},{"name":"2","sandboxed":true,"busy":false,"command":{"id":"h9","text":"sleep 600","origin":"agent","state":"stopped","started":"2026-11-24T06:02:00+08:00","ended":"2026-11-24T06:09:31+08:00","status":130},"uncollected":1},{"name":"!","sandboxed":false,"busy":false,"command":{"id":"h1","text":"cargo test","origin":"agent","state":"failed","started":"2026-11-24T05:58:20+08:00","ended":"2026-11-24T05:59:02+08:00","status":101}}]}}
+{"link":"summary","dir":"down","wire":{"shells":[{"name":"1","sandboxed":true,"busy":false},{"name":"2","sandboxed":true,"busy":true,"command":{"id":"h11","text":"git status","origin":"human","state":"running","started":"2026-11-24T06:14:03+08:00"},"queued":1},{"name":"!","sandboxed":false,"busy":false}]}}
+{"link":"summary","dir":"down","wire":{"shells":[{"name":"1","sandboxed":true,"busy":true,"label":"dev-server","command":{"id":"h4","text":"npm run dev","origin":"agent","state":"background","started":"2026-11-26T08:10:02+08:00"}},{"name":"2","sandboxed":true,"busy":false,"label":"cargo-build"},{"name":"!","sandboxed":false,"busy":false}]}}
+{"link":"summary","dir":"down","wire":{"shells":[{"name":"1","sandboxed":true,"busy":true,"status":"sleeping","command":{"id":"h7","text":"sleep-until-ci","origin":"agent","state":"running","started":"2026-12-05T09:00:00+08:00","wakes":"2026-12-05T09:05:00+08:00"}},{"name":"2","sandboxed":true,"busy":false},{"name":"!","sandboxed":false,"busy":false}]}}
+{"link":"watcher","dir":"down","wire":{"type":"shell-size","shell":"1","rows":24,"cols":80,"control":true}}
+{"link":"watcher","dir":"down","wire":{"type":"shell-output","shell":"1","data":"JCA="}}
+{"link":"watcher","dir":"down","wire":{"type":"shell-command","shell":"1","id":"h1","command":"cd docs","origin":"human-shared"}}
+{"link":"watcher","dir":"down","wire":{"type":"shell-done","shell":"1","id":"h1","status":0,"duration_ms":4,"cwd":"docs"}}
+{"link":"watcher","dir":"down","wire":{"type":"shell-command","shell":"1","id":"h2","command":"cargo build","origin":"agent","call":"toolu_01S"}}
+{"link":"watcher","dir":"down","wire":{"type":"shell-output","shell":"1","data":"Q29tcGlsaW5nIG1pY3JvcHJvdG9jb2wNCg=="}}
+{"link":"watcher","dir":"down","wire":{"type":"shell-done","shell":"1","id":"h2","status":130,"duration_ms":41200,"cwd":"docs"}}
+{"link":"watcher","dir":"down","wire":{"type":"shell-command","shell":"!","id":"h1","command":"cd /tmp","origin":"human"}}
+{"link":"watcher","dir":"down","wire":{"type":"shell-done","shell":"!","id":"h1","status":0,"duration_ms":2}}
+{"link":"watcher","dir":"up","wire":{"type":"shell-input","shell":"1","data":"Aw=="}}
+{"link":"watcher","dir":"up","wire":{"type":"shell-resize","shell":"1","rows":40,"cols":120}}
+{"link":"watcher","dir":"up","wire":{"type":"shell-take-control","shell":"1"}}
+{"link":"watcher","dir":"up","wire":{"type":"shell-take-control","shell":"2","rows":30,"cols":100}}
+{"link":"watcher","dir":"up","wire":{"type":"shell-open"}}
+{"link":"watcher","dir":"up","wire":{"type":"shell-open","sandboxed":false}}
+{"link":"watcher","dir":"up","wire":{"type":"shell-close","shell":"2"}}
+{"link":"watcher","dir":"up","wire":{"type":"shell-stop","shell":"1","id":"h4"}}

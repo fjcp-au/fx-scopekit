@@ -1,0 +1,26 @@
+{"dir":"control_down","note":"start: who the agent is, where its package is, and that the harness offers agent-shells","wire":{"type":"shells_identity","agent":"2026-12-03-140112+0800-engineer","home":"/Users/me/ms/agents/engineer.agent","tmp":"/Users/me/ms/tmp/2026-12-03-140112+0800","package":"/Users/me/ms/agents/engineer.agent","agent_shells":true}}
+{"dir":"control_up","note":"the toolbox reran shells.json at its start","wire":{"type":"shells_resumed","shells":[{"label":"dev","command":"npm run dev"}]}}
+{"dir":"up","note":"the toolbox's first frame at every start: close every shell held for this link","wire":{"type":"shells-reset"}}
+{"dir":"up","wire":{"type":"shell-opened","shell":"1","cwd":"/Users/me/ms","sandboxed":true}}
+{"dir":"up","wire":{"type":"shell-opened","shell":"2","cwd":"/Users/me/ms","sandboxed":true,"label":"dev"}}
+{"dir":"down","note":"the user opens the unsandboxed shell, after maha's local-only gate","wire":{"type":"shell-open","req":"macs-1","sandboxed":false,"rows":24,"cols":80}}
+{"dir":"up","note":"answers req macs-1","wire":{"type":"shell-opened","shell":"!","cwd":"/Users/me/ms","sandboxed":false,"req":"macs-1"}}
+{"dir":"down","wire":{"type":"shell-open","req":"isos-1"}}
+{"dir":"up","note":"at the shell limit; answers req isos-1","wire":{"type":"shell-open-refused","sandboxed":true,"reason":"busy","req":"isos-1"}}
+{"dir":"up","wire":{"type":"shell-command","shell":"1","id":"h2","command":"cargo build","origin":"agent","call":"toolu_01S"}}
+{"dir":"up","wire":{"type":"shell-output","shell":"1","data":"Q29tcGlsaW5nIG1pY3JvcHJvdG9jb2wNCg=="}}
+{"dir":"up","wire":{"type":"shell-info","shell":"1","info":{"name":"1","sandboxed":true,"busy":true,"command":{"id":"h2","text":"cargo build","origin":"agent","state":"running","started":"2026-12-03T14:01:12+08:00"}}}}
+{"dir":"down","wire":{"type":"shell-input","shell":"1","data":"cQ=="}}
+{"dir":"down","wire":{"type":"shell-resize","shell":"1","rows":40,"cols":120}}
+{"dir":"down","wire":{"type":"shell-take-control","shell":"1","rows":40,"cols":120}}
+{"dir":"down","wire":{"type":"shell-stop","shell":"1","id":"h2"}}
+{"dir":"up","wire":{"type":"shell-done","shell":"1","id":"h2","status":130,"duration_ms":41200,"cwd":"/Users/me/ms/docs"}}
+{"dir":"down","note":"a $ line the user typed","wire":{"type":"shell-line","shell":"1","id":"h3","command":"ls","origin":"human","stdin":"terminal","cwd":"/Users/me/ms/docs"}}
+{"dir":"up","wire":{"type":"shell-command","shell":"1","id":"h3","command":"ls","origin":"human"}}
+{"dir":"up","wire":{"type":"shell-done","shell":"1","id":"h3","status":0,"duration_ms":12}}
+{"dir":"down","wire":{"type":"shell-close","shell":"2"}}
+{"dir":"up","wire":{"type":"shell-closed","shell":"2","status":129}}
+{"dir":"control_down","note":"the agent's own restart: which shells run a command?","wire":{"type":"busy_shells","id":"b1"}}
+{"dir":"control_up","wire":{"type":"busy_shells","id":"b1","shells":[{"shell":"1","command":"cargo build"},{"shell":"2","label":"dev","command":"npm run dev","resume":true}]}}
+{"dir":"shells_file","note":"shells.json in the agent's package","wire":{"version":1,"shells":[{"label":"dev","cwd":"/Users/me/ms","command":"npm run dev"}]}}
+{"dir":"stopped_file","note":"stopped.json, beside it","wire":{"version":1,"shells":[{"label":"dev","command":"npm run dev"}]}}

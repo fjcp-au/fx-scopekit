@@ -1,0 +1,17 @@
+{"link": "override", "note": "limited at the switch: the limit is recorded", "wire": {"provider": "fireworks", "since": "2026-11-28 20:55:27+08:00", "by": "felix", "limit": {"kind": "window", "source": "claude-subscription", "window": "five_hour", "resets_at": 1796083200, "topup": true}}}
+{"link": "override", "note": "not limited: no limit", "wire": {"provider": "fireworks", "since": "2026-11-28 20:55:27+08:00", "by": "arch/comms"}}
+{"link": "scope", "note": "named agents", "wire": {"agents": ["engineer", "arch/comms"]}}
+{"link": "scope", "note": "every agent of the macrospace", "wire": {"all": true}}
+{"link": "result", "note": "switched, limited: the reset is named", "wire": {"agent": "arch/engineer", "outcome": "switched", "model": {"from": "claude-code/opus (large)", "to": "fireworks/kimi (large)"}, "resets_at": 1796083200}}
+{"link": "result", "note": "already on it", "wire": {"agent": "arch/comms", "outcome": "already"}}
+{"link": "result", "note": "left as it was", "wire": {"agent": "arch/old", "outcome": "not-switched", "detail": "no emergency provider is set for this microspace"}}
+{"link": "result", "note": "refused", "wire": {"agent": "arch/x", "outcome": "refused", "detail": "the agent is mid-turn on a shell"}}
+{"link": "accounts", "note": "an active account with both windows, and default with the weekly alone", "wire": {"accounts": [{"name": "work", "active": true, "usage": {"source": "claude-subscription", "observed_at": 1796072400, "status": "allowed", "resets_at": 1796083200, "limiting_window": "five_hour", "windows": [{"name": "five_hour", "utilization": 0.24, "resets_at": 1796083200, "status": "allowed"}, {"name": "seven_day", "utilization": 0.17, "resets_at": 1796515200, "status": "allowed"}], "account": "work"}}, {"name": "default", "shown": "anthropic", "usage": {"source": "claude-subscription", "observed_at": 1796072000, "status": "allowed", "windows": [{"name": "seven_day", "utilization": 0.4, "resets_at": 1796515200, "status": "allowed"}], "account": "default"}, "spend": {"source": "claude-subscription", "fetched_at": 1796072000, "enabled": true, "used": {"amount_minor": 120, "currency": "USD", "exponent": 2}, "capped": false, "balance": {"amount_minor": 5000, "currency": "USD", "exponent": 2}, "account": "default"}}], "emergency_providers": ["fireworks"]}}
+{"link": "accounts", "note": "an account never seen, and no emergency provider", "wire": {"accounts": [{"name": "spare"}]}}
+{"link": "entry", "note": "switched on", "wire": {"kind": "emergency", "state": "on", "provider": "fireworks", "by": "felix"}}
+{"link": "entry", "note": "switched back", "wire": {"kind": "emergency", "state": "off", "provider": "fireworks", "by": "felix"}}
+{"link": "entry", "note": "the emergency context compacted", "wire": {"kind": "emergency_compaction", "summary": "We were fixing the wire.", "core": "fireworks", "pre_tokens": 90000, "post_tokens": 4000}}
+{"link": "entry", "note": "the emergency context cleared", "wire": {"kind": "emergency_clear"}}
+{"link": "flags", "note": "a summary of an agent that is switched", "wire": {"emergency": true, "emergency_provider": "fireworks"}}
+{"link": "flags", "note": "a summary of an agent that could be", "wire": {"emergency_provider": "fireworks"}}
+{"link": "limit", "note": "a credit-out on the emergency provider", "wire": {"kind": "credit", "provider": "fireworks", "emergency": true}}

@@ -1,0 +1,14 @@
+/worktrees/
+.microspace/mail/
+.DS_Store
+/.build/
+/.swiftpm/
+*.tmp
+/tmp/
+__pycache__/
+**/*.agent/conversation/
+*.agent/
+z_archive/
+**/*.agent/shells.json*
+**/*.agent/stopped.json*
+**/*.agent/reminders.json*

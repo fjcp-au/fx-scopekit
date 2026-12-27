@@ -1,0 +1,312 @@
+{"case": "catalog", "dir": "out", "wire": {"type": "hello", "protocol": 2, "version": "1.40.0"}}
+{"case": "catalog", "dir": "out", "wire": {"type": "hello", "protocol": 2, "version": "1.41.0", "features": ["some-addition"]}}
+{"case": "catalog", "dir": "out", "wire": {"type": "hello", "protocol": 2, "version": "1.41.0", "features": ["editor-context"]}}
+{"case": "catalog", "dir": "out", "wire": {"type": "hello", "protocol": 2, "version": "1.41.0", "ui": {"prompt_template": "{time} mica ", "tab_title_template": "mica: {activity}", "alert_sound": "", "microspace": "/Users/me/Development/fx-microharness", "history_file": "/Users/me/Library/Application Support/fx-microharness/readline-history", "completions": ["provider", "new-convo", "switch-convo"]}}}
+{"case": "catalog", "dir": "out", "wire": {"type": "hello", "protocol": 2, "version": "7.18.0", "ui": {"prompt_template": "{time} mica ", "tab_title_template": "mica: {activity}", "alert_sound": "", "microspace": "/Users/me/Development/fx-microharness", "history_file": "/tmp/readline-history", "completions": ["provider", "agent-wake", "new"], "arguments": {"provider": ["default", "claude-code", "anthropic"], "agent-wake": ["current", "engineer", "reviewer"]}}}}
+{"case": "catalog", "dir": "out", "wire": {"type": "answer-delta", "text": "Done.\n\n| file "}}
+{"case": "catalog", "dir": "out", "wire": {"type": "history", "entry": {"kind": "user", "seq": 1, "at": "2026-10-30T15:12:04+11:00", "text": "Which tests cover the proxy?"}}}
+{"case": "catalog", "dir": "out", "wire": {"type": "history", "entry": {"kind": "assistant", "seq": 2, "at": "2026-10-30T15:12:09+11:00", "text": "The proxy's own suite, `crates/mica-proxy/src/tests.rs`.", "calls": 0}}}
+{"case": "catalog", "dir": "out", "wire": {"type": "history", "entry": {"kind": "notice", "seq": 3, "at": "2026-10-30T15:12:11+11:00", "text": "net: DENIED uploads.github.com:443 --- denied by the sandbox network rules", "voice": "harness", "net": {"call": "toolu_01G", "verdict": "denied", "host": "uploads.github.com", "port": 443, "rule": "{ action = \"allow\", op = \"network\", host = \"uploads.github.com\", port = 443 }", "reason": "denied by the sandbox network rules"}}}}
+{"case": "catalog", "dir": "out", "wire": {"type": "history-done", "omitted": 0}}
+{"case": "catalog", "dir": "out", "wire": {"type": "history-done", "omitted": 412}}
+{"case": "catalog", "dir": "out", "wire": {"type": "history-begin", "conversation": "2026-10-30-151200+1100", "reason": "start"}}
+{"case": "catalog", "dir": "out", "wire": {"type": "history-begin", "conversation": "2026-10-29-090000+1100", "reason": "switch"}}
+{"case": "catalog", "dir": "out", "wire": {"type": "history-begin", "conversation": "2026-10-30-151200+1100", "reason": "request", "tag": "isoscope-2"}}
+{"case": "catalog", "dir": "out", "wire": {"type": "history-begin", "conversation": "2026-10-30-151200+1100", "reason": "more", "tag": "scroll-1"}}
+{"case": "catalog", "dir": "out", "wire": {"type": "entry", "entry": {"kind": "user", "seq": 22, "at": "2026-10-30T17:35:20+11:00", "text": "Push it.\n\n[cwd: $/]"}}}
+{"case": "catalog", "dir": "out", "wire": {"type": "entry", "entry": {"kind": "shell", "seq": 20, "at": "2026-10-30T17:35:02+11:00", "command": "git log --oneline -1", "output": "b71e0c2 proxy: a reset during the handshake is retried once\n", "code": 0, "shared": true}}}
+{"case": "catalog", "dir": "out", "wire": {"type": "entry", "entry": {"kind": "retract", "seq": 17, "at": "2026-10-30T15:15:40+11:00", "of": 15, "reason": "the model produced no content"}}}
+{"case": "catalog", "dir": "out", "wire": {"type": "conversation-divider", "id": "tabs"}}
+{"case": "catalog", "dir": "out", "wire": {"type": "conversation-divider", "id": "093512", "fresh": true}}
+{"case": "catalog", "dir": "out", "wire": {"type": "answer", "text": "Done.\n\n| file | lines |\n|---|---|\n| a.rs | 12 |"}}
+{"case": "catalog", "dir": "out", "wire": {"type": "notice", "text": "[WARNING: careful]", "voice": "harness", "blank_after": false, "separate": true, "severity": "warning"}}
+{"case": "catalog", "dir": "out", "wire": {"type": "notice", "text": "[ERROR: unknown command '/nope']", "voice": "harness", "blank_after": false, "severity": "error"}}
+{"case": "catalog", "dir": "out", "wire": {"type": "notice", "text": "net: DENIED uploads.github.com:443 --- denied by the sandbox network rules", "voice": "harness", "blank_after": false, "severity": "warning", "net": {"call": "toolu_01G", "verdict": "denied", "host": "uploads.github.com", "port": 443, "rule": "{ action = \"allow\", op = \"network\", host = \"uploads.github.com\", port = 443 }", "reason": "denied by the sandbox network rules"}}}
+{"case": "catalog", "dir": "out", "wire": {"type": "notice", "text": "[interrupted]", "voice": "plain", "blank_after": true}}
+{"case": "catalog", "dir": "out", "wire": {"type": "thinking-dot"}}
+{"case": "catalog", "dir": "out", "wire": {"type": "thinking-delta", "text": "Let me check the file first. "}}
+{"case": "catalog", "dir": "out", "wire": {"type": "tool-banner", "name": "READ FILE", "args": "src/main.rs", "attention": "plain"}}
+{"case": "catalog", "dir": "out", "wire": {"type": "tool-banner", "name": "RUN SHELL", "args": "cargo test\ncargo clippy", "attention": "stop"}}
+{"case": "catalog", "dir": "out", "wire": {"type": "tool-banner", "name": "RUN SAFE SCRIPT", "args": "greet", "attention": "warn"}}
+{"case": "catalog", "dir": "out", "wire": {"type": "tool-banner", "name": "EDIT FILE", "args": "src/main.rs", "attention": "plain", "tool": "edit-file", "arguments": {"path": "src/main.rs", "old_string": "fn old", "new_string": "fn new", "expected_sha": "3f2a9c1b7d4e"}}}
+{"case": "catalog", "dir": "out", "wire": {"type": "tool-result", "tool": "edit-file", "ok": true, "summary": "edited src/main.rs: 1 replacement, now 40 lines, sha=8b1d0e6c2a95"}}
+{"case": "catalog", "dir": "out", "wire": {"type": "tool-result", "tool": "run-shell", "ok": false, "summary": "exit code 101"}}
+{"case": "catalog", "dir": "out", "wire": {"type": "tool-banner", "name": "RUN SHELL", "args": "cargo test", "attention": "plain", "tool": "run-shell", "arguments": {"command": "cargo test"}, "call": "c17", "sandboxed": true}}
+{"case": "catalog", "dir": "out", "wire": {"type": "tool-banner", "name": "RUN SHELL", "args": "git push", "attention": "stop", "tool": "run-shell", "arguments": {"command": "git push"}, "call": "c18", "sandboxed": false}}
+{"case": "catalog", "dir": "out", "wire": {"type": "tool-output", "call": "c17", "stream": "stdout", "text": "   Compiling foo v0.1.0\n"}}
+{"case": "catalog", "dir": "out", "wire": {"type": "tool-output", "call": "c17", "stream": "stderr", "text": "warning: unused import\n", "dropped": 20480}}
+{"case": "catalog", "dir": "out", "wire": {"type": "tool-output", "call": "c17", "stream": "stdout", "text": "test a ... ok\ntest b ... ok\rtest c ... ", "tail": true}}
+{"case": "catalog", "dir": "out", "wire": {"type": "tool-result", "tool": "run-shell", "ok": true, "summary": "exit code 0", "call": "c17"}}
+{"case": "catalog", "dir": "out", "wire": {"type": "tool-result", "tool": "run-shell", "ok": true, "summary": "exit code 0", "call": "c17", "output": "test a ... ok\n[... 8960 bytes left out ...]\ntest z ... ok\n", "output_bytes": 9000}}
+{"case": "catalog", "dir": "out", "wire": {"type": "tool-result", "tool": "output-show", "ok": true, "summary": "exit code 0", "call": "c21", "output": "cwd: /Users/me/Development/fx-agents/fx-agents-arch\nexit code: 0\n--- output ---\n| ID | Item |\n| -- | ---- |\n| 084235 | output to the transcript |\n", "show": {"format": "markdown", "text": "| ID | Item |\n| -- | ---- |\n| 084235 | output to the transcript |\n", "base": "$/"}}}
+{"case": "catalog", "dir": "out", "wire": {"type": "history", "entry": {"kind": "tool_result", "seq": 24, "at": "2026-12-02T16:56:29+08:00", "call_id": "toolu_01H", "tool": "output-show", "ok": true, "content": "cwd: /Users/me/Development/fx-agents/fx-agents-arch\nexit code: 0\n--- output ---\n| ID | Item |\n| -- | ---- |\n| 084235 | output to the transcript |\n", "show": {"format": "markdown", "text": "| ID | Item |\n| -- | ---- |\n| 084235 | output to the transcript |\n", "base": "$/"}}}}
+{"case": "catalog", "dir": "out", "wire": {"type": "progress", "text": "Compacting... "}}
+{"case": "catalog", "dir": "out", "wire": {"type": "progress-done", "text": "done.", "blank_after": false}}
+{"case": "catalog", "dir": "out", "wire": {"type": "activity-event", "text": "runs: cargo test", "narration": true}}
+{"case": "catalog", "dir": "out", "wire": {"type": "activity-event", "text": "net: allowed crates.io:443 × 12", "net": {"call": "toolu_01H", "verdict": "allowed", "host": "crates.io", "port": 443, "count": 12}}}
+{"case": "catalog", "dir": "out", "wire": {"type": "activity-event", "text": "net: FATAL the session proxy stopped", "net": {"verdict": "fatal", "unsandboxed": true, "reason": "the session proxy stopped"}}}
+{"case": "catalog", "dir": "out", "wire": {"type": "title", "activity": "idle"}}
+{"case": "catalog", "dir": "out", "wire": {"type": "title", "activity": "away"}}
+{"case": "catalog", "dir": "out", "wire": {"type": "title", "activity": "working"}}
+{"case": "catalog", "dir": "out", "wire": {"type": "title", "activity": "question"}}
+{"case": "catalog", "dir": "out", "wire": {"type": "title", "activity": "approval"}}
+{"case": "catalog", "dir": "out", "wire": {"type": "title", "activity": "working", "step": "compacting"}}
+{"case": "catalog", "dir": "out", "wire": {"type": "blank-line"}}
+{"case": "catalog", "dir": "out", "wire": {"type": "conversation-changed", "id": "ui-split", "stamp": "2026-10-17-101010+1100"}}
+{"case": "catalog", "dir": "out", "wire": {"type": "conversation-changed", "id": "101010", "stamp": "2026-10-17-101010+1100"}}
+{"case": "catalog", "dir": "out", "wire": {"type": "conversation-changed", "id": "ui-split"}}
+{"case": "catalog", "dir": "out", "wire": {"type": "conversation-changed", "id": ""}}
+{"case": "catalog", "dir": "out", "wire": {"type": "provider-changed", "name": "anthropic-opus"}}
+{"case": "catalog", "dir": "out", "wire": {"type": "cwd-changed", "cwd": "."}}
+{"case": "catalog", "dir": "out", "wire": {"type": "cwd-changed", "cwd": "docs/fixtures"}}
+{"case": "catalog", "dir": "out", "wire": {"type": "approval-declined", "command": "run-shell-unsandboxed: brew upgrade"}}
+{"case": "catalog", "dir": "out", "wire": {"type": "usage", "input": 1234, "cache_read": 40, "cache_created": 12, "cached": 56, "output": 789, "reasoning": 101, "latency_ms": 2468, "ttft_ms": 412}}
+{"case": "catalog", "dir": "out", "wire": {"type": "context-status", "percent": 37, "cache_expires_at": "2026-11-13T13:20:00Z"}}
+{"case": "catalog", "dir": "out", "wire": {"type": "context-status", "percent": 38}}
+{"case": "catalog", "dir": "out", "wire": {"type": "context-status", "percent": 38, "tokens": 134000, "max_tokens": 100000}}
+{"case": "catalog", "dir": "out", "wire": {"type": "prompt", "percent": 12, "provider": "anthropic-opus", "conversation": "ui-split", "cache_expires_at": null}}
+{"case": "catalog", "dir": "out", "wire": {"type": "prompt", "percent": 42, "provider": "claude-code", "conversation": "ui-split", "cache_expires_at": "2026-11-13T13:20:00Z"}}
+{"case": "catalog", "dir": "out", "wire": {"type": "prompt", "percent": 42, "provider": "claude-code", "conversation": "ui-split", "cache_expires_at": null, "tokens": 134000, "max_tokens": 100000}}
+{"case": "catalog", "dir": "out", "wire": {"type": "context-status", "percent": 38, "tokens": 38000, "max_tokens": 100000, "estimate": true}}
+{"case": "catalog", "dir": "out", "wire": {"type": "prompt", "percent": 38, "provider": "claude-code", "conversation": "ui-split", "cache_expires_at": null, "tokens": 38000, "max_tokens": 100000, "estimate": true}}
+{"case": "catalog", "dir": "out", "wire": {"type": "approve", "command": "run-shell-unsandboxed: brew upgrade", "detail": "{\"command\": \"brew upgrade\", \"timeout\": 600}"}}
+{"case": "catalog", "dir": "out", "wire": {"type": "approve", "command": "fetch-url-unsandboxed: https://example.com/", "detail": ""}}
+{"case": "catalog", "dir": "out", "wire": {"type": "approve", "command": "chrome-read-unsandboxed: https://docs.rs/serde", "detail": "{\"host\": \"docs.rs\"}", "read_pass_host": "docs.rs"}}
+{"case": "catalog", "dir": "out", "wire": {"type": "approve", "command": "chrome-tabs-unsandboxed", "detail": "{}", "read_pass_host": ""}}
+{"case": "catalog", "dir": "out", "wire": {"type": "approve", "command": "remember --- /remember 2026-12-06", "detail": "", "five_minutes": false}}
+{"case": "catalog", "dir": "out", "wire": {"type": "approve", "command": "run-shell: ls", "detail": "", "five_minutes": true}}
+{"case": "catalog", "dir": "out", "wire": {"type": "reply", "request": "Which branch should I base this on?"}}
+{"case": "catalog", "dir": "out", "wire": {"type": "shell", "command": "git log --oneline -3", "shared": true, "cwd": "."}}
+{"case": "catalog", "dir": "out", "wire": {"type": "shell", "command": "ls", "shared": false, "cwd": "docs"}}
+{"case": "catalog", "dir": "in", "wire": {"type": "line", "text": "add a --provider flag to the CLI"}}
+{"case": "catalog", "dir": "in", "wire": {"type": "line", "text": "first line\nsecond line"}}
+{"case": "catalog", "dir": "in", "wire": {"type": "line", "text": "make this uppercase", "editor_context": {"kind": "editor", "path": "Sources/App/EditorViews.swift", "selection": {"from": {"line": 42, "column": 5}, "to": {"line": 48, "column": 20}}, "cursor": {"line": 48, "column": 20}, "text": "the selected text", "truncated_lines": null, "also_open": ["docs/README.md", "Package.swift"], "rev": null}}}
+{"case": "catalog", "dir": "in", "wire": {"type": "line", "text": "what does this function do?", "editor_context": {"kind": "editor", "path": "src/editor.rs", "selection": null, "cursor": {"line": 120, "column": 1}, "text": null, "truncated_lines": null, "also_open": [], "rev": 7}}}
+{"case": "catalog", "dir": "in", "wire": {"type": "line", "text": "tidy this section", "editor_context": {"kind": "editor", "path": "docs/technical-design.md", "selection": {"from": {"line": 10, "column": 1}, "to": {"line": 321, "column": 1}}, "cursor": {"line": 321, "column": 1}, "text": null, "truncated_lines": 312, "also_open": ["docs/README.md"], "rev": null}}}
+{"case": "catalog", "dir": "in", "wire": {"type": "line", "text": "make the arrows thicker in this file", "editor_context": {"kind": "viewer", "path": "docs/c1.svg", "selection": null, "cursor": null, "text": null, "truncated_lines": null, "also_open": [], "rev": null}}}
+{"case": "catalog", "dir": "in", "wire": {"type": "line", "text": ""}}
+{"case": "catalog", "dir": "in", "wire": {"type": "line", "text": "$$git status"}}
+{"case": "catalog", "dir": "in", "wire": {"type": "line", "text": "/provider glm"}}
+{"case": "catalog", "dir": "in", "wire": {"type": "quit"}}
+{"case": "catalog", "dir": "in", "wire": {"type": "decision", "answer": "y"}}
+{"case": "catalog", "dir": "in", "wire": {"type": "decision", "answer": "n: use the sandboxed fetch instead"}}
+{"case": "catalog", "dir": "in", "wire": {"type": "decision", "answer": "5"}}
+{"case": "catalog", "dir": "in", "wire": {"type": "decision", "answer": "r"}}
+{"case": "catalog", "dir": "in", "wire": {"type": "answer", "text": "main, please\nand keep the history linear"}}
+{"case": "catalog", "dir": "in", "wire": {"type": "shell", "command": "git log --oneline -3", "output": "9db0cd9 1.40.2\n243d182 tweaks\n31ca149 Merge pull request #9\n", "code": 0}}
+{"case": "catalog", "dir": "in", "wire": {"type": "shell", "command": "cd fixtures", "output": "", "code": 0, "cwd": "docs/fixtures"}}
+{"case": "catalog", "dir": "in", "wire": {"type": "shell", "command": "cd /tmp", "output": "", "code": 0, "cwd_outside": "/private/tmp"}}
+{"case": "catalog", "dir": "in", "wire": {"type": "interrupted"}}
+{"case": "catalog", "dir": "in", "wire": {"type": "interrupt"}}
+{"case": "catalog", "dir": "in", "wire": "interrupt"}
+{"case": "catalog", "dir": "in", "wire": {"type": "eof"}}
+{"case": "catalog", "dir": "in", "wire": {"type": "replay"}}
+{"case": "catalog", "dir": "in", "wire": {"type": "replay", "tag": "isoscope-2"}}
+{"case": "catalog", "dir": "in", "wire": {"type": "replay-more", "before": 15}}
+{"case": "catalog", "dir": "in", "wire": {"type": "replay-more", "before": 15, "count": 4, "conversation": "2026-10-30-151200+1100", "tag": "scroll-1"}}
+{"case": "catalog", "dir": "out", "wire": {"type": "open-file-viewer", "path": "docs/images/concepts.svg"}}
+{"case": "catalog", "dir": "out", "wire": {"type": "open-file-viewer", "path": "docs/images/concepts.svg", "window": true}}
+{"case": "catalog", "dir": "out", "wire": {"type": "open-file-editor", "path": "docs/editor-protocol.md"}}
+{"case": "catalog", "dir": "in", "wire": {"type": "harness", "features": ["viewer"], "version": "0.17.0"}}
+{"case": "catalog", "dir": "in", "wire": {"type": "harness", "features": []}}
+{"case": "catalog", "dir": "in", "wire": {"type": "harness", "features": ["viewer", "conversation-deleted"], "version": "0.18.0"}}
+{"case": "catalog", "dir": "in", "wire": {"type": "harness", "features": ["viewer", "conversation-deleted", "editor"], "version": "0.19.0"}}
+{"case": "catalog", "dir": "in", "wire": {"type": "editors", "paths": ["docs/editor-protocol.md", "src/editor.rs"]}}
+{"case": "catalog", "dir": "in", "wire": {"type": "editors", "paths": []}}
+{"case": "catalog", "dir": "out", "wire": {"type": "conversation-deleted", "conversation": "2026-11-11-101500+1100-scratch"}}
+{"case": "catalog", "dir": "out", "wire": {"type": "restart-requested", "reason": "config changed"}}
+{"case": "catalog", "dir": "out", "wire": {"type": "restart-requested"}}
+{"case": "catalog", "dir": "in", "wire": {"type": "harness", "features": ["viewer", "restart-requested"], "version": "0.22.0"}}
+{"case": "catalog", "dir": "out", "wire": {"type": "view-input", "payload": {"type": "editor-refresh", "tag": "f1"}}}
+{"case": "catalog", "dir": "out", "wire": {"type": "view-input", "payload": {"type": "editor-edit", "base_rev": 7, "changes": [{"from": 11, "to": 23, "text": "Hello, everyone"}], "tag": "f2"}}}
+{"case": "catalog", "dir": "out", "wire": {"type": "view-input", "payload": {"type": "editor-selection", "rev": 8, "selection": {"from": 11, "to": 26}, "tag": "f3"}}}
+{"case": "catalog", "dir": "out", "wire": {"type": "file-moved", "from": "docs/notes.md", "to": "docs/meeting-notes.md"}}
+{"case": "catalog", "dir": "in", "wire": {"type": "view-event", "payload": {"type": "editor-state", "state": "ok", "rev": 7, "saved_rev": 7, "tag": "f1"}}}
+{"case": "catalog", "dir": "in", "wire": {"type": "view-event", "payload": {"type": "editor-content", "rev": 7, "path": "docs/notes.md", "media_type": "text/markdown", "length": 45, "size": 45, "sha256": "110887a158edf0d7f0e30d4bfe7337db8ba0fe23abb6fe3b57a9acd9745089c7", "modified": "2026-11-12T23:42:30+11:00", "chunk": 0, "chunks": 1, "data": "# My notes\nHello, world\nAgent line, edited.\nx", "tag": "f1"}}}
+{"case": "catalog", "dir": "in", "wire": {"type": "view-event", "payload": {"type": "editor-selection", "rev": 7, "selection": {"from": 11, "to": 23}, "origin": "writer", "tag": "f1"}}}
+{"case": "catalog", "dir": "in", "wire": {"type": "view-event", "payload": {"type": "editor-changes", "rev": 8, "base_rev": 7, "changes": [{"from": 11, "to": 23, "text": "Hello, everyone"}], "origin": "conversation"}}}
+{"case": "catalog", "dir": "in", "wire": {"type": "view-event", "payload": {"type": "editor-edit-refused", "reason": "stale", "base_rev": 7, "rev": 8, "tag": "f4"}}}
+{"case": "catalog", "dir": "in", "wire": {"type": "file-moved", "from": "docs/notes.md", "to": "archive/notes.md"}}
+{"case": "catalog", "dir": "in", "wire": {"type": "line", "text": "tighten this paragraph", "editor_context": {"kind": "editor", "path": "docs/notes.md", "selection": {"from": {"line": 2, "column": 1}, "to": {"line": 2, "column": 16}}, "cursor": {"line": 2, "column": 16}, "text": "Hello, everyone", "truncated_lines": null, "also_open": [], "rev": 8}}}
+{"case": "catalog", "dir": "out", "wire": {"type": "usage-limits", "source": "claude-subscription", "observed_at": 1794390000, "status": "allowed", "resets_at": 1794402600, "limiting_window": "five_hour", "windows": [{"name": "five_hour", "utilization": 0.24, "resets_at": 1794402600, "status": "allowed"}, {"name": "seven_day", "utilization": 0.17, "resets_at": 1794535200, "status": "allowed"}], "overage": {"status": "allowed", "in_use": false, "resets_at": 1796083200}}}
+{"case": "catalog", "dir": "out", "wire": {"type": "usage-limits", "source": "claude-subscription", "observed_at": 1794390000, "status": "allowed_warning", "resets_at": 1794402600, "limiting_window": "five_hour"}}
+{"case": "catalog", "dir": "in", "wire": {"type": "harness", "features": ["viewer", "conversation-deleted", "editor", "shells"], "version": "0.21.0"}}
+{"case": "catalog", "dir": "in", "wire": {"type": "harness", "features": ["viewer", "conversation-deleted", "editor", "shells", "shell-labels"], "version": "0.24.0"}}
+{"case": "catalog", "dir": "out", "wire": {"type": "shell-run", "call": "toolu_01S", "command": "cargo build", "cwd": ".", "timeout": 60}}
+{"case": "catalog", "dir": "out", "wire": {"type": "shell-run", "call": "toolu_01W", "command": "cargo test", "cwd": ".", "timeout": 600, "filter": "^test result|FAILED"}}
+{"case": "catalog", "dir": "out", "wire": {"type": "shell-run", "call": "toolu_01X", "command": "cargo build", "cwd": ".", "timeout": 600, "head": 20, "tail": 20}}
+{"case": "catalog", "dir": "in", "wire": {"type": "shell-result", "call": "toolu_01S", "shell": "1", "id": "h7", "state": "running", "output": "   Compiling microprotocol v1.95.0\n"}}
+{"case": "catalog", "dir": "out", "wire": {"type": "shell-wait", "call": "toolu_01T", "shell": "1", "timeout": 120}}
+{"case": "catalog", "dir": "in", "wire": {"type": "shell-result", "call": "toolu_01T", "shell": "1", "id": "h7", "state": "done", "output": "    Finished `dev` profile in 41.2s\n", "status": 0, "cwd": "."}}
+{"case": "catalog", "dir": "out", "wire": {"type": "shell-run", "call": "toolu_01U", "command": "cd docs", "shell": "2", "cwd": ".", "timeout": 60}}
+{"case": "catalog", "dir": "in", "wire": {"type": "shell-result", "call": "toolu_01U", "shell": "2", "id": "h8", "state": "done", "output": "", "status": 0, "cwd": "docs"}}
+{"case": "catalog", "dir": "out", "wire": {"type": "shell-run", "call": "toolu_01V", "command": "sudo -n true", "shell": "!", "cwd": "docs", "timeout": 30}}
+{"case": "catalog", "dir": "out", "wire": {"type": "shell-run", "call": "toolu_01Y", "command": "ls", "cwd": ".", "timeout": 30, "sandboxed": true}}
+{"case": "catalog", "dir": "out", "wire": {"type": "shell-run", "call": "toolu_01Z", "command": "sudo -n true", "shell": "!", "cwd": "docs", "timeout": 30, "sandboxed": false}}
+{"case": "catalog", "dir": "in", "wire": {"type": "shell-result", "call": "toolu_01V", "shell": "!", "id": "h1", "state": "done", "output": "", "dropped": 2048, "status": 1, "cwd_outside": "/private/tmp"}}
+{"case": "catalog", "dir": "out", "wire": {"type": "shell-run", "call": "toolu_01W", "command": "make test", "shell": "1", "cwd": ".", "timeout": 10}}
+{"case": "catalog", "dir": "in", "wire": {"type": "shell-result", "call": "toolu_01W", "shell": "1", "id": "h9", "state": "queued", "output": ""}}
+{"case": "catalog", "dir": "out", "wire": {"type": "shell-interrupt", "call": "toolu_01X", "shell": "1"}}
+{"case": "catalog", "dir": "out", "wire": {"type": "shell-interrupt", "call": "toolu_01Y", "shell": "1", "timeout": 20}}
+{"case": "catalog", "dir": "in", "wire": {"type": "shell-refused", "call": "toolu_01Z", "reason": "busy", "detail": "shells 1 to 4 are busy: shell-wait on one, or name one to queue behind it"}}
+{"case": "catalog", "dir": "in", "wire": {"type": "shell-refused", "call": "toolu_020", "reason": "idle"}}
+{"case": "catalog", "dir": "in", "wire": {"type": "line", "text": "$$ls", "shell": "2"}}
+{"case": "catalog", "dir": "in", "wire": {"type": "view-event", "payload": {"type": "diagnostic", "text": "the viewer takes no editor-edit: write the file with write-file", "tag": "f9"}}}
+{"case": "catalog", "dir": "in", "wire": {"type": "view-event", "payload": {"type": "editor-retargeted", "from": "docs/notes.md", "path": "docs/meeting-notes.md", "rev": 8}}}
+{"case": "catalog", "dir": "out", "wire": {"type": "hello", "protocol": 2, "version": "1.95.0", "features": ["editor-context"], "proxy": {"port": 50123, "open_port": 50124}}}
+{"case": "catalog", "dir": "out", "wire": {"type": "hello", "protocol": 2, "version": "1.95.0", "proxy": {"port": 50123}}}
+{"case": "catalog", "dir": "in", "wire": {"type": "view-event", "payload": {"type": "editor-refreshed", "rev": 7, "tag": "f1"}}}
+{"case": "catalog", "dir": "out", "wire": {"type": "shell-run", "call": "toolu_021", "command": "cargo test", "cwd": ".", "timeout": 600}}
+{"case": "catalog", "dir": "out", "wire": {"type": "shell-interrupt", "call": "toolu_021-interrupt", "of_call": "toolu_021", "timeout": 0}}
+{"case": "catalog", "dir": "in", "wire": {"type": "shell-result", "call": "toolu_021", "shell": "3", "id": "h12", "state": "done", "output": "running 32 tests\n^C\n", "status": 130, "cwd": "."}}
+{"case": "catalog", "dir": "in", "wire": {"type": "shell-result", "call": "toolu_021-interrupt", "shell": "3", "id": "h12", "state": "done", "output": "", "status": 130, "cwd": "."}}
+{"case": "catalog", "dir": "in", "wire": {"type": "shell-refused", "call": "toolu_022-interrupt", "reason": "no-call", "detail": "toolu_022 was answered already"}}
+{"case": "catalog", "dir": "out", "wire": {"type": "shell-run", "call": "toolu_023", "command": "cargo build", "label": "cargo-build", "cwd": ".", "timeout": 60}}
+{"case": "catalog", "dir": "in", "wire": {"type": "shell-result", "call": "toolu_023", "shell": "2", "label": "cargo-build", "id": "h13", "state": "running", "output": "   Compiling microprotocol v6.4.0\n"}}
+{"case": "catalog", "dir": "out", "wire": {"type": "shell-run", "call": "toolu_024", "command": "cargo test", "shell": "cargo-build", "label": "cargo-test", "cwd": ".", "timeout": 600}}
+{"case": "catalog", "dir": "out", "wire": {"type": "shell-wait", "call": "toolu_025", "shell": "cargo-test", "timeout": 120}}
+{"case": "catalog", "dir": "out", "wire": {"type": "shell-interrupt", "call": "toolu_026", "shell": "cargo-test"}}
+{"case": "catalog", "dir": "in", "wire": {"type": "shell-refused", "call": "toolu_027", "reason": "label-taken", "detail": "shell 2 is already named cargo-build"}}
+{"case": "catalog", "dir": "in", "wire": {"type": "shell-refused", "call": "toolu_028", "reason": "bad-label", "detail": "a label is lower-case letters, digits and hyphens, up to 24, and not a number"}}
+{"case": "catalog", "dir": "in", "wire": {"type": "shell-refused", "call": "toolu_029", "reason": "sandboxed-host", "detail": "run-shell never reaches shell !: use run-shell-unsandboxed"}}
+{"case": "catalog", "dir": "out", "wire": {"type": "provider-changed", "name": "anthropic-opus", "usage_limits": true}}
+{"case": "catalog", "dir": "out", "wire": {"type": "provider-changed", "name": "glm-api", "usage_limits": false}}
+{"case": "catalog", "dir": "out", "wire": {"type": "approve", "command": "run-shell-unsandboxed: brew upgrade", "detail": "{\"command\": \"brew upgrade\", \"timeout\": 600}", "ask": "1794481363814"}}
+{"case": "catalog", "dir": "out", "wire": {"type": "reply", "request": "Which branch should I base this on?", "ask": "1794481363815"}}
+{"case": "catalog", "dir": "out", "wire": {"type": "entry", "entry": {"kind": "user", "seq": 23, "at": "2026-11-16T09:00:00+11:00", "text": "check your macromail\n\n[cwd: $/]", "origin": "mail"}}}
+{"case": "catalog", "dir": "in", "wire": {"type": "line", "text": "check your macromail", "origin": "mail"}}
+{"case": "catalog", "dir": "in", "wire": {"type": "pause"}}
+{"case": "catalog", "dir": "out", "wire": {"type": "start-agent", "req": "toolu_01R", "name": "review-carplay", "provider": "anthropic", "model": "sonnet", "role": "review", "task": "Review docs/carplay-design.md and mail me the findings."}}
+{"case": "catalog", "dir": "out", "wire": {"type": "start-agent", "req": "toolu_01S2", "microspace": "mitp", "name": "wire-check", "provider": "anthropic", "model": "opus", "role": "other", "task": "Check the wire fixtures."}}
+{"case": "catalog", "dir": "out", "wire": {"type": "list-agents", "req": "toolu_01L"}}
+{"case": "catalog", "dir": "out", "wire": {"type": "list-agents", "req": "toolu_01M", "microspace": "mitp"}}
+{"case": "catalog", "dir": "in", "wire": {"type": "agent-started", "req": "toolu_01R", "address": "arch/review-carplay", "session": "s12"}}
+{"case": "catalog", "dir": "in", "wire": {"type": "start-refused", "req": "toolu_01S2", "reason": "bad-model", "detail": "no model 'opus9' for provider anthropic: sonnet, opus, haiku"}}
+{"case": "catalog", "dir": "in", "wire": {"type": "start-refused", "req": "toolu_01S3", "reason": "microspace-full", "active": [{"name": "arch", "address": "arch/arch", "starter": "felix", "role": "design", "state": "working"}]}}
+{"case": "catalog", "dir": "in", "wire": {"type": "agents", "req": "toolu_01L", "agents": [{"name": "arch", "address": "arch/arch", "starter": "felix", "role": "design", "provider": "anthropic/opus", "state": "idle", "started": "2026-11-19 14:30:00+11:00"}, {"name": "review-carplay", "address": "arch/review-carplay", "starter": "arch/arch", "role": "review", "provider": "anthropic/sonnet", "state": "working"}]}}
+{"case": "catalog", "dir": "in", "wire": {"type": "urgent-mail", "text": "[urgent mail from arch: \"Stop: rows 10-40 are taken\" (20261122050312-arch-mitp). Read it now (fx-macromail read --message 20261122050312-arch-mitp), then decide whether to change course before your next step.]", "ids": ["20261122050312-arch-mitp"]}}
+{"case": "catalog", "dir": "in", "wire": {"type": "harness-event", "text": "FXMacroscope started at 2026-12-03 09:00:00+11:00, after a quit at 2026-12-03 08:59:10+11:00"}}
+{"case": "catalog", "dir": "in", "wire": {"type": "line", "text": "Check the build.", "origin": "schedule", "reminder": "20261202090000-k3f9"}}
+{"case": "catalog", "dir": "out", "wire": {"type": "agent-progress", "progress": {"done": 3, "total": 7, "label": "tests", "at": "2026-11-22 13:20:00+08:00"}}}
+{"case": "catalog", "dir": "out", "wire": {"type": "agent-progress", "progress": {"done": 0, "label": "reading the design", "at": "2026-11-22 13:21:00+08:00"}}}
+{"case": "catalog", "dir": "out", "wire": {"type": "agent-progress"}}
+{"case": "catalog", "dir": "out", "wire": {"type": "meta-changed", "starred": true}}
+{"case": "catalog", "dir": "out", "wire": {"type": "meta-changed", "starred": false}}
+{"case": "catalog", "dir": "out", "wire": {"type": "hello", "protocol": 2, "version": "3.9.0", "features": ["editor-context", "pause", "rename-agent"]}}
+{"case": "catalog", "dir": "out", "wire": {"type": "agent-renamed", "req": "r1", "ok": true, "conversation": "2026-11-22-125933+0800-scratch"}}
+{"case": "catalog", "dir": "out", "wire": {"type": "agent-renamed", "req": "r2", "ok": true, "pending": true}}
+{"case": "catalog", "dir": "out", "wire": {"type": "agent-renamed", "req": "r3", "ok": false, "detail": "the name \"scratch\" is taken by another conversation"}}
+{"case": "catalog", "dir": "in", "wire": {"type": "rename-agent", "req": "r1", "name": "scratch"}}
+{"case": "catalog", "dir": "out", "wire": {"type": "hello", "protocol": 2, "version": "3.11.0", "features": ["editor-context", "pause", "unpause", "rename-agent"]}}
+{"case": "catalog", "dir": "out", "wire": {"type": "restart-requested", "reason": "reinstalled", "mid_turn": true}}
+{"case": "catalog", "dir": "in", "wire": {"type": "unpause"}}
+{"case": "catalog", "dir": "out", "wire": {"type": "approve", "command": "git-push: origin main", "detail": "{}", "ask": "1794481363816", "call_id": "toolu_01b"}}
+{"case": "catalog", "dir": "out", "wire": {"type": "limit", "limit": {"kind": "window", "source": "claude-subscription", "window": "five_hour", "resets_at": 1795688400, "topup": true, "message": "You've hit your session limit · resets 6:20pm (Australia/Perth)", "since": "2026-11-26 14:07:54+08:00", "beacon_to": "arch/comms"}}}
+{"case": "catalog", "dir": "out", "wire": {"type": "limit", "limit": {"kind": "window", "source": "claude-subscription", "account": "work", "window": "five_hour", "resets_at": 1795688400, "since": "2026-11-26 14:07:54+08:00"}}}
+{"case": "catalog", "dir": "out", "wire": {"type": "limit", "limit": {"kind": "credit", "provider": "anthropic-opus", "since": "2026-11-26 14:07:54+08:00"}}}
+{"case": "catalog", "dir": "out", "wire": {"type": "limit"}}
+{"case": "catalog", "dir": "out", "wire": {"type": "approve", "command": "resume on a cold cache", "detail": "182k tokens to re-read uncached: the last request was 3 h 12 min ago, and the cache lasts 1 h", "choices": [{"id": "send", "label": "Send"}, {"id": "compact", "label": "Compact first"}, {"id": "clear", "label": "Clear context"}, {"id": "cancel", "label": "Cancel"}], "default": "send"}}
+{"case": "catalog", "dir": "out", "wire": {"type": "approve", "command": "ask-yes-no: shall I merge the branch?", "detail": "", "choices": [{"id": "yes", "label": "Yes"}, {"id": "no", "label": "No"}, {"id": "cancel", "label": "Cancel"}], "default": "yes"}}
+{"case": "catalog", "dir": "in", "wire": {"type": "decision", "answer": "compact"}}
+{"case": "catalog", "dir": "out", "wire": {"type": "provider-changed", "name": "claude-code/opus", "usage_limits": true, "tier": "large"}}
+{"case": "catalog", "dir": "out", "wire": {"type": "provider-changed", "name": "claude-code/opus", "usage_limits": true, "tier": "large", "account": "work"}}
+{"case": "catalog", "dir": "out", "wire": {"type": "provider-changed", "name": "claude-code/opus", "usage_limits": true, "tier": "large", "account": "work", "display_name": "Claude Code", "model": "claude-opus-5-5"}}
+{"case": "catalog", "dir": "out", "wire": {"type": "cwd-changed", "cwd": "tools/fx-x/docs", "home": "tools/fx-x"}}
+{"case": "catalog", "dir": "out", "wire": {"type": "cwd-changed", "cwd": ".", "home": "."}}
+{"case": "catalog", "dir": "out", "wire": {"type": "start-agent", "req": "toolu_01T", "name": "docs-check", "provider": "claude-code", "model": "sonnet", "role": "other", "task": "Check the docs.", "tier": "small", "home": "tools/fx-x"}}
+{"case": "catalog", "dir": "out", "wire": {"type": "usage-spend", "source": "claude-subscription", "fetched_at": 1794390000, "enabled": true, "used": {"amount_minor": 541, "currency": "USD", "exponent": 2}, "capped": true, "limit": {"amount_minor": 2000, "currency": "USD", "exponent": 2}, "severity": "normal"}}
+{"case": "catalog", "dir": "out", "wire": {"type": "usage-spend", "source": "claude-subscription", "fetched_at": 1794390300, "enabled": true, "used": {"amount_minor": 541, "currency": "USD", "exponent": 2}, "capped": false, "balance": {"amount_minor": 9932, "currency": "USD", "exponent": 2}, "severity": "normal"}}
+{"case": "catalog", "dir": "out", "wire": {"type": "usage-spend", "source": "claude-subscription", "fetched_at": 1794390000, "enabled": true, "used": {"amount_minor": 2000, "currency": "USD", "exponent": 2}, "capped": true, "limit": {"amount_minor": 2000, "currency": "USD", "exponent": 2}, "limit_hit": true, "failed_at": 1794391800, "error": "rate-limited"}}
+{"case": "catalog", "dir": "out", "wire": {"type": "meta-changed", "starred": true, "stay_awake": true}}
+{"case": "catalog", "dir": "out", "wire": {"type": "meta-changed", "starred": false, "stay_awake": false}}
+{"case": "catalog", "dir": "out", "wire": {"type": "hello", "protocol": 2, "version": "6.12.0", "features": ["editor-context", "pause", "unpause", "rename-agent", "stay-awake"]}}
+{"case": "catalog", "dir": "out", "wire": {"type": "usage-limits", "source": "claude-subscription", "observed_at": 1794390000, "status": "allowed", "resets_at": 1794402600, "limiting_window": "five_hour", "account": "work"}}
+{"case": "catalog", "dir": "out", "wire": {"type": "usage-spend", "source": "claude-subscription", "fetched_at": 1794390300, "enabled": true, "used": {"amount_minor": 541, "currency": "USD", "exponent": 2}, "capped": false, "severity": "normal", "account": "work"}}
+{"case": "catalog", "dir": "out", "wire": {"type": "hello", "protocol": 2, "version": "6.13.0", "features": ["editor-context", "pause", "unpause", "rename-agent", "stay-awake", "worker-due"]}}
+{"case": "catalog", "dir": "out", "wire": {"type": "hello", "protocol": 2, "version": "6.19.0", "features": ["editor-context", "pause", "unpause", "rename-agent", "stay-awake", "worker-due", "shell-sandboxed"]}}
+{"case": "catalog", "dir": "out", "wire": {"type": "worker", "id": "20261127034512-k3f9", "kind": "run-once", "what": "idle-compact", "owner": {"agent": "2026-11-27-102745+0800-designer-7", "microspace": "arch"}, "label": "Idle compaction", "state": "running", "started": "2026-11-27T11:45:12+08:00"}}
+{"case": "catalog", "dir": "out", "wire": {"type": "worker", "id": "20261127034512-k3f9", "kind": "run-once", "what": "idle-compact", "owner": {"agent": "2026-11-27-102745+0800-designer-7", "microspace": "arch"}, "label": "Idle compaction", "state": "done", "started": "2026-11-27T11:45:12+08:00", "ended": "2026-11-27T11:45:49+08:00", "outcome": "compacted 182k to 21k tokens"}}
+{"case": "catalog", "dir": "out", "wire": {"type": "worker", "id": "20261127040310-q7m2", "kind": "background", "what": "command", "owner": {"agent": "2026-11-27-102745+0800-designer-7", "microspace": "arch"}, "parent": "20261127022745-a1c0", "label": "cargo build --release", "state": "running", "started": "2026-11-27T12:03:10+08:00", "note": "Compiling microprotocol v6.13.0", "record": "/Users/me/Development/fx-agents/arch/.microspace/workers/20261127040310-q7m2/output.log"}}
+{"case": "catalog", "dir": "out", "wire": {"type": "worker", "id": "20261127040310-q7m2", "kind": "background", "what": "command", "owner": {"agent": "2026-11-27-102745+0800-designer-7", "microspace": "arch"}, "parent": "20261127022745-a1c0", "label": "cargo build --release", "state": "failed", "started": "2026-11-27T12:03:10+08:00", "ended": "2026-11-27T12:09:55+08:00", "exit_code": 101, "outcome": "exit 101"}}
+{"case": "catalog", "dir": "out", "wire": {"type": "worker", "id": "20261127050001-b9c4", "kind": "background", "what": "limit-wait", "owner": {"agent": "2026-11-27-102745+0800-designer-7", "microspace": "arch"}, "label": "Waiting for the five-hour limit", "state": "running", "started": "2026-11-27T13:00:01+08:00", "scheduled": "2026-11-27T16:00:00+08:00"}}
+{"case": "catalog", "dir": "out", "wire": {"type": "worker-schedule", "req": "w1", "what": "prompt", "prompt": "Run the regression suite and report the failures to the user.", "label": "regression run", "schedule": {"calendar": "weekdays 18:00", "grace": "2h"}}}
+{"case": "catalog", "dir": "out", "wire": {"type": "worker-schedule", "req": "w2", "what": "prompt", "prompt": "Check the build.", "schedule": {"at": "2026-11-27T18:00:00+11:00"}}}
+{"case": "catalog", "dir": "out", "wire": {"type": "worker-schedule", "req": "w3", "what": "prompt", "prompt": "Look at the inbox.", "label": "inbox", "schedule": {"every": "2h"}}}
+{"case": "catalog", "dir": "out", "wire": {"type": "worker-cancel", "req": "w4", "worker": "20261127040000-p9x2"}}
+{"case": "catalog", "dir": "out", "wire": {"type": "harness-workers", "workers": [{"id": "20261127000000-t5s1", "kind": "run-once", "what": "tmp-sweep", "label": "Tmp sweep", "state": "scheduled", "scheduled": "2026-11-28T00:00:00+11:00"}, {"id": "20261126130000-t4r8", "kind": "run-once", "what": "audit-trim", "label": "Audit trim", "state": "done", "started": "2026-11-27T00:00:02+11:00", "ended": "2026-11-27T00:00:03+11:00", "outcome": "trimmed 3 files"}]}}
+{"case": "catalog", "dir": "out", "wire": {"type": "harness-workers", "workers": []}}
+{"case": "catalog", "dir": "out", "wire": {"type": "prompt-schedule", "req": "s1", "prompt": "Run the regression suite and report the failures to the user.", "label": "regression run", "schedule": {"calendar": "weekdays 18:00", "grace": "2h"}}}
+{"case": "catalog", "dir": "out", "wire": {"type": "prompt-schedule", "req": "s2", "prompt": "Check the build.", "schedule": {"at": "2026-12-03T18:00:00+11:00"}}}
+{"case": "catalog", "dir": "out", "wire": {"type": "prompt-cancel", "req": "s3", "id": "20261202090000-k3f9"}}
+{"case": "catalog", "dir": "out", "wire": {"type": "prompt-cancel", "req": "s4"}}
+{"case": "catalog", "dir": "out", "wire": {"type": "scheduled-prompts", "microspace": "fx-agents-arch", "prompts": [{"id": "20261202090000-k3f9", "stamp": "2026-12-02-090000+1100", "name": "designer-37", "address": "arch/designer-37", "prompt": "Check the build.", "label": "build", "schedule": {"every": "2h"}, "created": "2026-12-02T09:00:00+11:00", "next_due": "2026-12-02T13:00:00+11:00", "last_ran": "2026-12-02T11:00:00+11:00"}]}}
+{"case": "catalog", "dir": "out", "wire": {"type": "scheduled-prompts", "microspace": "fx-agents-arch", "prompts": []}}
+{"case": "catalog", "dir": "out", "wire": {"type": "scheduled-prompts", "microspace": "fx-agents-arch", "prompts": [{"id": "20261202090000-k3f9", "stamp": "2026-12-02-090000+1100", "name": "designer-37", "prompt": "Check the build.", "label": "build", "schedule": {"every": "2h"}, "created": "2026-12-02T09:00:00+11:00", "next_due": "2026-12-02T15:00:00+11:00", "queued": true}]}}
+{"case": "catalog", "dir": "out", "wire": {"type": "scheduled-prompts", "microspace": "fx-agents-arch", "prompts": [{"id": "20261208090000-m2q7", "stamp": "2026-12-08-090000+0800", "name": "engineer", "prompt": "", "label": "sweep", "schedule": {"every": "1m"}, "created": "2026-12-08T09:00:00+08:00", "next_due": "2026-12-08T09:01:00+08:00", "call": {"tool": "run-shell", "args": {"command": "./sweep.sh"}}, "timeout": 30, "last_exit": 0, "running": true}]}}
+{"case": "catalog", "dir": "out", "wire": {"type": "reminders-changed"}}
+{"case": "catalog", "dir": "in", "wire": {"type": "worker-due", "worker": "20261127040000-p9x2", "run": "20261127180000-b7q4", "prompt": "Run the regression suite and report the failures to the user.", "label": "regression run"}}
+{"case": "catalog", "dir": "in", "wire": {"type": "worker-due", "worker": "20261127040000-p9x3", "run": "20261127180001-c8r5", "prompt": "Check the build."}}
+{"case": "catalog", "dir": "in", "wire": {"type": "worker-scheduled", "req": "w1", "worker": {"id": "20261127040000-p9x2", "kind": "run-once", "what": "prompt", "owner": {"agent": "2026-11-27-102745+0800-designer-7", "microspace": "arch"}, "label": "regression run", "state": "scheduled", "schedule": {"calendar": "weekdays 18:00", "grace": "2h"}, "scheduled": "2026-11-27T18:00:00+11:00"}}}
+{"case": "catalog", "dir": "in", "wire": {"type": "worker-cancelled", "req": "w4", "worker": "20261127040000-p9x2"}}
+{"case": "catalog", "dir": "in", "wire": {"type": "worker-refused", "req": "w3", "reason": "too-soon", "detail": "every is at least 1h: each run is a model turn"}}
+{"case": "catalog", "dir": "in", "wire": {"type": "worker-refused", "req": "w4", "reason": "no-worker"}}
+{"case": "catalog", "dir": "in", "wire": {"type": "shell-result", "call": "t1", "shell": "1", "id": "3", "state": "running", "output": "Compiling microprotocol v6.13.0\n", "worker": "20261127040310-q7m2", "record": "/Users/me/Development/fx-agents/arch/.microspace/workers/20261127040310-q7m2/output.log"}}
+{"case": "catalog", "dir": "in", "wire": {"type": "worker-refused", "req": "w4", "reason": "unsupported", "detail": "only a prompt can be scheduled, not a command"}}
+{"case": "catalog", "dir": "in", "wire": {"type": "prompt-scheduled", "req": "s1", "prompt": {"id": "20261202090000-k3f9", "stamp": "2026-12-02-090000+1100", "name": "designer-37", "prompt": "Run the regression suite and report the failures to the user.", "label": "regression run", "schedule": {"calendar": "weekdays 18:00", "grace": "2h"}, "created": "2026-12-02T09:00:00+11:00", "next_due": "2026-12-02T18:00:00+11:00"}}}
+{"case": "catalog", "dir": "in", "wire": {"type": "prompt-cancelled", "req": "s3", "id": "20261202090000-k3f9", "prompts": []}}
+{"case": "catalog", "dir": "in", "wire": {"type": "prompt-cancelled", "req": "s4", "prompts": []}}
+{"case": "catalog", "dir": "in", "wire": {"type": "prompt-refused", "req": "s5", "reason": "too-soon", "detail": "every is at least 1h: each run is a model turn"}}
+{"case": "catalog", "dir": "in", "wire": {"type": "prompt-refused", "req": "s6", "reason": "no-prompt"}}
+{"case": "catalog", "dir": "in", "wire": {"type": "place", "place": {"lat": -35.28100, "lon": 149.128, "accuracy_m": 12, "locality": "Canberra", "region": "Australian Capital Territory", "country": "Australia", "time_zone": "Australia/Perth", "at": "2026-11-27T22:41:07+08:00", "source": "iphone", "source_name": "iPhone 17 Pro"}}}
+{"case": "catalog", "dir": "in", "wire": {"type": "place", "place": {"lat": 48.8566, "lon": 2.3522, "accuracy_m": 65, "time_zone": "Europe/Paris", "at": "2026-11-27T15:20:00+01:00", "source": "iphone"}}}
+{"case": "catalog", "dir": "in", "wire": {"type": "place", "place": null, "why": "stale"}}
+{"case": "catalog", "dir": "in", "wire": {"type": "place", "place": null, "why": "off"}}
+{"case": "catalog", "dir": "out", "wire": {"type": "pacing", "policy": "finish", "speed": "on-course", "slots": 4, "in_use": 3, "reason": "window", "limiting_window": "five_hour", "windows": [{"name": "five_hour", "target": 0.9, "projected": 0.87, "resets_at": 1796083200, "slots": 4}, {"name": "seven_day", "target": 0.9, "projected": 0.61, "resets_at": 1796515200, "slots": 7}], "observed_at": 1796072400}}
+{"case": "catalog", "dir": "out", "wire": {"type": "pacing", "policy": "finish", "override": {"policy": "maximum", "until": 1796083200, "by": "felix"}, "speed": "maximum", "slots": 8, "in_use": 5, "reason": "override", "windows": [{"name": "five_hour", "target": 0.9, "resets_at": 1796083200}], "observed_at": 1796072400}}
+{"case": "catalog", "dir": "out", "wire": {"type": "pacing", "policy": "finish", "speed": "stopped", "slots": 0, "in_use": 2, "reason": "reserve", "limiting_window": "five_hour", "windows": [{"name": "five_hour", "target": 0.9, "projected": 0.95, "resets_at": 1796083200, "slots": 0}], "observed_at": 1796080800}}
+{"case": "catalog", "dir": "out", "wire": {"type": "pacing", "policy": "off", "speed": "on-course", "slots": 3, "in_use": 1, "reason": "policy", "observed_at": 1796072400}}
+{"case": "catalog", "dir": "out", "wire": {"type": "pacing", "policy": "finish", "speed": "slowing", "slots": 2, "in_use": 2, "reason": "reserve", "limiting_window": "seven_day", "windows": [{"name": "five_hour", "target": 0.9, "projected": 0.7, "resets_at": 1796083200, "slots": 5, "reason": "window"}, {"name": "seven_day", "target": 0.9, "projected": 0.97, "resets_at": 1796515200, "slots": 2, "reason": "reserve"}], "max_slots": 8, "api_slots": 3, "wanting": 3, "reserve": 0.1, "credit_per_day": 5.0, "spent_today": 1.25, "observed_at": 1796072400}}
+{"case": "catalog", "dir": "out", "wire": {"type": "pacing", "policy": "finish", "speed": "on-course", "slots": 2, "in_use": 1, "reason": "window", "limiting_window": "five_hour", "observed_at": 1796072400, "account_switch": {"from": "default", "to": "work", "why": "spent"}}}
+{"case": "catalog", "dir": "out", "wire": {"type": "pacing-set", "req": "p1", "policy": "economy"}}
+{"case": "catalog", "dir": "out", "wire": {"type": "pacing-set", "req": "p2", "override": "maximum", "for": "1h"}}
+{"case": "catalog", "dir": "out", "wire": {"type": "pacing-set", "req": "p3", "back": true}}
+{"case": "catalog", "dir": "in", "wire": {"type": "pacing-answer", "req": "p1", "ok": true}}
+{"case": "catalog", "dir": "in", "wire": {"type": "pacing-answer", "req": "p2", "ok": false, "detail": "the agent is away"}}
+{"case": "catalog", "dir": "out", "wire": {"type": "provider-changed", "name": "fireworks/kimi", "usage_limits": false, "emergency": true, "emergency_provider": "fireworks"}}
+{"case": "catalog", "dir": "out", "wire": {"type": "provider-changed", "name": "claude-code/opus", "usage_limits": true, "tier": "large", "account": "work", "emergency_provider": "fireworks"}}
+{"case": "catalog", "dir": "out", "wire": {"type": "limit", "limit": {"kind": "credit", "provider": "fireworks", "emergency": true, "since": "2026-11-28 20:55:27+08:00"}}}
+{"case": "catalog", "dir": "out", "wire": {"type": "agent-command", "req": "c1", "agents": ["engineer", "arch/comms"], "command": {"kind": "provider", "name": "anthropic-sonnet"}}}
+{"case": "catalog", "dir": "out", "wire": {"type": "emergency-on", "req": "e1", "agents": ["engineer", "arch/comms"]}}
+{"case": "catalog", "dir": "out", "wire": {"type": "emergency-on", "req": "e2", "all": true}}
+{"case": "catalog", "dir": "out", "wire": {"type": "emergency-off", "req": "e3", "agents": ["engineer"]}}
+{"case": "catalog", "dir": "out", "wire": {"type": "emergency-off", "req": "e4", "all": true}}
+{"case": "catalog", "dir": "out", "wire": {"type": "claude-accounts", "accounts": [{"name": "work", "active": true, "usage": {"source": "claude-subscription", "observed_at": 1796072400, "status": "allowed", "resets_at": 1796083200, "limiting_window": "five_hour", "windows": [{"name": "five_hour", "utilization": 0.24, "resets_at": 1796083200, "status": "allowed"}, {"name": "seven_day", "utilization": 0.17, "resets_at": 1796515200, "status": "allowed"}], "account": "work"}}, {"name": "default", "shown": "anthropic", "usage": {"source": "claude-subscription", "observed_at": 1796072000, "status": "allowed", "windows": [{"name": "seven_day", "utilization": 0.4, "resets_at": 1796515200, "status": "allowed"}], "account": "default"}, "spend": {"source": "claude-subscription", "fetched_at": 1796072000, "enabled": true, "used": {"amount_minor": 120, "currency": "USD", "exponent": 2}, "capped": false, "balance": {"amount_minor": 5000, "currency": "USD", "exponent": 2}, "account": "default"}}], "emergency_providers": ["fireworks"]}}
+{"case": "catalog", "dir": "out", "wire": {"type": "claude-accounts", "accounts": []}}
+{"case": "catalog", "dir": "in", "wire": {"type": "emergency-result", "req": "e1", "results": [{"agent": "arch/engineer", "outcome": "switched", "model": {"from": "claude-code/opus (large)", "to": "fireworks/kimi (large)"}, "resets_at": 1796083200}, {"agent": "arch/comms", "outcome": "already"}]}}
+{"case": "catalog", "dir": "in", "wire": {"type": "emergency-result", "req": "e2", "results": [], "detail": "no emergency provider is set"}}
+{"case": "catalog", "dir": "out", "wire": {"type": "stop-after-turn", "req": "s1", "agent": "arch/engineer"}}
+{"case": "catalog", "dir": "out", "wire": {"type": "carry-on", "req": "s2", "agent": "arch/engineer"}}
+{"case": "catalog", "dir": "out", "wire": {"type": "red-alert", "req": "r1", "topic": "the build queue is stuck"}}
+{"case": "catalog", "dir": "in", "wire": {"type": "agent-command-result", "req": "c1", "results": [{"agent": "mitp/engineer", "outcome": "sent"}, {"agent": "arch/comms", "outcome": "not-active", "detail": "switch it from its transcript, or with --set-default-provider"}]}}
+{"case": "catalog", "dir": "in", "wire": {"type": "stop-answer", "req": "s1", "ok": true}}
+{"case": "catalog", "dir": "in", "wire": {"type": "stop-answer", "req": "s2", "ok": false, "detail": "the stop was asked by the human"}}
+{"case": "catalog", "dir": "out", "wire": {"type": "shell-run", "call": "toolu_025", "command": "sudo -n true", "shell": "!", "cwd": "docs", "timeout": 30, "sandboxed": false, "worker": "20261201040310-q7m2"}}
+{"case": "catalog", "dir": "in", "wire": {"type": "harness", "features": ["viewer", "workers", "worker-approval"], "version": "7.13.0"}}
+{"case": "catalog", "dir": "out", "wire": {"type": "worker", "id": "20261201040310-q7m2", "kind": "run-once", "what": "command", "owner": {"agent": "2026-12-01-121511+0800-engineer", "microspace": "mitp"}, "label": "sudo -n true", "state": "queued", "status": "needs-approval"}}
+{"case": "catalog", "dir": "in", "wire": {"type": "harness", "features": ["viewer", "editor", "shells", "shell-labels", "resume-shells"], "version": "0.30.0"}}
+{"case": "catalog", "dir": "out", "wire": {"type": "hello", "protocol": 2, "version": "8.4.0", "features": ["shell-sandboxed", "shells-resumed"]}}
+{"case": "catalog", "dir": "out", "wire": {"type": "shell-run", "call": "toolu_026", "command": "while true; do sleep 300; done", "label": "now-wave", "cwd": ".", "timeout": 3600, "resume": true}}
+{"case": "catalog", "dir": "in", "wire": {"type": "shells-resumed", "shells": [{"label": "now-wave", "command": "while true; do sleep 300; done"}]}}
+{"case": "catalog", "dir": "out", "wire": {"type": "mcp-token-wanted", "server": "linear", "url": "https://mcp.linear.app/mcp", "oauth": {"client_id": "c1", "scopes": ["read"], "callback_port": 8123, "metadata_url": "https://auth.example/.well-known/oauth-authorization-server"}, "reason": "insufficient_scope", "scope": "write"}}
+{"case": "catalog", "dir": "out", "wire": {"type": "mcp-login", "server": "linear"}}
+{"case": "catalog", "dir": "out", "wire": {"type": "mcp-logout", "server": "linear"}}
+{"case": "catalog", "dir": "in", "wire": {"type": "mcp-token", "server": "linear", "authorization": "fixture-not-a-secret", "state": "ok"}}
+{"case": "catalog", "dir": "in", "wire": {"type": "harness", "features": ["viewer"], "version": "0.25.0", "fenced_links": ["/Users/me/.local/share/fx-microskills/current"]}}
+{"case": "catalog", "dir": "out", "wire": {"type": "hello", "protocol": 2, "version": "7.21.0", "fenced_links": ["/Users/me/.local/share/fx-microskills/current"]}}
+{"case": "catalog", "dir": "out", "wire": {"type": "switch-requested", "agent": "2026-12-03-140112+0800"}}
+{"case": "catalog", "dir": "in", "wire": {"type": "harness", "features": ["viewer", "switch-requested"], "version": "0.26.0"}}
+{"case": "catalog", "dir": "out", "wire": {"type": "hello", "protocol": 2, "version": "8.11.0", "features": ["shell-sandboxed", "shells-resumed", "agent-shells"]}}
+{"case": "catalog", "dir": "in", "wire": {"type": "harness", "features": ["shells", "shell-labels", "resume-shells", "agent-shells"], "version": "0.27.0"}}
+{"case": "catalog", "dir": "in", "wire": {"type": "prepare-cold", "hashes": {"system": "ab12", "tools": "cd34"}}}
+{"case": "catalog", "dir": "out", "wire": {"type": "prepare-cold-result", "state": "skipped", "reason": "same-prefix"}}
+{"case": "catalog", "dir": "out", "wire": {"type": "prepare-cold-result", "state": "compacting"}}

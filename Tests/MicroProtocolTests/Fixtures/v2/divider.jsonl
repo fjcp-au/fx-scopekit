@@ -1,0 +1,19 @@
+{"dir":"out","wire":{"type":"prompt","percent":4,"provider":"anthropic-opus","conversation":"proxy-tests","cache_expires_at":null}}
+{"dir":"in","wire":{"type":"line","text":"/switch-convo tabs"}}
+{"dir":"out","wire":{"type":"conversation-changed","id":"tabs","stamp":"2026-10-29-090000+1100"}}
+{"dir":"out","wire":{"type":"cwd-changed","cwd":"docs"}}
+{"dir":"out","wire":{"type":"conversation-divider","id":"tabs"}}
+{"dir":"out","wire":{"type":"history-begin","conversation":"2026-10-29-090000+1100","reason":"switch"}}
+{"dir":"out","wire":{"type":"history","entry":{"kind":"user","seq":1,"at":"2026-10-29T09:00:12+11:00","text":"Should tabs keep their own scrollback?"}}}
+{"dir":"out","wire":{"type":"history","entry":{"kind":"assistant","seq":2,"at":"2026-10-29T09:00:20+11:00","text":"Yes: each tab is its own session, so its scrollback is its own."}}}
+{"dir":"out","wire":{"type":"history-done","omitted":0}}
+{"dir":"out","wire":{"type":"title","activity":"idle"}}
+{"dir":"out","wire":{"type":"prompt","percent":9,"provider":"anthropic-opus","conversation":"tabs","cache_expires_at":null}}
+{"dir":"in","wire":{"type":"line","text":"/new-convo"}}
+{"dir":"out","wire":{"type":"conversation-changed","id":"093512","stamp":"2026-10-31-093512+1100"}}
+{"dir":"out","wire":{"type":"cwd-changed","cwd":"."}}
+{"dir":"out","wire":{"type":"conversation-divider","id":"093512","fresh":true}}
+{"dir":"out","wire":{"type":"history-begin","conversation":"2026-10-31-093512+1100","reason":"switch"}}
+{"dir":"out","wire":{"type":"history-done","omitted":0}}
+{"dir":"out","wire":{"type":"title","activity":"idle"}}
+{"dir":"out","wire":{"type":"prompt","percent":0,"provider":"anthropic-opus","conversation":"093512","cache_expires_at":null}}

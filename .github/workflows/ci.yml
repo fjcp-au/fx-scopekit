@@ -1,0 +1,62 @@
+name: ci
+
+# Started by hand (or by `ci-run`), never on a push. The Xcode path is the laptop's Xcode,
+# pinned (132229's shape).
+#
+# The fixture drift tests compare copies with their owners' files, found by walking up from
+# the test file, so the three owners are checked out beside this repo, as on the Mac. They
+# are private: the secret SIBLINGS_READ_TOKEN is a read-only token for those three repos.
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: xcode-27
+    timeout-minutes: 60
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_27.0.app/Contents/Developer
+    defaults:
+      run:
+        working-directory: fx-scopekit
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: fx-scopekit
+          fetch-depth: 0
+
+      - uses: actions/checkout@v4
+        with:
+          repository: fjcp-au/fx-microprotocol
+          path: fx-microprotocol
+          fetch-depth: 0
+          token: ${{ secrets.SIBLINGS_READ_TOKEN }}
+
+      - uses: actions/checkout@v4
+        with:
+          repository: fjcp-au/fx-microharness
+          path: fx-microharness
+          fetch-depth: 0
+          token: ${{ secrets.SIBLINGS_READ_TOKEN }}
+
+      - uses: actions/checkout@v4
+        with:
+          repository: fjcp-au/fx-macromail
+          path: fx-macromail
+          fetch-depth: 0
+          token: ${{ secrets.SIBLINGS_READ_TOKEN }}
+
+      - name: Build, with the tests
+        run: swift build --build-tests
+
+      - name: Tests (inside the sandbox)
+        run: swift test --skip-build
+
+      - name: Type-check for iOS
+        run: scripts/typecheck-ios
+
+      - name: Build MacsSharedSwiftUI for the iOS simulator
+        run: xcodebuild -scheme MacsSharedSwiftUI -destination 'generic/platform=iOS Simulator' build

@@ -1,0 +1,33 @@
+#
+# This is the *microspace-level* config for *fx-microharness* (MICA) working on *fx-scopekit*
+#
+format  = "fx-microspace-config"
+version = 2
+
+[toolbox]
+rules = [
+    # This repo's own writable parts (the shipped rules cover the rest)
+    { action = "allow", op = "files-*",     path = "$/.swiftpm/"        },
+    { action = "allow", op = "files-*",     path = "$/.build/"          },
+    { action = "allow", op = "files-*",     path = "$/Package.resolved" },
+    { action = "allow", op = "files-*",     path = "$/Package.swift"    },
+    { action = "allow", op = "files-*",     path = "$/scripts/"         },
+    { action = "allow", op = "files-*",     path = "$/Sources/"         },
+    { action = "allow", op = "files-*",     path = "$/Tests/"           },
+
+
+    # SPECIAL TEMP DIRS: the Apple toolchain's module cache and scratch db live here,
+    # and no env var can redirect them (checked 2026-12-11, 040954).
+    # Both folders are shared by every process of the user, so a Swift agent can read and write
+    # what other agents leave there: allowed only because Xcode and SwiftPM builds need them.
+    # A per-agent $/tmp/ cannot serve: the toolchain picks these paths itself.
+    # $/.build/ above is this package's own SwiftPM build folder (`swift build` writes it);
+    # a repo that builds with SwiftPM needs it, and one that builds only through Xcode does not.
+    { action = "allow", op = "files-*",     path = "${DARWIN_USER_TEMP_DIR}/"  },
+    { action = "allow", op = "files-*",     path = "${DARWIN_USER_CACHE_DIR}/" },
+]
+
+[mail]
+# This microspace's mail, in .microspace/mail/: set up by `fx-macromail init` or `migrate`, and read by the mover at each start and restart.
+# The address other microspaces send to: lowercase letters and digits only.
+address = "scki"

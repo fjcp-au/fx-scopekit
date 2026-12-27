@@ -1,0 +1,20 @@
+{"link":"meta","step":"before","meta":{"id":"2026-11-13-231500+1100","cwd":"/Users/me/Development/notes"}}
+{"link":"relink","dir":"up","wire":{"type":"relink","conversation":"2026-11-13-231500+1100","location":"ms","path":"docs/new-notes.md"}}
+{"link":"relink","dir":"down","wire":{"type":"relinked","conversation":"2026-11-13-231500+1100","location":"ms","path":"docs/new-notes.md"}}
+{"link":"meta","step":"after","meta":{"id":"2026-11-13-231500+1100","cwd":"/Users/me/Development/notes","about":{"kind":"file","path":"docs/new-notes.md","file_id":{"device":16777234,"inode":9137}}}}
+{"link":"relink","dir":"up","wire":{"type":"relink","conversation":"2026-11-14-090000+1100","location":"ms","path":"docs/taken.md"}}
+{"link":"relink","dir":"down","wire":{"type":"error","message":"docs/taken.md already has a conversation (2026-11-12-101500+1100); open that session instead","reason":"file-has-conversation"}}
+{"link":"relink","dir":"up","wire":{"type":"relink","conversation":"2026-11-14-090000+1100","location":"ms","path":"docs/taken.md","replace":true}}
+{"link":"relink","dir":"down","wire":{"type":"error","message":"a folder conversation is never relinked over another: replace does not apply","reason":"replace-not-for-folder"}}
+{"link":"relink","dir":"up","wire":{"type":"relink","conversation":"2026-11-14-090000+1100","location":"ms","path":"../outside.md"}}
+{"link":"relink","dir":"down","wire":{"type":"error","message":"../outside.md is outside the microspace","reason":"outside-microspace"}}
+{"link":"relink","dir":"up","wire":{"type":"relink","conversation":"2026-11-14-090000+1100","location":"ms","path":"docs"}}
+{"link":"relink","dir":"down","wire":{"type":"error","message":"docs is not a file","reason":"not-a-file"}}
+{"link":"relink","dir":"up","wire":{"type":"relink","conversation":"2026-11-15-120000+1100","location":"ms","path":"docs/other.md"}}
+{"link":"relink","dir":"down","wire":{"type":"error","message":"2026-11-15-120000+1100 is held by a session this harness does not run","reason":"held-elsewhere"}}
+{"link":"relink","dir":"up","wire":{"type":"relink","conversation":"2026-11-12-101500+1100","location":"ms","path":"docs/other.md"}}
+{"link":"relink","dir":"down","wire":{"type":"error","message":"2026-11-12-101500+1100 is already a file conversation","reason":"already-a-file-conversation"}}
+{"link":"relink","dir":"up","wire":{"type":"relink","conversation":"2030-01-01-000000+1100","location":"ms","path":"docs/other.md"}}
+{"link":"relink","dir":"down","wire":{"type":"error","message":"no conversation 2030-01-01-000000+1100 in this microspace","reason":"not-found"}}
+{"link":"relink","dir":"up","wire":{"type":"relink","conversation":"2026-11-14-090000+1100","location":"ms","path":"docs/other.md"}}
+{"link":"relink","dir":"down","wire":{"type":"error","message":"an older harness: words only"}}

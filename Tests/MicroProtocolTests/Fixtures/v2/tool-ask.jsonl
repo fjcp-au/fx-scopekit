@@ -1,0 +1,10 @@
+{"dir":"control_up","note":"a line ask: the start-agent event itself, relayed to maha; the answer waits for maha","wire":{"type":"ask","call_id":41,"kind":"line","body":{"type":"start-agent","req":"c41","name":"helper","role":"review","task":"look"}}}
+{"dir":"control_down","note":"the answer, ok","wire":{"type":"answer","call_id":41,"ok":true,"body":"started mitp/helper"}}
+{"dir":"control_up","note":"a human ask: ask-human","wire":{"type":"ask","call_id":42,"kind":"human","body":{"request":"please run the build"}}}
+{"dir":"control_down","note":"the answer, refused","wire":{"type":"answer","call_id":42,"ok":false,"body":"the human is away"}}
+{"dir":"control_up","note":"a progress ask: set-progress","wire":{"type":"ask","call_id":43,"kind":"progress","body":{"done":0,"total":3,"label":"steps"}}}
+{"dir":"control_up","note":"an end ask: end-agent","wire":{"type":"ask","call_id":44,"kind":"end","body":{}}}
+{"dir":"control_up","note":"a command ask: the harness-command built-in running agent-rename","wire":{"type":"ask","call_id":45,"kind":"command","body":{"command":"agent-rename","arguments":{"name":"reviewer"}}}}
+{"dir":"control_down","note":"the commands table, at start and whenever it changes","wire":{"type":"commands","commands":[{"name":"agent-rename","description":"give an agent a name (a slug on its directory)","when":"you need to give an agent a name","schema":{"type":"object","properties":{"name":{"type":"string"}},"required":["name"]},"gate":"approve"},{"name":"star-on","description":"star this agent","schema":{"type":"object","properties":{}},"gate":"none"}]}}
+{"dir":"control_up","note":"a yes-no ask: ask-yes-no","wire":{"type":"ask","call_id":46,"kind":"yes-no","body":{"question":"shall I merge the branch?"}}}
+{"dir":"control_down","note":"the answer, a choice with text","wire":{"type":"answer","call_id":46,"ok":true,"body":"yes: after lunch"}}

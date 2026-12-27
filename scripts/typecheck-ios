@@ -1,0 +1,69 @@
+#!/bin/zsh
+# Typechecks this repo's targets for iOS, with `swiftc` against the iPhoneOS SDK, so an
+# iOS-only break (a macOS-only import, say) is caught here rather than in isoscope's
+# build. The module cache and the emitted modules go under tmp/, and macros like
+# @Observable run from the host toolchain's plugins (the iPhoneOS platform's plugin
+# server fails in the sandbox).
+#
+# Swift 6 language mode, as the package's tools version gives it.
+# MacsSharedCore is emitted as a module first, for the targets that import it.
+# MicroProtocol is emitted as a module too, for EditorCore.
+# MamaProtocol likewise, for MacroHarness (`MailRecipients`).
+# MacsShared itself (it needs swift-markdown) is left to isoscope's Xcode build.
+# ShellMarksSwiftTerm (it needs SwiftTerm) is built for iOS with xcodebuild instead.
+#
+# Usage: scripts/typecheck-ios [target ...]   (default: every target below)
+set -euo pipefail
+cd "${0:A:h}/.."
+sdk=$(xcrun --sdk iphoneos --show-sdk-path)
+out=tmp/ios-typecheck
+cache=$out/module-cache
+emitted=$out/modules
+mkdir -p $cache $emitted
+plugins="$(xcode-select -p)/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins"
+common=(-swift-version 6 -target arm64-apple-ios27.0 -sdk "$sdk" -module-cache-path $cache -plugin-path "$plugins" -I $emitted)
+
+# Each target's sources.
+typeset -A sources=(
+  MacsSharedCore Sources/MacsSharedCore
+  MacroHarness Sources/MacroHarness
+  MamaProtocol Sources/MamaProtocol
+  MicroProtocol Sources/MicroProtocol
+  MacsRemoteAPI Sources/MacsRemoteAPI
+  ShellMarks Sources/ShellMarks
+  EditorCore Sources/EditorCore
+  NanoChat Sources/NanoChat
+  FXLog Sources/FXLog
+)
+order=(MacsSharedCore MacroHarness MamaProtocol MicroProtocol MacsRemoteAPI ShellMarks EditorCore NanoChat FXLog)
+targets=("$@")
+(( $#targets )) || targets=($order)
+
+# MacsSharedCore, as a module the others import.
+swiftc -emit-module -parse-as-library $common -module-name MacsSharedCore \
+  -emit-module-path $emitted/MacsSharedCore.swiftmodule $sources[MacsSharedCore]/**/*.swift
+
+# MicroProtocol, as a module EditorCore imports.
+swiftc -emit-module -parse-as-library $common -module-name MicroProtocol \
+  -emit-module-path $emitted/MicroProtocol.swiftmodule $sources[MicroProtocol]/**/*.swift
+
+# MamaProtocol, as a module MacroHarness imports.
+swiftc -emit-module -parse-as-library $common -module-name MamaProtocol \
+  -emit-module-path $emitted/MamaProtocol.swiftmodule $sources[MamaProtocol]/**/*.swift
+
+failed=0
+for target in $targets; do
+  dir=$sources[$target]
+  if [[ -z $dir ]]; then
+    print -r -- "$target: unknown target (known: $order)"
+    failed=1
+    continue
+  fi
+  if swiftc -typecheck $common -module-name "$target" $dir/**/*.swift; then
+    print -r -- "$target: typechecks for iOS"
+  else
+    print -r -- "$target: does NOT typecheck for iOS"
+    failed=1
+  fi
+done
+exit $failed

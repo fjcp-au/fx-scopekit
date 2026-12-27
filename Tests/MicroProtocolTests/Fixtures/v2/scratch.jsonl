@@ -1,0 +1,9 @@
+{"type":"scratch-new","req":"r1"}
+{"type":"scratch-made","req":"r1","location":"/Users/me/.local/state/fx-agents/scratch/scratch","name":"scratch","session":"s7"}
+{"type":"scratch-new","req":"r2","name":"Tax questions"}
+{"type":"scratch-made","req":"r2","location":"/Users/me/.local/state/fx-agents/scratch/scratch","name":"scratch","session":"s8"}
+{"type":"scratch-new","req":"r3","name":"Tax questions"}
+{"type":"scratch-refused","req":"r3","reason":"exists","message":"an agent named \"Tax questions\" exists"}
+{"type":"scratch-new","req":"r4","name":"!!"}
+{"type":"scratch-refused","req":"r4","reason":"bad-name","message":"\"!!\" makes no agent name"}
+{"type":"microspaces","items":[{"location":"fx-microprotocol","name":"fx-microprotocol"},{"location":"/Users/me/.local/state/fx-agents/scratch/scratch","name":"scratch","scratch":true}]}

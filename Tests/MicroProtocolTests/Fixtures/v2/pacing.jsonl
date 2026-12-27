@@ -1,0 +1,25 @@
+{"link": "state", "wire": {"policy": "finish", "speed": "on-course", "slots": 4, "in_use": 3, "reason": "window", "limiting_window": "five_hour", "windows": [{"name": "five_hour", "target": 0.9, "projected": 0.87, "resets_at": 1796083200, "slots": 4}, {"name": "seven_day", "target": 0.9, "projected": 0.61, "resets_at": 1796515200, "slots": 7}], "observed_at": 1796072400}}
+{"link": "state", "wire": {"policy": "finish", "override": {"policy": "maximum", "until": 1796083200, "by": "felix"}, "speed": "maximum", "slots": 8, "in_use": 5, "reason": "override", "windows": [{"name": "five_hour", "target": 0.9, "resets_at": 1796083200}], "observed_at": 1796072400}}
+{"link": "state", "wire": {"policy": "finish", "speed": "stopped", "slots": 0, "in_use": 2, "reason": "reserve", "limiting_window": "five_hour", "windows": [{"name": "five_hour", "target": 0.9, "projected": 0.95, "resets_at": 1796083200, "slots": 0}], "observed_at": 1796080800}}
+{"link": "state", "wire": {"policy": "economy", "speed": "economy", "slots": 1, "in_use": 0, "reason": "policy", "observed_at": 1796072400}}
+{"link": "state", "wire": {"policy": "finish", "speed": "slowing", "slots": 2, "in_use": 2, "reason": "learning", "observed_at": 1796072400}}
+{"link": "state", "wire": {"policy": "off", "speed": "on-course", "slots": 3, "in_use": 1, "reason": "policy", "observed_at": 1796072400}}
+{"link": "state", "wire": {"policy": "finish", "speed": "on-course", "slots": 3, "in_use": 1, "reason": "api", "observed_at": 1796072400}}
+{"link": "state", "wire": {"policy": "finish", "speed": "slowing", "slots": 2, "in_use": 2, "reason": "reserve", "limiting_window": "seven_day", "windows": [{"name": "five_hour", "target": 0.9, "projected": 0.7, "resets_at": 1796083200, "slots": 5, "reason": "window"}, {"name": "seven_day", "target": 0.9, "projected": 0.97, "resets_at": 1796515200, "slots": 2, "reason": "reserve"}], "max_slots": 8, "api_slots": 3, "wanting": 3, "reserve": 0.1, "credit_per_day": 5.0, "spent_today": 1.25, "observed_at": 1796072400}}
+{"link": "state", "wire": {"policy": "finish", "speed": "stopped", "slots": 0, "in_use": 1, "reason": "credit", "windows": [{"name": "five_hour", "reason": "credit"}], "max_slots": 8, "wanting": 0, "credit_per_day": 5.0, "spent_today": 5.0, "observed_at": 1796072400}}
+{"link": "set", "wire": {"type": "pacing-set", "policy": "economy"}}
+{"link": "set", "wire": {"type": "pacing-set", "override": "maximum", "for": "1h"}}
+{"link": "set", "wire": {"type": "pacing-set", "override": "finish", "for": "30m"}}
+{"link": "set", "wire": {"type": "pacing-set", "override": "off", "for": "reset"}}
+{"link": "set", "wire": {"type": "pacing-set", "back": true}}
+{"link": "refused-set", "wire": {"type": "pacing-set"}}
+{"link": "refused-set", "wire": {"type": "pacing-set", "back": false}}
+{"link": "refused-set", "wire": {"type": "pacing-set", "policy": "finish", "override": "maximum"}}
+{"link": "refused-set", "wire": {"type": "pacing-set", "policy": "finish", "back": true}}
+{"link": "refused-set", "wire": {"type": "pacing-set", "policy": "finish", "for": "1h"}}
+{"link": "refused-set", "wire": {"type": "pacing-set", "policy": "turbo"}}
+{"link": "refused-set", "wire": {"type": "pacing-set", "override": "maximum", "for": "2h"}}
+{"link": "summary", "wire": {"starter": "felix", "held": "pace"}}
+{"link": "summary", "wire": {"starter": "arch/comms"}}
+{"link": "queue", "wire": {"type": "resume-queue", "state": "running", "pace": "single", "entries": [{"microspace": "a", "stamp": "s", "why": "mid-turn", "state": "starting"}, {"microspace": "b", "stamp": "t", "why": "mid-turn", "state": "queued"}]}}
+{"link": "queue", "wire": {"type": "resume-queue", "state": "running", "pace": "paced", "entries": [{"microspace": "a", "stamp": "s", "why": "mid-turn", "state": "starting"}, {"microspace": "b", "stamp": "t", "why": "mid-turn", "state": "starting"}, {"microspace": "c", "stamp": "u", "why": "standing", "state": "queued"}]}}

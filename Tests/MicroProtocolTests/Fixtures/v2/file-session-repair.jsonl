@@ -1,0 +1,29 @@
+{"link":"meta","step":"orphan","meta":{"id":"2026-11-13-231500+1100","cwd":"/Users/me/Development/notes","about":{"kind":"file","path":"docs/notes.md","file_id":{"device":16777234,"inode":9137,"volume":"8F2C0B6E-1D54-4C1E-9B7A-3A6E5D0C4F11"},"orphaned":true,"hash":{"algorithm":"sha256","value":"9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08","size":2048,"at":"2026-11-13T23:15:00+11:00"}}}}
+{"link":"repair","dir":"up","wire":{"type":"repair","conversation":"2026-11-13-231500+1100","location":"ms"}}
+{"link":"repair","dir":"down","wire":{"type":"relinked","conversation":"2026-11-13-231500+1100","location":"ms","path":"archive/notes.md"}}
+{"link":"meta","step":"repaired","meta":{"id":"2026-11-13-231500+1100","cwd":"/Users/me/Development/notes","about":{"kind":"file","path":"archive/notes.md","file_id":{"device":16777234,"inode":9140,"volume":"8F2C0B6E-1D54-4C1E-9B7A-3A6E5D0C4F11"},"hash":{"algorithm":"sha256","value":"9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08","size":2048,"at":"2026-11-13T23:15:00+11:00"}}}}
+{"link":"repair","dir":"up","wire":{"type":"repair","conversation":"2026-11-01-000000+1100","location":"ms"}}
+{"link":"repair","dir":"down","wire":{"type":"error","message":"no conversation 2026-11-01-000000+1100 in this microspace","reason":"not-found"}}
+{"link":"repair","dir":"up","wire":{"type":"repair","conversation":"2026-11-12-101500+1100","location":"ms"}}
+{"link":"repair","dir":"down","wire":{"type":"error","message":"docs/plan.md is where this conversation says: nothing to repair","reason":"not-an-orphan"}}
+{"link":"repair","dir":"up","wire":{"type":"repair","conversation":"2026-11-14-090000+1100","location":"ms"}}
+{"link":"repair","dir":"down","wire":{"type":"error","message":"another session holds this conversation","reason":"held-elsewhere"}}
+{"link":"repair","dir":"up","wire":{"type":"repair","conversation":"2026-11-15-090000+1100","location":"ms"}}
+{"link":"repair","dir":"down","wire":{"type":"error","message":"no file here matches docs/old.md","reason":"no-match"}}
+{"link":"meta","step":"ambiguous-before","meta":{"id":"2026-11-16-090000+1100","cwd":"/Users/me/Development/notes","about":{"kind":"file","path":"docs/draft.md","file_id":{"device":16777234,"inode":9200},"orphaned":true,"hash":{"algorithm":"sha256","value":"2c26b46b68ffc68ff99b453c1d30413413422d706483bfa0f98a5e886266e7ae","size":512,"at":"2026-11-16T09:00:00+11:00"}}}}
+{"link":"repair","dir":"up","wire":{"type":"repair","conversation":"2026-11-16-090000+1100","location":"ms"}}
+{"link":"repair","dir":"down","wire":{"type":"error","message":"2 files match docs/draft.md; choose one with a relink","reason":"several-matches"}}
+{"link":"meta","step":"ambiguous-after","meta":{"id":"2026-11-16-090000+1100","cwd":"/Users/me/Development/notes","about":{"kind":"file","path":"docs/draft.md","file_id":{"device":16777234,"inode":9200},"orphaned":true,"hash":{"algorithm":"sha256","value":"2c26b46b68ffc68ff99b453c1d30413413422d706483bfa0f98a5e886266e7ae","size":512,"at":"2026-11-16T09:00:00+11:00"},"candidates":["archive/draft.md","drafts/copy of draft.md"]}}}
+{"link":"repair","dir":"up","wire":{"type":"repair","conversation":"2026-11-17-090000+1100","location":"ms"}}
+{"link":"repair","dir":"down","wire":{"type":"error","message":"the search stopped at its limits before it had looked everywhere","reason":"search-limit"}}
+{"link":"repair","dir":"up","wire":{"type":"repair","conversation":"2026-11-18-090000+1100","location":"ms"}}
+{"link":"repair","dir":"down","wire":{"type":"error","message":"no file for this conversation (an older harness)"}}
+{"link":"meta","step":"folder","meta":{"id":"2026-11-19-090000+1100","cwd":"/Users/me/Development/notes/docs","cwd_id":{"dir_id":{"device":16777234,"inode":4401,"volume":"8F2C0B6E-1D54-4C1E-9B7A-3A6E5D0C4F11"},"children":["a.md","b.md","c.md"]}}}
+{"link":"repair","dir":"up","wire":{"type":"repair","conversation":"2026-11-19-090000+1100","location":"ms"}}
+{"link":"repair","dir":"down","wire":{"type":"error","message":"docs is gone; archive/docs has the same names: relink to accept it","reason":"proposed"}}
+{"link":"meta","step":"folder-proposed","meta":{"id":"2026-11-19-090000+1100","cwd":"/Users/me/Development/notes/docs","cwd_id":{"dir_id":{"device":16777234,"inode":4401,"volume":"8F2C0B6E-1D54-4C1E-9B7A-3A6E5D0C4F11"},"children":["a.md","b.md","c.md"]},"cwd_proposal":{"path":"archive/docs","at":"2026-11-19T09:00:00+11:00"}}}
+{"link":"repair","dir":"up","wire":{"type":"repair","conversation":"2026-11-19-100000+1100","location":"ms"}}
+{"link":"repair","dir":"down","wire":{"type":"error","message":"docs is where this conversation says: nothing to repair","reason":"not-an-orphan"}}
+{"link":"repair","dir":"up","wire":{"type":"repair","conversation":"2026-11-19-110000+1100","location":"ms"}}
+{"link":"repair","dir":"down","wire":{"type":"relinked","conversation":"2026-11-19-110000+1100","location":"ms","path":"archive/docs"}}
+{"link":"meta","step":"folder-repaired","meta":{"id":"2026-11-19-110000+1100","cwd":"/Users/me/Development/notes/archive/docs","cwd_id":{"dir_id":{"device":16777234,"inode":4401,"volume":"8F2C0B6E-1D54-4C1E-9B7A-3A6E5D0C4F11"},"children":["a.md","b.md","c.md"]}}}
