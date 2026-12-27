@@ -191,3 +191,37 @@ def test_swift_test_on_github_refuses_a_filter_and_skip_build(monkeypatch: pytes
     monkeypatch.setattr(sys, "argv", ["swift-test", "--filter", "Outbox", "--skip-build", "true"])
     assert load_main("swift-test")() == 2
     assert "filter, skip-build need local true" in capsys.readouterr().out
+
+
+def test_every_gh_call_names_the_fixed_repo(tmp_path: Path) -> None:
+    host = FakeHost(run_list=[[], [DONE]], workflow_run=(0, ""))
+    make(host, tmp_path).execute()
+    gh_calls = [call for call in host.calls if call[0] == "gh"]
+    assert gh_calls and all(call[-2:] == ["--repo", "fjcp-au/fx-scopekit"] for call in gh_calls)
+    assert all("ci.yml" in call for call in gh_calls if call[1] == "workflow")
+
+
+@pytest.mark.parametrize("args", [
+    ("repo", "delete", "x"),
+    ("api", "/user"),
+    ("workflow", "run", "other.yml", "--ref", "main"),
+    ("workflow", "run", "ci.yml", "--repo", "evil/repo"),
+    ("run", "list", "--workflow", "other.yml"),
+    ("run", "list", "-R", "evil/repo"),
+    ("run", "view", "7", "--web"),
+    ("run", "delete", "7"),
+])
+def test_gh_refuses_another_repo_workflow_command_or_argument(args: tuple[str, ...], tmp_path: Path) -> None:
+    host = FakeHost()
+    with pytest.raises(_github.RunRefused):
+        make(host, tmp_path).gh(*args)
+    assert host.calls == []
+
+
+@pytest.mark.parametrize("name", ["swift-test", "swift-build"])
+@pytest.mark.parametrize("flag", ["--repo", "--workflow", "--gh-args", "--ref"])
+def test_the_scripts_take_no_repo_workflow_or_gh_argument(name: str, flag: str, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]) -> None:
+    monkeypatch.setattr(sys, "argv", [name, flag, "x"])
+    with pytest.raises(SystemExit) as stopped:
+        load_main(name)()
+    assert stopped.value.code == 2 and "unrecognized arguments" in capsys.readouterr().err

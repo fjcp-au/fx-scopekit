@@ -19,7 +19,10 @@ PASSED_EXIT:   int = 0
 FAILED_EXIT:   int = 1
 REFUSED_EXIT:  int = 2
 WAITING_EXIT:  int = 5
+REPO:          str = "fjcp-au/fx-scopekit"
 WORKFLOW:      str = "ci.yml"
+GH_COMMANDS:   frozenset[tuple[str, str]] = frozenset({("workflow", "run"), ("run", "list"), ("run", "view")})
+GH_FLAGS:      frozenset[str] = frozenset({"--ref", "--workflow", "--commit", "--limit", "--json", "--log-failed"})
 LOG_TAIL:      int = 40
 FOUND_SECONDS: Seconds = 120
 WAIT_SECONDS:  Seconds = 2700
@@ -120,7 +123,22 @@ class GitHubRun:
         return self.call(["git", *args])
 
     def gh(self, *args: str, check: bool = True) -> str:
-        return self.call(["gh", *args], check)
+        self.to_checked(args)
+        return self.call(["gh", *args, "--repo", REPO], check)
+
+    def to_checked(self, args: tuple[str, ...]) -> None:
+        if tuple(args[:2]) not in GH_COMMANDS:
+            raise RunRefused(f"gh {' '.join(args[:2])} is not allowed: only {WORKFLOW} runs of {REPO} are dispatched and read")
+
+        flags = [each for each in args[2:] if each.startswith("-")]
+        if (bad := [each for each in flags if each not in GH_FLAGS]):
+            raise RunRefused(f"gh argument {bad[0]} is not allowed")
+
+        if args[:2] == ("workflow", "run") and args[2:3] != (WORKFLOW,):
+            raise RunRefused(f"only the workflow {WORKFLOW} may be dispatched")
+
+        if "--workflow" in args and args[args.index("--workflow") + 1] != WORKFLOW:
+            raise RunRefused(f"only the workflow {WORKFLOW} may be read")
 
     def call(self, argv: list[str], check: bool = True) -> str:
         try:
