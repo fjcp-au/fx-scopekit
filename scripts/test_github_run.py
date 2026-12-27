@@ -43,7 +43,7 @@ class FakeHost:
 
     def __call__(self, argv: list[str], cwd: Path) -> subprocess.CompletedProcess[str]:
         self.calls.append(argv)
-        key     = argv[1] if argv[0] == "git" else " ".join(argv[1:3])
+        key     = argv[1].replace("-", " ") if argv[0] == "git" else " ".join(argv[1:3])
         queue   = self.replies[key]
         code, out = queue.pop(0) if len(queue) > 1 else queue[0]
         return subprocess.CompletedProcess(argv, code, out, out if code else "")
@@ -228,7 +228,8 @@ def test_the_scripts_take_no_repo_workflow_or_gh_argument(name: str, flag: str, 
 
 
 def test_a_tag_on_origin_at_head_is_the_ref(tmp_path: Path) -> None:
-    host = FakeHost(ls_remote=(0, f"{COMMIT}\trefs/tags/v1\n"), run_list=[[], [DONE]], workflow_run=(0, ""))
+    done = {**DONE, "headBranch": "v1", "displayTitle": "ci [release]"}
+    host = FakeHost(ls_remote=(0, f"{COMMIT}\trefs/tags/v1\n"), run_list=[[], [done]], workflow_run=(0, ""))
     run  = _github.GitHubRun(root=tmp_path, command=host, sleep=lambda seconds: None, tag="v1", suite="release")
     assert run.execute() == 0
     assert ["gh", "workflow", "run", "ci.yml", "--ref", "v1", "-f", "suite=release", "--repo", "fjcp-au/fx-scopekit"] in host.calls
@@ -249,6 +250,33 @@ def test_no_suite_input_is_passed_unless_named(tmp_path: Path) -> None:
 def test_only_the_suite_input_may_be_passed(tmp_path: Path) -> None:
     with pytest.raises(_github.RunRefused):
         make(FakeHost(), tmp_path).gh("workflow", "run", "ci.yml", "--ref", "main", "-f", "evil=1")
+
+
+def test_a_finished_check_run_does_not_stand_for_the_release_on_the_tag(tmp_path: Path) -> None:
+    check   = {**DONE, "databaseId": 5, "headBranch": "feat/x", "displayTitle": "ci [check]"}
+    release = {**DONE, "databaseId": 9, "headBranch": "v1", "displayTitle": "ci [release]"}
+    host    = FakeHost(ls_remote=(0, f"{COMMIT}\trefs/tags/v1\n"), run_list=[[check], [check, release]], workflow_run=(0, ""))
+    run     = _github.GitHubRun(root=tmp_path, command=host, sleep=lambda seconds: None, tag="v1", suite="release")
+    assert run.to_run(COMMIT, "v1")["databaseId"] == 9
+    assert host.ran("workflow", "run")
+
+
+def test_a_suite_matches_only_its_own_title(tmp_path: Path) -> None:
+    host = FakeHost(run_list=[[{**DONE, "headBranch": "feat/x", "displayTitle": "ci [check]"}]])
+    assert _github.GitHubRun(root=tmp_path, command=host, suite="check").find(COMMIT) is not None
+    assert _github.GitHubRun(root=tmp_path, command=host, suite="release").find(COMMIT) is None
+
+
+@pytest.mark.parametrize("extra", [("-f", "suite=x", "-f", "evil=1"), ("-f",)])
+def test_every_f_input_is_checked_and_a_trailing_one_is_refused(extra: tuple[str, ...], tmp_path: Path) -> None:
+    with pytest.raises(_github.RunRefused):
+        make(FakeHost(), tmp_path).gh("workflow", "run", "ci.yml", "--ref", "main", *extra)
+
+
+def test_a_download_can_name_one_artifact(tmp_path: Path) -> None:
+    host = FakeHost(run_download=(0, ""))
+    make(host, tmp_path).download(DONE, tmp_path / "out", name="FXMacroscope")
+    assert ["gh", "run", "download", "7", "--name", "FXMacroscope", "--dir", str(tmp_path / "out"), "--repo", "fjcp-au/fx-scopekit"] in host.calls
 
 
 def test_a_run_downloads_into_the_folder(tmp_path: Path) -> None:

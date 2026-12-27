@@ -209,7 +209,7 @@ How the package is built. What the libraries are for is the functional design (`
         - `gh` gives way to `ci-run` once that exists
     - **`gh` runs with no y/N** (the human's ruling, on these conditions)
         - the repo `fjcp-au/fx-scopekit` and the workflow `ci.yml` are fixed in `_github.py`, and every `gh` call carries `--repo`
-        - only `workflow run`, `run list` and `run view` are allowed, with a short list of flags
+        - only `workflow run`, `run list`, `run view` and `run download` are allowed, with a short list of flags
         - the scripts take no repo, workflow or `gh` argument from the caller
         - `ci.yml` stays `workflow_dispatch` only
     - **`--runner`** is for a workflow step that wants it (`ci.yml` runs `swift` directly, 094501): no slot, refused unless `GITHUB_ACTIONS` is true; it is off the front matter (131309), so no tool call sets it

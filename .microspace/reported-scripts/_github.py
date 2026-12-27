@@ -27,7 +27,7 @@ LOG_TAIL:      int = 40
 FOUND_SECONDS: Seconds = 120
 WAIT_SECONDS:  Seconds = 2700
 POLL_SECONDS:  Seconds = 15
-RUN_FIELDS:    str = "databaseId,status,conclusion,url"
+RUN_FIELDS:    str = "databaseId,status,conclusion,url,headBranch,displayTitle"
 
 type Command = Callable[[list[str], Path], subprocess.CompletedProcess[str]]
 
@@ -105,11 +105,12 @@ class GitHubRun:
             raise RunRefused(f"the tag {self.tag} is not on origin at {commit[:7]}: push it first")
         return self.tag
 
-    def download(self, run: dict[str, object], destination: Path) -> None:
+    def download(self, run: dict[str, object], destination: Path, name: str | None = None) -> None:
         """
-        The run's artifacts, into the destination folder
+        The run's artifacts (just the one called name, when given), into the destination folder
         """
-        self.gh("run", "download", str(run["databaseId"]), "--dir", str(destination))
+        only = ["--name", name] if name else []
+        self.gh("run", "download", str(run["databaseId"]), *only, "--dir", str(destination))
 
     def to_run(self, commit: str, branch: str) -> dict[str, object]:
         if found := self.find(commit):
@@ -127,7 +128,15 @@ class GitHubRun:
 
     def find(self, commit: str) -> dict[str, object] | None:
         runs = json.loads(self.gh("run", "list", "--workflow", WORKFLOW, "--commit", commit, "--limit", "5", "--json", RUN_FIELDS))
-        return next((each for each in runs if each["conclusion"] != "cancelled"), None)
+        return next((each for each in runs if each["conclusion"] != "cancelled" and self.is_wanted(each)), None)
+
+    def is_wanted(self, run: dict[str, object]) -> bool:
+        """
+        A run on the tag when one is named, and of the suite when one is named: ci.yml's run-name carries `[suite]`
+        """
+        on_tag   = self.tag is None or run.get("headBranch") == self.tag
+        in_suite = self.suite is None or f"[{self.suite}]" in str(run.get("displayTitle", ""))
+        return on_tag and in_suite
 
     def wait_for(self, run: dict[str, object]) -> dict[str, object]:
         deadline = time.monotonic() + WAIT_SECONDS
@@ -152,8 +161,9 @@ class GitHubRun:
         if tuple(args[:2]) not in GH_COMMANDS:
             raise RunRefused(f"gh {' '.join(args[:2])} is not allowed: only {WORKFLOW} runs of {REPO} are dispatched and read")
 
-        if "-f" in args and not args[args.index("-f") + 1].startswith("suite="):
-            raise RunRefused("only the suite input may be passed")
+        for place, each in enumerate(args):
+            if each == "-f" and not (args[place + 1:place + 2] and args[place + 1].startswith("suite=")):
+                raise RunRefused("only the suite input may be passed")
 
         flags = [each for each in args[2:] if each.startswith("-")]
         if (bad := [each for each in flags if each not in GH_FLAGS]):
