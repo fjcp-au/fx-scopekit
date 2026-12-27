@@ -225,3 +225,38 @@ def test_the_scripts_take_no_repo_workflow_or_gh_argument(name: str, flag: str, 
     with pytest.raises(SystemExit) as stopped:
         load_main(name)()
     assert stopped.value.code == 2 and "unrecognized arguments" in capsys.readouterr().err
+
+
+def test_a_tag_on_origin_at_head_is_the_ref(tmp_path: Path) -> None:
+    host = FakeHost(ls_remote=(0, f"{COMMIT}\trefs/tags/v1\n"), run_list=[[], [DONE]], workflow_run=(0, ""))
+    run  = _github.GitHubRun(root=tmp_path, command=host, sleep=lambda seconds: None, tag="v1", suite="release")
+    assert run.execute() == 0
+    assert ["gh", "workflow", "run", "ci.yml", "--ref", "v1", "-f", "suite=release", "--repo", "fjcp-au/fx-scopekit"] in host.calls
+
+
+def test_a_tag_not_on_origin_at_head_is_refused(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    host = FakeHost(ls_remote=(0, "b" * 40 + "\trefs/tags/v1\n"))
+    run  = _github.GitHubRun(root=tmp_path, command=host, sleep=lambda seconds: None, tag="v1")
+    assert run.execute() == 2 and "not on origin" in capsys.readouterr().out
+
+
+def test_no_suite_input_is_passed_unless_named(tmp_path: Path) -> None:
+    host = FakeHost(run_list=[[], [DONE]], workflow_run=(0, ""))
+    make(host, tmp_path).execute()
+    assert not any("-f" in call for call in host.calls)
+
+
+def test_only_the_suite_input_may_be_passed(tmp_path: Path) -> None:
+    with pytest.raises(_github.RunRefused):
+        make(FakeHost(), tmp_path).gh("workflow", "run", "ci.yml", "--ref", "main", "-f", "evil=1")
+
+
+def test_a_run_downloads_into_the_folder(tmp_path: Path) -> None:
+    host = FakeHost(run_download=(0, ""))
+    make(host, tmp_path).download(DONE, tmp_path / "out")
+    assert ["gh", "run", "download", "7", "--dir", str(tmp_path / "out"), "--repo", "fjcp-au/fx-scopekit"] in host.calls
+
+
+@pytest.mark.parametrize("name", ["swift-test", "swift-build"])
+def test_the_front_matter_lists_no_runner(name: str) -> None:
+    assert "name:        runner" not in (SCRIPTS / f"{name}.py").read_text(encoding="utf-8")

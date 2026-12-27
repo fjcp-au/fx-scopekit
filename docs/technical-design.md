@@ -212,7 +212,8 @@ How the package is built. What the libraries are for is the functional design (`
         - only `workflow run`, `run list` and `run view` are allowed, with a short list of flags
         - the scripts take no repo, workflow or `gh` argument from the caller
         - `ci.yml` stays `workflow_dispatch` only
-    - **`runner` true** is for a workflow step that wants it (`ci.yml` runs `swift` directly, 094501): no slot, refused unless `GITHUB_ACTIONS` is true
+    - **`--runner`** is for a workflow step that wants it (`ci.yml` runs `swift` directly, 094501): no slot, refused unless `GITHUB_ACTIONS` is true; it is off the front matter (131309), so no tool call sets it
+    - **`_github.py` also** dispatches a tag on origin at `HEAD` as the ref, passes `-f suite=NAME` when a suite is named (the only `-f` allowed), and downloads a run with `gh run download --dir` (131309)
     - **With `local` true** the scripts run on the Mac as below (there is no sandbox rule for `queues/`; `swift-test` takes `filter`, `skip-build`, `item` and `priority`; each claims a slot of the build queue for the item first (`swift-build` size 2, `swift-test` size 1), and frees it at the end after ending SwiftPM on a signal (within MICA's 3 s kill grace); one build or test run at a time per agent); no test of this repo needs a separate host run. Measured in the sandbox, before the switch to reported scripts, on 2026-11-24: a clean build with the checkouts already in place took 40 s, and the NanoChat tests ran in 6 s once the outbox's age trim stopped reading every stamp (its slowest test took 442 s before).
 - A killed run keeps its output (074458):
   - `_swift.py` writes each line to `tmp/swift-<subcommand>.log` as SwiftPM prints it
