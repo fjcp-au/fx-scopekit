@@ -83,6 +83,12 @@ def test_a_failed_run_prints_the_end_of_its_log_and_exits_1(tmp_path: Path, caps
     assert "run failure:" in out and "line 99" in out and "line 59" not in out and "last 40 of 100" in out
 
 
+def test_a_run_cancelled_while_waiting_says_so_and_exits_5(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    host = FakeHost(run_list=[[BUSY]], run_view=(0, json.dumps(CANCEL)))
+    assert make(host, tmp_path).execute() == 5
+    assert "replaced by a newer run" in capsys.readouterr().out
+
+
 def test_a_run_still_going_at_the_cap_exits_5(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]) -> None:
     monkeypatch.setattr(_github, "WAIT_SECONDS", 0)
     host = FakeHost(run_list=[[BUSY]])

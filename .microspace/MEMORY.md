@@ -18,7 +18,7 @@
 - 2026-11-28: v7.19.0 (filter-bar-scki-1: the cumulative bar's fill follows the finger from the press and holds on release; `CumulativeFilterSnap.shownIndex`) is tagged and pushed; a tag only, branch deleted. Macs and isos pin it by arch's schedule.
 
 
-- 2026-12-06: `swift-build` and `swift-test` are reported scripts in `.microspace/reported-scripts/` (host, `--disable-sandbox`); each needs `item` and claims a build-queue slot. No test of this repo needs a separate host run. Dependency fetches (`swift package resolve/update`) fail in the sandbox (403) and need `run-shell-unsandboxed`.
+- 2026-12-06: `swift-build` and `swift-test` are reported scripts in `.microspace/reported-scripts/` (host, `--disable-sandbox`); since scki-3 (2026-12-27) they wait for the GitHub `ci.yml` run by default; with `local` true each needs `item` and claims a build-queue slot. No test of this repo needs a separate host run. Dependency fetches (`swift package resolve/update`) fail in the sandbox (403) and need `run-shell-unsandboxed`.
 - 2026-11-27: arch's mails can be corrected by a later one in the same nudge (scki-4/5: "build once" then "review before the build"); read every new message before the first build. A full `swift-test` is about 3 minutes and passes at load under 24; `heavy-runs` shows an isos `xcodebuild test` that must finish first.
 - 2026-11-27: v7.8.0 (scki-4 Extra usage row, scki-5 audit model; mitp v6.9.0 fixtures) is tagged and pushed; macs and isos pin it next (arch schedules).
 - 2026-11-27: v7.9.0 (scki-3 `scratch-note-new` / `scratch-note-made`, in MacroHarness; shared note title is phase 2) is tagged and pushed; macs and isos pin it by their own requests.

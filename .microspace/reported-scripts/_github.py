@@ -65,6 +65,10 @@ class GitHubRun:
         if run["conclusion"] == "success":
             return PASSED_EXIT
 
+        if run["conclusion"] == "cancelled":
+            print("the run was cancelled, usually replaced by a newer run on the same branch: run the same tool again")
+            return WAITING_EXIT
+
         print(self.to_failure_log(run))
         return FAILED_EXIT
 

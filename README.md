@@ -13,7 +13,7 @@ The Swift packages the fx-agents suite's scopes share: FXMacroscope (macOS) and 
 - **The agents' scripts:** `swift-build` and `swift-test` wait for the GitHub run of the pushed commit and print the end of a failure's log
   - they refuse uncommitted or unpushed work, and a `filter` or `skip-build` (the run is the whole suite)
   - `local` true runs on the Mac instead, in a build-queue slot, and needs `item`
-  - `runner` true is for the workflow only: no slot, refused unless `GITHUB_ACTIONS` is true
+  - `runner` true is for a workflow step that wants it (`ci.yml` runs `swift` directly): no slot, refused unless `GITHUB_ACTIONS` is true
 - **Fixture owners:** the workflow checks out fx-microprotocol, fx-microharness and fx-macromail beside this repo, for the fixture drift tests, and needs the `SIBLINGS_READ_TOKEN` secret to read them
 - **Licence:** MIT, see `LICENSE`
 
