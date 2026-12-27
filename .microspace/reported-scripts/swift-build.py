@@ -3,7 +3,7 @@
 #
 # args:
 #   - name:        item
-#     description: with local true only (required then): the backlog item id (6 digits) the build is for; several as ids joined by commas, no spaces (e.g. 091124,051737); or none (always deliberate)
+#     description: with local true only (required then), the backlog item id (6 digits) the build is for; several as ids joined by commas, no spaces (e.g. 091124,051737); or none (always deliberate)
 #
 #   - name:        priority
 #     description: the item's priority, for the build queue (immediate, top, high, medium, low or none; default medium)
@@ -12,16 +12,16 @@
 #     description: optional path of the checkout to build (the main checkout or a folder directly under worktrees/); omit to build the caller's own (the worktree its working directory is in, or worktrees/<its name>/ when it works from worktrees/, else main). the first line of the output names the checkout.
 #
 #   - name:        local
-#     description: true to build on this Mac, in a build-queue slot, as before (default false: GitHub)
+#     description: true to build on this Mac, in a build-queue slot, as before (default false, which means GitHub)
 #     arg-type:    boolean
 #
 #   - name:        runner
-#     description: for a workflow step that wants it (ci.yml runs swift directly): build here with no slot; refused unless GITHUB_ACTIONS is true
+#     description: for a workflow step that wants it (ci.yml runs swift directly), build here with no slot; refused unless GITHUB_ACTIONS is true
 #     arg-type:    boolean
 #
 # when:        you need to build this repo's Swift targets and tests
 # timeout:     3000
-# stdout:      the queue's words first (exit 3 means waiting, nothing built; exit 4 means the queue failed, nothing built), then the command, exit code, error lines, and the tail of the output. on GitHub: the checkout, commit and run lines, then exit 0 for a passed run, 1 for a failed run with the tail of its failed-step log, 2 for a refusal (uncommitted or unpushed work, gh failing), 5 for a run still going or cancelled (run the tool again)
+# stdout:      the queue's words first (exit 3 means waiting, nothing built; exit 4 means the queue failed, nothing built), then the command, exit code, error lines, and the tail of the output. on GitHub, the checkout, commit and run lines, then exit 0 for a passed run, 1 for a failed run with the tail of its failed-step log, 2 for a refusal (uncommitted or unpushed work, gh failing), 5 for a run still going or cancelled (run the tool again)
 # ---
 
 """
