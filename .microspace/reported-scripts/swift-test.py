@@ -56,7 +56,7 @@ def main() -> int:
     args   = parser.parse_args()
     extra  = (*(["--skip-build"] if args.skip_build == "true" else []),
               *(["--filter", args.filter] if args.filter else []))
-    local_only = [name for name, given in ("filter", args.filter), ("skip-build", args.skip_build == "true") if given]
+    local_only = [name for name, given in (("filter", args.filter), ("skip-build", args.skip_build == "true")) if given]
     try:
         mode = _swift.Mode.from_flags(args.local == "true", args.runner == "true")
         run  = _swift.SwiftRun.from_environment("test", extra, args.item or "none", args.priority, args.root)

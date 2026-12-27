@@ -66,7 +66,7 @@ def test_a_finished_run_of_the_commit_is_reported_without_starting_one(tmp_path:
 def test_no_run_starts_one_on_the_branch_and_waits_for_it(tmp_path: Path) -> None:
     host = FakeHost(run_list=[[], [BUSY]], run_view=[BUSY, DONE], workflow_run=(0, ""))
     assert make(host, tmp_path).execute() == 0
-    assert ["gh", "workflow", "run", "ci.yml", "--ref", "feat/x"] in host.calls
+    assert ["gh", "workflow", "run", "ci.yml", "--ref", "feat/x", "--repo", "fjcp-au/fx-scopekit"] in host.calls
 
 
 def test_a_cancelled_run_is_not_reused(tmp_path: Path) -> None:
