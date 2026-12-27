@@ -43,7 +43,8 @@ class FakeHost:
 
     def __call__(self, argv: list[str], cwd: Path) -> subprocess.CompletedProcess[str]:
         self.calls.append(argv)
-        key     = argv[1].replace("-", " ") if argv[0] == "git" else " ".join(argv[1:3])
+        key     = argv[1] if argv[0] == "git" else " ".join(argv[1:3])
+        key     = key if key in self.replies else key.replace("-", " ")
         queue   = self.replies[key]
         code, out = queue.pop(0) if len(queue) > 1 else queue[0]
         return subprocess.CompletedProcess(argv, code, out, out if code else "")
