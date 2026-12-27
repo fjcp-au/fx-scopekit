@@ -201,7 +201,19 @@ How the package is built. What the libraries are for is the functional design (`
 
 ## Building and testing
 
-- macOS: `swift build`, `swift test` — all targets and their fixtures. They run through the `swift-build` and `swift-test` reported scripts (`.microspace/reported-scripts/`, on the host). By default they wait for the `ci.yml` run on GitHub for the pushed commit (`_github.py`: it finds the run or starts it with `gh workflow run`, polls to a cap, prints the end of a failed run's log; exit 5 means still running; it refuses uncommitted or unpushed work, and a `filter` or `skip-build`; `gh` gives way to `ci-run` once that exists; Felix allowed the scripts to call `gh` with no y/N on these conditions: the repo `fjcp-au/fx-scopekit` and the workflow `ci.yml` are fixed in `_github.py`, every `gh` call carries `--repo`, only `workflow run`, `run list` and `run view` with a short list of flags are allowed, the scripts take no repo, workflow or `gh` argument from the caller, and `ci.yml` stays `workflow_dispatch` only). `runner` true is for a workflow step that wants it (`ci.yml` runs `swift` directly, 094501): no slot, refused unless `GITHUB_ACTIONS` is true. With `local` true the scripts run on the Mac as below (there is no sandbox rule for `queues/`; `swift-test` takes `filter`, `skip-build`, `item` and `priority`; each claims a slot of the build queue for the item first (`swift-build` size 2, `swift-test` size 1), and frees it at the end after ending SwiftPM on a signal (within MICA's 3 s kill grace); one build or test run at a time per agent); no test of this repo needs a separate host run. Measured in the sandbox, before the switch to reported scripts, on 2026-11-24: a clean build with the checkouts already in place took 40 s, and the NanoChat tests ran in 6 s once the outbox's age trim stopped reading every stamp (its slowest test took 442 s before).
+- macOS: `swift build`, `swift test` — all targets and their fixtures. They run through the `swift-build` and `swift-test` reported scripts (`.microspace/reported-scripts/`, on the host).
+    - **By default** they wait for the `ci.yml` run on GitHub for the pushed commit (`_github.py`)
+        - it finds the run or starts it with `gh workflow run`, polls to a cap, and prints the end of a failed run's log
+        - exit 5 means still running
+        - it refuses uncommitted or unpushed work, and a `filter` or `skip-build`
+        - `gh` gives way to `ci-run` once that exists
+    - **`gh` runs with no y/N** (Felix's ruling, on these conditions)
+        - the repo `fjcp-au/fx-scopekit` and the workflow `ci.yml` are fixed in `_github.py`, and every `gh` call carries `--repo`
+        - only `workflow run`, `run list` and `run view` are allowed, with a short list of flags
+        - the scripts take no repo, workflow or `gh` argument from the caller
+        - `ci.yml` stays `workflow_dispatch` only
+    - **`runner` true** is for a workflow step that wants it (`ci.yml` runs `swift` directly, 094501): no slot, refused unless `GITHUB_ACTIONS` is true
+    - **With `local` true** the scripts run on the Mac as below (there is no sandbox rule for `queues/`; `swift-test` takes `filter`, `skip-build`, `item` and `priority`; each claims a slot of the build queue for the item first (`swift-build` size 2, `swift-test` size 1), and frees it at the end after ending SwiftPM on a signal (within MICA's 3 s kill grace); one build or test run at a time per agent); no test of this repo needs a separate host run. Measured in the sandbox, before the switch to reported scripts, on 2026-11-24: a clean build with the checkouts already in place took 40 s, and the NanoChat tests ran in 6 s once the outbox's age trim stopped reading every stamp (its slowest test took 442 s before).
 - A killed run keeps its output (074458):
   - `_swift.py` writes each line to `tmp/swift-<subcommand>.log` as SwiftPM prints it
   - on a signal it ends SwiftPM, then reads the rest of the pipe for at most `DRAIN_SECONDS` (0.5 s)
