@@ -207,7 +207,7 @@ How the package is built. What the libraries are for is the functional design (`
         - exit 5 means still running
         - it refuses uncommitted or unpushed work, and a `filter` or `skip-build`
         - `gh` gives way to `ci-run` once that exists
-    - **`gh` runs with no y/N** (Felix's ruling, on these conditions)
+    - **`gh` runs with no y/N** (the human's ruling, on these conditions)
         - the repo `fjcp-au/fx-scopekit` and the workflow `ci.yml` are fixed in `_github.py`, and every `gh` call carries `--repo`
         - only `workflow run`, `run list` and `run view` are allowed, with a short list of flags
         - the scripts take no repo, workflow or `gh` argument from the caller
