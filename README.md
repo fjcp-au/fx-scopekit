@@ -10,6 +10,10 @@ The Swift packages the fx-agents suite's scopes share: FXMacroscope (macOS) and 
 - **iOS type-check:** `scripts/typecheck-ios`
 - **iOS simulator build:** `xcodebuild -scheme MacsSharedSwiftUI -destination 'generic/platform=iOS Simulator' build`
 - **On GitHub:** the `ci` workflow runs these steps; start it by hand (`workflow_dispatch`)
+- **The agents' scripts:** `swift-build` and `swift-test` wait for the GitHub run of the pushed commit and print the end of a failure's log
+  - they refuse uncommitted or unpushed work, and a `filter` or `skip-build` (the run is the whole suite)
+  - `local` true runs on the Mac instead, in a build-queue slot, and needs `item`
+  - `runner` true is for the workflow only: no slot, refused unless `GITHUB_ACTIONS` is true
 - **Fixture owners:** the workflow checks out fx-microprotocol, fx-microharness and fx-macromail beside this repo, for the fixture drift tests, and needs the `SIBLINGS_READ_TOKEN` secret to read them
 - **Licence:** MIT, see `LICENSE`
 
@@ -27,7 +31,7 @@ The Swift packages the fx-agents suite's scopes share: FXMacroscope (macOS) and 
 
 - The packages arrived from fx-macroscope's `Packages/` (15 Nov 2026) **with their history**, merged in as one root package. fx-macroscope's own docs still tell the packages' story up to that day; this repo's `docs/` take over from here.
 - A public API changes **additively only**, within a major: the apps switch versions with no code changes beyond the version number. A breaking change is a major bump, agreed with arch first. Both apps run on the user's devices, at their own pinned versions.
-- After a change: test on macOS (`swift-build`, `swift-test` (reported scripts; each needs `item`)), type-check for iOS (`scripts/typecheck-ios`), build `MacsSharedSwiftUI` for the iOS simulator (`xcodebuild -scheme MacsSharedSwiftUI -destination 'generic/platform=iOS Simulator' build`; part of every release that touches MacsShared or MacsSharedSwiftUI, as `swift test` on the Mac never shows an iOS-only break), build fx-isoscope if the change touches its screens' contracts (MacsShared, MacsRemoteAPI), then commit, tag `vX.Y.Z` and push with tags. The apps move their pins when they're ready.
+- After a change: test on macOS (`swift-build`, `swift-test` (reported scripts; they wait for the GitHub run, or with `local` true use a build-queue slot and need `item`)), type-check for iOS (`scripts/typecheck-ios`), build `MacsSharedSwiftUI` for the iOS simulator (`xcodebuild -scheme MacsSharedSwiftUI -destination 'generic/platform=iOS Simulator' build`; part of every release that touches MacsShared or MacsSharedSwiftUI, as `swift test` on the Mac never shows an iOS-only break), build fx-isoscope if the change touches its screens' contracts (MacsShared, MacsRemoteAPI), then commit, tag `vX.Y.Z` and push with tags. The apps move their pins when they're ready.
 
 
 ## The libraries

@@ -152,9 +152,9 @@ def load_main(name: str):
 def test_swift_test_passes_filter_and_skip_build_through(monkeypatch: pytest.MonkeyPatch) -> None:
     seen: list[tuple[str, ...]] = []
     monkeypatch.setattr(_swift.SwiftRun, "execute", lambda self: seen.append(self.extra) or 0)
-    monkeypatch.setattr(sys, "argv", ["swift-test", "--filter", "Outbox", "--skip-build", "true", "--item", "051737"])
+    monkeypatch.setattr(sys, "argv", ["swift-test", "--filter", "Outbox", "--skip-build", "true", "--item", "051737", "--local", "true"])
     assert load_main("swift-test")() == 0
-    monkeypatch.setattr(sys, "argv", ["swift-test", "--item", "051737"])
+    monkeypatch.setattr(sys, "argv", ["swift-test", "--item", "051737", "--local", "true"])
     assert load_main("swift-test")() == 0
     assert seen == [("--skip-build", "--filter", "Outbox"), ()]
 
@@ -162,6 +162,6 @@ def test_swift_test_passes_filter_and_skip_build_through(monkeypatch: pytest.Mon
 def test_swift_build_builds_the_tests_too(monkeypatch: pytest.MonkeyPatch) -> None:
     seen: list[tuple[str, ...]] = []
     monkeypatch.setattr(_swift.SwiftRun, "execute", lambda self: seen.append((self.subcommand, *self.extra)) or 0)
-    monkeypatch.setattr(sys, "argv", ["swift-build", "--item", "051737"])
+    monkeypatch.setattr(sys, "argv", ["swift-build", "--item", "051737", "--local", "true"])
     assert load_main("swift-build")() == 0
     assert seen == [("build", "--build-tests")]
