@@ -138,9 +138,48 @@ struct CallDetailTests {
     t.apply(.message(.toolResult(tool: "run-shell", ok: false, summary: "", call: "c2", output: "y")))
     check()
     #expect(t.callState(forEntry: t.latestToolEntryID!)?.ok == false)
+    // insert in the middle: the echo's chip goes right after the sent line's row, above the
+    // tool rows drawn since
+    _ = t.submit("go")
+    t.apply(.message(banner("c3")))
+    check()
+    let before = t.entries.count
+    t.apply(
+      .message(
+        .entry(
+          MicaRecordEntry(
+            seq: 9, at: "", body: .user(text: "go\n\n[viewer: $/docs/c1.svg]\n[cwd: $/]")))))
+    #expect(t.entries.count > before, "the chip was inserted")
+    check()
+    // remove by test: a refused line's row goes
+    let refused = t.submit("later")
+    #expect(t.entries.contains { $0.content == .submission("later") })
+    check()
+    t.refused(refused!, message: "not now")
+    #expect(!t.entries.contains { $0.content == .submission("later") })
+    check()
     t.clear()
     check()
     #expect(t.latestToolEntryID == nil)
+    // remove at an index: a second replay takes away the first one's omitted note
+    for message: MicaMessage in [
+      .hello(
+        protocolVersion: 2, version: "1.70.0",
+        features: [MicaFeature.replayRequests, MicaFeature.liveEntries]),
+      .historyBegin(conversation: "2026-11-07-101010+1100", reason: .start),
+      .history(MicaRecordEntry(seq: 5, at: "t", body: .user(text: "five"))),
+      .historyDone(omitted: 4),
+    ] {
+      t.apply(.message(message))
+    }
+    t.apply(.message(banner("c4")))
+    check()
+    _ = t.requestEarlier()
+    t.apply(.message(.historyBegin(conversation: "2026-11-07-101010+1100", reason: .more)))
+    t.apply(.message(.history(MicaRecordEntry(seq: 4, at: "t", body: .user(text: "four")))))
+    t.apply(.message(.historyDone(omitted: 3)))
+    check()
+    #expect(t.latestToolEntryID != nil)
   }
 
   /// The positions shift when rows go from the front (a trim) or arrive at the front (an
