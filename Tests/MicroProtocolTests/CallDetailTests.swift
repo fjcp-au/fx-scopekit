@@ -105,6 +105,44 @@ struct CallDetailTests {
     #expect(t.callResults.isEmpty)
   }
 
+  /// Item 140641 (S1, S2): the index follows every change to `entries`, so the lookups
+  /// agree with a linear scan after each step.
+  @Test func theLookupsAgreeWithALinearScanAfterEveryKindOfChange() {
+    let t = live()
+    func check() {
+      let scanned = t.entries.last(where: { if case .tool = $0.content { true } else { false } })?.id
+      #expect(t.latestToolEntryID == scanned)
+      #expect(t.latestCall?.entryID == scanned)
+      for entry in t.entries {
+        let isTool: Bool
+        if case .tool = entry.content { isTool = true } else { isTool = false }
+        #expect((t.callDetail(forEntry: entry.id) != nil) == isTool)
+        #expect((t.callState(forEntry: entry.id) != nil) == isTool)
+        if isTool, let detail = t.callDetail(forEntry: entry.id),
+          let state = t.callState(forEntry: entry.id)
+        {
+          #expect(detail.running == state.running && detail.ok == state.ok)
+        }
+      }
+    }
+    check()
+    t.apply(.message(banner("c1")))
+    check()
+    t.apply(.message(.answer(text: "hi")))
+    check()
+    t.apply(.message(.toolResult(tool: "run-shell", ok: true, summary: "", call: "c1", output: "x")))
+    check()
+    t.apply(.message(banner("c2")))
+    check()
+    #expect(t.callState(forEntry: t.latestToolEntryID!)?.running == true)
+    t.apply(.message(.toolResult(tool: "run-shell", ok: false, summary: "", call: "c2", output: "y")))
+    check()
+    #expect(t.callState(forEntry: t.latestToolEntryID!)?.ok == false)
+    t.clear()
+    check()
+    #expect(t.latestToolEntryID == nil)
+  }
+
   // MARK: replay
 
   private func replay(_ entries: [MicaRecordEntry]) -> MicaTranscript {

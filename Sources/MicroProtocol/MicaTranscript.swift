@@ -93,7 +93,46 @@ public final class MicaTranscript {
     case shell(command: String, shared: Bool, cwd: String)
   }
 
-  public private(set) var entries: [Entry] = []
+  public private(set) var entries: [Entry] = [] {
+    // Any change drops the lookup index; the next lookup rebuilds it in one pass.
+    didSet { entryIndex = nil }
+  }
+
+  /// Entry id to position, and the latest tool row's id, built together in one pass over
+  /// `entries` and dropped by any change to it (so append, insert, remove, clear, replace and
+  /// trim are all covered). A network report changes no entry, so it keeps the index.
+  private struct EntryIndex {
+    var position: [Int: Int]
+    var latestToolID: Int?
+  }
+  @ObservationIgnored private var entryIndex: EntryIndex?
+
+  private func index() -> EntryIndex {
+    if let entryIndex { return entryIndex }
+    var position: [Int: Int] = [:]
+    position.reserveCapacity(entries.count)
+    var latest: Int?
+    for (at, entry) in entries.enumerated() {
+      position[entry.id] = at
+      if case .tool = entry.content { latest = entry.id }
+    }
+    let built = EntryIndex(position: position, latestToolID: latest)
+    entryIndex = built
+    return built
+  }
+
+  /// The id of the latest tool row; nil with none.
+  public var latestToolEntryID: Int? { index().latestToolID }
+
+  /// Whether the call whose tool row is entry `id` is running, and how it ended, without
+  /// copying the entry or its output; nil when `id` is not a tool row.
+  public func callState(forEntry id: Int) -> (running: Bool, ok: Bool?)? {
+    guard let at = index().position[id], entries[at].id == id,
+      case .tool = entries[at].content
+    else { return nil }
+    let result = callResults[id]
+    return (result == nil && (toolRows.values.contains(id) || openToolID == id), result?.ok)
+  }
   public private(set) var gate: Gate?
   /// When the oldest open tool call began, by `streamClock` (seconds); nil when none is open
   /// (item 140832). Kept from the banners and results themselves, not from the rows, which are
@@ -335,8 +374,8 @@ public final class MicaTranscript {
   /// A call with no result yet is running while its turn is on and its row is one MICA
   /// opened (its banner came, or a replayed call may still be open).
   public func callDetail(forEntry id: Int) -> CallDetail? {
-    guard let entry = entries.first(where: { $0.id == id }),
-      case .tool(let name, let args, _, _, let arguments) = entry.content
+    guard let at = index().position[id], entries[at].id == id,
+      case .tool(let name, let args, _, _, let arguments) = entries[at].content
     else { return nil }
     let result = callResults[id]
     let running = result == nil && (toolRows.values.contains(id) || openToolID == id)
@@ -348,8 +387,7 @@ public final class MicaTranscript {
 
   /// The latest tool row's call, for a "details of the last call" action; nil with none.
   public var latestCall: CallDetail? {
-    entries.last(where: { if case .tool = $0.content { true } else { false } })
-      .flatMap { callDetail(forEntry: $0.id) }
+    latestToolEntryID.flatMap { callDetail(forEntry: $0) }
   }
 
   /// The replay's rows so far, held until `history-done` so its "N earlier entries not
