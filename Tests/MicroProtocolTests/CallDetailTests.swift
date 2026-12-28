@@ -107,7 +107,7 @@ struct CallDetailTests {
 
   /// Item 140641 (S1, S2): the index follows every change to `entries`, so the lookups
   /// agree with a linear scan after each step.
-  @Test func theLookupsAgreeWithALinearScanAfterEveryKindOfChange() {
+  @Test func theLookupsAgreeWithALinearScanAfterEveryKindOfChange() throws {
     let t = live()
     func check() {
       let scanned = t.entries.last(where: { if case .tool = $0.content { true } else { false } })?.id
@@ -158,7 +158,7 @@ struct CallDetailTests {
     let refused = t.submit("later")
     #expect(t.entries.contains { $0.content == .submission("later") })
     check()
-    t.refused(refused!, message: "not now")
+    t.refused(try #require(refused), message: "not now")
     #expect(!t.entries.contains { $0.content == .submission("later") })
     check()
     t.clear()
