@@ -140,6 +140,8 @@ struct CallDetailTests {
     #expect(t.callState(forEntry: t.latestToolEntryID!)?.ok == false)
     // insert in the middle: the echo's chip goes right after the sent line's row, above the
     // tool rows drawn since
+    let prompt = MicaMessage.prompt(percent: 1, provider: "p", conversation: "c")
+    t.apply(.message(prompt))
     _ = t.submit("go")
     t.apply(.message(banner("c3")))
     check()
@@ -152,6 +154,7 @@ struct CallDetailTests {
     #expect(t.entries.count > before, "the chip was inserted")
     check()
     // remove by test: a refused line's row goes
+    t.apply(.message(prompt))
     let refused = t.submit("later")
     #expect(t.entries.contains { $0.content == .submission("later") })
     check()
