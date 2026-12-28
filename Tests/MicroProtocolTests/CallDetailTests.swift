@@ -143,6 +143,38 @@ struct CallDetailTests {
     #expect(t.latestToolEntryID == nil)
   }
 
+  /// The positions shift when rows go from the front (a trim) or arrive at the front (an
+  /// earlier replay): the index must follow, or a lookup lands on the wrong row.
+  @Test func theIndexFollowsATrimAndAPrepend() throws {
+    let t = live()
+    for message: MicaMessage in [
+      .hello(
+        protocolVersion: 2, version: "1.70.0",
+        features: [MicaFeature.replayRequests, MicaFeature.liveEntries]),
+      .historyBegin(conversation: "2026-11-07-101010+1100", reason: .start),
+      .history(MicaRecordEntry(seq: 5, at: "t", body: .user(text: "five"))),
+      .historyDone(omitted: 4),
+    ] {
+      t.apply(.message(message))
+    }
+    t.apply(.message(banner("c1")))
+    let row = rowID(t)
+    #expect(t.callDetail(forEntry: row)?.running == true)
+    _ = t.requestEarlier()
+    t.apply(.message(.historyBegin(conversation: "2026-11-07-101010+1100", reason: .more)))
+    for seq in 1...4 {
+      t.apply(.message(.history(MicaRecordEntry(seq: seq, at: "t", body: .user(text: "\(seq)")))))
+    }
+    t.apply(.message(.historyDone(omitted: 0)))
+    #expect(t.entries.firstIndex { $0.id == row }! > 4, "rows now sit above the tool row")
+    #expect(t.callDetail(forEntry: row)?.entryID == row, "after a prepend")
+    #expect(t.latestToolEntryID == row)
+    t.trimEarlier(to: 1)
+    #expect(t.callDetail(forEntry: row)?.entryID == row, "after a trim")
+    #expect(t.callState(forEntry: row)?.running == true)
+    #expect(t.callState(forEntry: t.entries[0].id) == nil || t.entries[0].id == row)
+  }
+
   // MARK: replay
 
   private func replay(_ entries: [MicaRecordEntry]) -> MicaTranscript {

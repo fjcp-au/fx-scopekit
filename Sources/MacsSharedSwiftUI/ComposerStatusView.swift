@@ -141,14 +141,9 @@ public struct ComposerStatusView: View {
   }
 
   public var body: some View {
-    if live, let cacheExpiresAt {
-      TimelineView(CacheCountdownSchedule(expiresAt: cacheExpiresAt)) { context in
-        block(now: context.date)
-      }
-      .id(cacheExpiresAt)
-    } else {
-      block(now: Date())
-    }
+    // Only the disc and its time tick (`CacheDiscPart`); the line is built once, so its
+    // VoiceOver label is as of the last redraw (item 140641).
+    block(now: Date())
   }
 
   private func block(now: Date) -> some View {
@@ -169,15 +164,8 @@ public struct ComposerStatusView: View {
     HStack(spacing: 8) {
       if let limits, windows > 0 { UsageLimitsPart(limits: limits, count: windows) }
       if let contextPercent { contextRow(contextPercent) }
-      if let cache {
-        HStack(spacing: 4) {
-          CacheRingView(left: left, size: discSize)
-          Text(CacheRing.discText(left: left))
-            .font(.caption2.monospacedDigit())
-            .foregroundStyle(cache.tone.style)
-        }
-        .fixedSize()
-        .help(cache.text)
+      if cache != nil, let cacheExpiresAt {
+        CacheDiscPart(expiresAt: cacheExpiresAt, live: live, discSize: discSize)
       }
     }
     .fixedSize()
@@ -246,5 +234,39 @@ public struct ComposerStatusView: View {
     }
     .fixedSize()
     .help(Self.contextText(percent, estimate: contextEstimate))
+  }
+}
+
+/// The cache disc and its time: the only part of the composer's line that ticks, in its own
+/// timeline, so a second's tick lays out this and not the whole line (item 140641).
+private struct CacheDiscPart: View {
+  var expiresAt: Date
+  var live: Bool
+  var discSize: CGFloat
+
+  var body: some View {
+    if live {
+      TimelineView(CacheCountdownSchedule(expiresAt: expiresAt)) { context in
+        disc(now: context.date)
+      }
+      .id(expiresAt)
+    } else {
+      disc(now: Date())
+    }
+  }
+
+  @ViewBuilder
+  private func disc(now: Date) -> some View {
+    if let cache = CacheCountdown(expiresAt: expiresAt, now: now) {
+      let left = expiresAt.timeIntervalSince(now)
+      HStack(spacing: 4) {
+        CacheRingView(left: left, size: discSize)
+        Text(CacheRing.discText(left: left))
+          .font(.caption2.monospacedDigit())
+          .foregroundStyle(cache.tone.style)
+      }
+      .fixedSize()
+      .help(cache.text)
+    }
   }
 }

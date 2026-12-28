@@ -130,6 +130,11 @@ public final class MicaTranscript {
     guard let at = index().position[id], entries[at].id == id,
       case .tool = entries[at].content
     else { return nil }
+    return runningAndOK(id)
+  }
+
+  /// The one home of "is this call running": no result yet, and its row is one MICA opened.
+  private func runningAndOK(_ id: Int) -> (running: Bool, ok: Bool?) {
     let result = callResults[id]
     return (result == nil && (toolRows.values.contains(id) || openToolID == id), result?.ok)
   }
@@ -378,10 +383,10 @@ public final class MicaTranscript {
       case .tool(let name, let args, _, _, let arguments) = entries[at].content
     else { return nil }
     let result = callResults[id]
-    let running = result == nil && (toolRows.values.contains(id) || openToolID == id)
+    let state = runningAndOK(id)
     return CallDetail(
-      entryID: id, name: name, args: args, arguments: arguments, running: running,
-      ok: result?.ok, summary: result?.summary ?? "",
+      entryID: id, name: name, args: args, arguments: arguments, running: state.running,
+      ok: state.ok, summary: result?.summary ?? "",
       output: result?.output ?? liveOutput[id].map { $0.shownLines.map(\.text).joined(separator: "\n") } ?? "", outputBytes: result?.outputBytes)
   }
 
