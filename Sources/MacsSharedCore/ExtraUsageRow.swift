@@ -54,7 +54,7 @@ public struct ExtraUsageRow: Equatable, Sendable {
   public var state: State
   /// The row's words: `US$5.41 of US$20.00 this month · US$14.59 left`, `US$5.41 this month · no
   /// cap`, `US$20.00 of US$20.00 · cap reached`, `Extra usage off`, `Extra usage —`. Empty for
-  /// `hidden`. Stale figures carry ` · as of 14:05 MEL` after them.
+  /// `hidden`. Stale figures carry ` · as of 14:05 SYD` after them.
   public var text: String
   /// The bar's fill, 0 to 1: the spend over the cap. Nil when there is no bar (no cap, off, no
   /// figures, an unreadable cap).
@@ -64,7 +64,7 @@ public struct ExtraUsageRow: Equatable, Sendable {
   public var balance: Balance?
   /// The figures are over an hour old.
   public var isStale: Bool
-  /// When the figures are from, as `14:05 MEL` (time and zone tag) in the time zone asked for; set only when stale (and
+  /// When the figures are from, as `14:05 SYD` (time and zone tag) in the time zone asked for; set only when stale (and
   /// there are figures).
   public var asOf: String?
   /// The last fetch failed: the row adds "couldn't update".

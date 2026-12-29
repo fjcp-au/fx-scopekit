@@ -19,7 +19,7 @@ import Testing
     #expect(zoneTag(TimeZone(identifier: "America/New_York")!) == "NEW")
   }
 
-  @Test func theRowsAndTheBannerDefaultToTheDeviceZone() {
+  @Test func theRowDefaultsToTheDeviceZone() {
     let at = Date(timeIntervalSince1970: 1_794_390_000)
     let spend = UsageSpend(
       source: "claude-subscription", fetchedAt: at, enabled: true, used: nil, capped: nil,

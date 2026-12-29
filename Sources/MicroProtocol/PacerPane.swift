@@ -9,9 +9,9 @@ import MacsSharedCore
 /// never shown as "Stopped".
 ///
 /// - the row: `Pacer · On course · 4/6`, `Pacer · —` (greyed), `Pacer · Off`
-/// - the headline: `Stopped: Weekly reserve reached (90%), until Tue 09:20 MEL`
+/// - the headline: `Stopped: Weekly reserve reached (90%), until Tue 09:20 SYD`
 /// - the give-way note: `Maximum gives way: 5-hour limit reached, 1 slot on today's credit, until
-///   09:20 MEL`, with `(override, you)` after the policy's name while an override stands
+///   09:20 SYD`, with `(override, you)` after the policy's name while an override stands
 public struct PacerPane: Equatable, Sendable {
   /// The row's title.
   public static let title = "Pacer"
@@ -58,7 +58,7 @@ public struct PacerPane: Equatable, Sendable {
     public var target: String
     /// The share expected at the reset at the present rate: `87%`.
     public var projected: String
-    /// When it resets: `11:00 MEL`, `Tue 09:20 MEL`.
+    /// When it resets: `11:00 SYD`, `Tue 09:20 SYD`.
     public var resets: String
     /// The slots this window alone allows.
     public var slots: String
@@ -112,7 +112,7 @@ public struct PacerPane: Equatable, Sendable {
   /// The pacer's latest account switch, worded for the reason line: `On anthropic2: anthropic
   /// spent`. Nil when there is none to show.
   public var switchNote: String?
-  /// The override standing: `Override: Maximum, you, until 11:20 MEL, 1 h 20 min left`.
+  /// The override standing: `Override: Maximum, you, until 11:20 SYD, 1 h 20 min left`.
   public var overrideNote: String?
   /// The policies, the override's lengths and Back to Policy.
   public var menu: PaceMenu
@@ -332,8 +332,8 @@ public struct PacerPane: Equatable, Sendable {
       }
     }
 
-    /// `5-hour 62%, about 90% by 11:20 MEL`, `Weekly 84%, 2 days left`, or `5-hour 62%, resets
-    /// 11:20 MEL` when no projection is known.
+    /// `5-hour 62%, about 90% by 11:20 SYD`, `Weekly 84%, 2 days left`, or `5-hour 62%, resets
+    /// 11:20 SYD` when no projection is known.
     private func windowPhrase(_ window: PaceWindow?, naming: Bool) -> String? {
       guard let window else { return nil }
       let usage = limits?.windows.first { $0.name == window.name }

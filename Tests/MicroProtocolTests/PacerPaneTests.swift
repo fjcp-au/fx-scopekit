@@ -5,9 +5,9 @@ import Testing
 @testable import MicroProtocol
 
 /// The Pacer row and pane's words (arch's `docs/2026-11-29-pacer-entity-design.md`), on states of
-/// mitp's `docs/fixtures/pacing.jsonl`, in Sydney time. Now is 08:00 MEL on Tue 1 Dec 2026
-/// (1796072400); the 5-hour window resets at 1796083200 (11:00 MEL) and the weekly at 1796515200
-/// (Sun 11:00 MEL).
+/// mitp's `docs/fixtures/pacing.jsonl`, in Sydney time. Now is 08:00 SYD on Tue 1 Dec 2026
+/// (1796072400); the 5-hour window resets at 1796083200 (11:00 SYD) and the weekly at 1796515200
+/// (Sun 11:00 SYD).
 struct PacerPaneTests {
   private let sydney = TimeZone(identifier: "Australia/Sydney")!
   private let reset = 1_796_083_200
@@ -152,7 +152,7 @@ struct PacerPaneTests {
   // MARK: The headline and the give-way note
 
   @Test func theHeadlineNamesSpeedAndReason() {
-    #expect(pane(onCourse).headline == "On course: 5-hour 62%, about 87% by 11:00 MEL")
+    #expect(pane(onCourse).headline == "On course: 5-hour 62%, about 87% by 11:00 SYD")
     #expect(pane(full).headline == "Slowing: Weekly reserve reached (90%)")
     #expect(pane(overridden).headline == "Maximum: by override")
     #expect(pane(economy).headline == "Economy: by policy")
@@ -166,7 +166,7 @@ struct PacerPaneTests {
 
   @Test func aStopSaysUntilWhen() {
     #expect(
-      pane(stopped).headline == "Stopped: 5-hour reserve reached (90%), until 11:00 MEL")
+      pane(stopped).headline == "Stopped: 5-hour reserve reached (90%), until 11:00 SYD")
     #expect(pane(credit).headline == "Stopped: Limit reached, no credit today")
   }
 
@@ -177,9 +177,9 @@ struct PacerPaneTests {
     """
 
   @Test func aStopOnAWindowNamesTheResetOnce() {
-    #expect(pane(windowStop).headline == "Stopped: 5-hour 62%, until 11:00 MEL")
+    #expect(pane(windowStop).headline == "Stopped: 5-hour 62%, until 11:00 SYD")
     let maximum = windowStop.replacingOccurrences(of: "\"finish\"", with: "\"maximum\"")
-    #expect(pane(maximum).giveWayNote == "Maximum gives way: 5-hour 62%, until 11:00 MEL")
+    #expect(pane(maximum).giveWayNote == "Maximum gives way: 5-hour 62%, until 11:00 SYD")
   }
 
   @Test func aStopWinsOverOffInTheRow() {
@@ -216,16 +216,16 @@ struct PacerPaneTests {
   @Test func maximumGivingWayToAWindowSaysSo() {
     #expect(
       pane(gaveWay).giveWayNote
-        == "Maximum gives way: 5-hour limit reached, 1 slot on today's credit, until 11:00 MEL")
+        == "Maximum gives way: 5-hour limit reached, 1 slot on today's credit, until 11:00 SYD")
   }
 
   @Test func theNoteNamesAnOverrideAndWhoSetIt() {
     let row = pane(gaveWayOverridden)
     #expect(
       row.giveWayNote
-        == "Maximum (override, you) gives way: 5-hour limit reached, 1 slot on today's credit, until 11:00 MEL"
+        == "Maximum (override, you) gives way: 5-hour limit reached, 1 slot on today's credit, until 11:00 SYD"
     )
-    #expect(row.overrideNote == "Override: Maximum, you, until 11:00 MEL, 3 h left")
+    #expect(row.overrideNote == "Override: Maximum, you, until 11:00 SYD, 3 h left")
   }
 
   @Test func economyGivesWayToo() {
@@ -235,7 +235,7 @@ struct PacerPaneTests {
       "resets_at":1796083200,"slots":0}]}
       """
     #expect(
-      pane(json).giveWayNote == "Economy gives way: 5-hour reserve reached (90%), until 11:00 MEL")
+      pane(json).giveWayNote == "Economy gives way: 5-hour reserve reached (90%), until 11:00 SYD")
   }
 
   @Test func noNoteWhenThePolicysOwnSpeedHolds() {
@@ -278,12 +278,12 @@ struct PacerPaneTests {
       rows[0]
         == .init(
           name: "five_hour", label: "5-hour", used: "62%", target: "90%", projected: "70%",
-          resets: "11:00 MEL", slots: "5", reason: "Its figures", isLimiting: false))
+          resets: "11:00 SYD", slots: "5", reason: "Its figures", isLimiting: false))
     #expect(
       rows[1]
         == .init(
           name: "seven_day", label: "Weekly", used: "84%", target: "90%", projected: "97%",
-          resets: "Sun 11:00 MEL", slots: "2", reason: "Reserve reached", isLimiting: true))
+          resets: "Sun 11:00 SYD", slots: "2", reason: "Reserve reached", isLimiting: true))
   }
 
   @Test func aFigureRejectedAsAWholeHasARowOfItsOwn() {
@@ -293,7 +293,7 @@ struct PacerPaneTests {
       rows[0]
         == .init(
           name: "five_hour", label: "5-hour", used: "62%", target: "\u{2014}",
-          projected: "\u{2014}", resets: "11:00 MEL", slots: "\u{2014}",
+          projected: "\u{2014}", resets: "11:00 SYD", slots: "\u{2014}",
           reason: "Limit reached, credit rule", isLimiting: false))
   }
 

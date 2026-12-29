@@ -75,9 +75,9 @@ struct UsageLimitsTests {
     let gauge = UsageGauge(try limits(), now: Self.at(1_794_402_300), timeZone: sydney)
     #expect(
       gauge.lines.map(\.full)
-        == ["5-hour 24% · Resets 00:10 MEL", "Weekly 17% · Resets Fri 13:00 MEL"])
+        == ["5-hour 24% · Resets 00:10 SYD", "Weekly 17% · Resets Fri 13:00 SYD"])
     #expect(gauge.lines.map(\.isLimiting) == [true, false])
-    #expect(gauge.lines.map(\.resetTime) == ["00:10 MEL", "Fri 13:00 MEL"])
+    #expect(gauge.lines.map(\.resetTime) == ["00:10 SYD", "Fri 13:00 SYD"])
     #expect(gauge.lines.map(\.resetPassedTime) == [nil, nil])
     #expect(gauge.level == .normal)
     #expect(gauge.overage == nil, "overage only while in use")
@@ -111,9 +111,9 @@ struct UsageLimitsTests {
           .init(name: "five_hour", utilization: 0.95, resetsAt: Self.at(1_794_402_600), status: "allowed")
         ]),
       now: Self.at(1_794_403_000), timeZone: sydney)
-    #expect(gauge.lines.map(\.full) == ["5-hour · Reset since 00:10 MEL"])
+    #expect(gauge.lines.map(\.full) == ["5-hour · Reset since 00:10 SYD"])
     #expect(gauge.lines.map(\.resetTime) == [nil], "no time to wait for")
-    #expect(gauge.lines.map(\.resetPassedTime) == ["00:10 MEL"], "apps never read the text")
+    #expect(gauge.lines.map(\.resetPassedTime) == ["00:10 SYD"], "apps never read the text")
     #expect(gauge.level == .normal, "the figures predate the reset")
   }
 
@@ -123,7 +123,7 @@ struct UsageLimitsTests {
     )
     let gauge = UsageGauge(
       l, now: Self.at(1_794_390_000), timeZone: TimeZone(identifier: "Australia/Sydney")!)
-    #expect(gauge.lines.map(\.full) == ["5-hour · Resets Thu 00:10 MEL"])
+    #expect(gauge.lines.map(\.full) == ["5-hour · Resets Thu 00:10 SYD"])
     #expect(gauge.level == .warning)
   }
 
@@ -137,7 +137,7 @@ struct UsageLimitsTests {
         overage: .init(inUse: true)),
       now: now, timeZone: sydney)
     #expect(gauge.overage == "Overage in use")
-    #expect(gauge.lines.map(\.full) == ["Weekly Opus 50% · Resets Tue 1 Dec 11:00 MEL"])
+    #expect(gauge.lines.map(\.full) == ["Weekly Opus 50% · Resets Tue 1 Dec 11:00 SYD"])
     #expect(UsageGauge.label("some_new_window") == "Some new window")
     #expect(
       UsageGauge.label("claude-code_opus") == "claude-code opus",
@@ -153,17 +153,17 @@ struct UsageLimitsTests {
     let now = Self.at(1_794_390_000)
     // Same day as `now`: the time alone.
     #expect(
-      UsageGauge.time(now, now: now, timeZone: Self.sydney) == "20:40 MEL")
+      UsageGauge.time(now, now: now, timeZone: Self.sydney) == "20:40 SYD")
     // Past midnight, within the week: the weekday too.
     #expect(
-      UsageGauge.time(Self.at(1_794_402_600), now: now, timeZone: Self.sydney) == "Thu 00:10 MEL")
+      UsageGauge.time(Self.at(1_794_402_600), now: now, timeZone: Self.sydney) == "Thu 00:10 SYD")
     // Later that day, still the same day.
     let thursday = Self.at(1_794_402_600 + 22 * 3600 + 50 * 60)
-    #expect(UsageGauge.time(thursday, now: now, timeZone: Self.sydney) == "Thu 23:00 MEL")
+    #expect(UsageGauge.time(thursday, now: now, timeZone: Self.sydney) == "Thu 23:00 SYD")
     // A week or more away: the date too.
     #expect(
       UsageGauge.time(Self.at(1_796_083_200), now: now, timeZone: Self.sydney)
-        == "Tue 1 Dec 11:00 MEL")
+        == "Tue 1 Dec 11:00 SYD")
   }
 
   @Test func aTimeFollowsTheZoneItIsGiven() {
@@ -177,7 +177,7 @@ struct UsageLimitsTests {
   }
 
   @Test func aZoneTagIsTheCitysFirstThreeLettersInCapitals() {
-    #expect(UsageGauge.zoneTag(Self.sydney) == "MEL")
+    #expect(UsageGauge.zoneTag(Self.sydney) == "SYD")
     #expect(UsageGauge.zoneTag(TimeZone(identifier: "America/New_York")!) == "NEW")
     #expect(UsageGauge.zoneTag(TimeZone(identifier: "Europe/London")!) == "LON")
     #expect(UsageGauge.zoneTag(TimeZone(identifier: "Africa/Dar_es_Salaam")!) == "DAR",
@@ -190,10 +190,10 @@ struct UsageLimitsTests {
     let now = Self.at(1_794_390_000)
     #expect(
       UsageGauge.resets(Self.at(1_794_402_600), now: now, timeZone: Self.sydney)
-        == "Resets Thu 00:10 MEL")
+        == "Resets Thu 00:10 SYD")
     #expect(
       UsageGauge.resets(Self.at(1_794_390_000 - 60), now: now, timeZone: Self.sydney)
-        == "Reset since 20:39 MEL")
+        == "Reset since 20:39 SYD")
   }
 
   // MARK: time gone

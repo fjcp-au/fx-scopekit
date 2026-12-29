@@ -176,13 +176,13 @@ public struct UsageGauge: Equatable, Sendable {
     public var label: String
     /// Whole percent used, nil when unknown (or the window has reset since).
     public var percent: Int?
-    /// When it resets (`Resets 14:00 MEL`, `Resets Fri 13:00 MEL`), or that it has
+    /// When it resets (`Resets 14:00 SYD`, `Resets Fri 13:00 SYD`), or that it has
     /// since; nil when unknown.
     public var resets: String?
-    /// The reset time alone (`14:00 MEL`, `Fri 13:00 MEL`), for a narrow row; nil when
+    /// The reset time alone (`14:00 SYD`, `Fri 13:00 SYD`), for a narrow row; nil when
     /// unknown or already past.
     public var resetTime: String?
-    /// The time alone (`14:00 MEL`) of a reset that has passed (the window has started
+    /// The time alone (`14:00 SYD`) of a reset that has passed (the window has started
     /// afresh), for a narrow row: apps read this, never the text of `resets`; nil when the
     /// reset is unknown or still to come.
     public var resetPassedTime: String?
@@ -209,7 +209,7 @@ public struct UsageGauge: Equatable, Sendable {
 
     /// `5-hour 24%`, `Weekly 91%`, `5-hour` when the share is unknown.
     public var short: String { percent.map { "\(label) \($0)%" } ?? label }
-    /// `5-hour 24% · Resets 14:00 MEL`.
+    /// `5-hour 24% · Resets 14:00 SYD`.
     public var full: String { [short, resets].compactMap { $0 }.joined(separator: " · ") }
   }
 
@@ -264,7 +264,7 @@ public struct UsageGauge: Equatable, Sendable {
     return .normal
   }
 
-  /// `Resets 14:00 MEL`, or `Reset since 14:00 MEL` once the time has passed (the
+  /// `Resets 14:00 SYD`, or `Reset since 14:00 SYD` once the time has passed (the
   /// figures predate it: the window has started afresh).
   public static func resets(_ date: Date, now: Date, timeZone: TimeZone = .current) -> String {
     date <= now
