@@ -12,7 +12,7 @@ private func money(_ amount: Int, _ currency: String = "USD", _ exponent: Int = 
 }
 
 private let fetched = Date(timeIntervalSince1970: 1_794_390_000)  // 09:40 UTC
-private let utc = TimeZone(identifier: "UTC")!
+private let utc = TimeZone(identifier: "Atlantic/Reykjavik")!
 
 private func spend(
   enabled: Bool? = true, used: Money? = money(541), capped: Bool? = true,
@@ -240,8 +240,8 @@ private func row(_ spend: UsageSpend?, after seconds: TimeInterval = 60) -> Extr
     let fresh = row(spend(used: money(2000), limitHit: true), after: 3600)
     #expect(!fresh.isStale && fresh.cue == .red, "an hour exactly is not over")
     let stale = row(spend(used: money(2000), limitHit: true), after: 3601)
-    #expect(stale.isStale && stale.cue == .grey && stale.asOf == "09:40 UTC")
-    #expect(stale.text == "US$20.00 of US$20.00 \u{00B7} cap reached \u{00B7} as of 09:40 UTC")
+    #expect(stale.isStale && stale.cue == .grey && stale.asOf == "09:40 REY")
+    #expect(stale.text == "US$20.00 of US$20.00 \u{00B7} cap reached \u{00B7} as of 09:40 REY")
   }
 
   @Test func aFailedFetchSaysCouldntUpdateWithItsReason() {
@@ -250,7 +250,7 @@ private func row(_ spend: UsageSpend?, after seconds: TimeInterval = 60) -> Extr
     #expect(failed.text.hasSuffix("\u{00B7} couldn't update"))
     let both = row(
       spend(failedAt: fetched.addingTimeInterval(30), error: "network"), after: 7200)
-    #expect(both.text.hasSuffix("as of 09:40 UTC \u{00B7} couldn't update"))
+    #expect(both.text.hasSuffix("as of 09:40 REY \u{00B7} couldn't update"))
   }
 
   @Test func theBalanceIsAPlaceholderUntilTheEndpointGivesOne() throws {

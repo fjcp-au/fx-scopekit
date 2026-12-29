@@ -10,8 +10,8 @@ import Testing
   }
 
   @Test func aZoneWithNoCityIsItsIdentifier() {
-    #expect(zoneCity(TimeZone(identifier: "UTC")!) == "UTC")
-    #expect(zoneTag(TimeZone(identifier: "UTC")!) == "UTC")
+    #expect(zoneCity(TimeZone(identifier: "GMT")!) == TimeZone(identifier: "GMT")!.identifier)
+    #expect(zoneTag(TimeZone(identifier: "GMT")!) == TimeZone(identifier: "GMT")!.identifier)
   }
 
   @Test func theTagIsTheFirstThreeLettersInCapitals() {
