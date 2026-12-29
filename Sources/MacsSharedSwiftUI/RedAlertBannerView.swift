@@ -2,7 +2,7 @@ import MacsSharedCore
 import SwiftUI
 
 /// The one Red Alert banner (item 093438), drawn above every pane in macs and isos alike: the
-/// topic, the start time in Melbourne, how many agents are held, and two buttons. Each button
+/// topic, the start time in the device zone, how many agents are held, and two buttons. Each button
 /// shows at once that it was heard, with a spinner until the hub answers.
 public struct RedAlertBannerView: View {
   public var banner: RedAlertBanner

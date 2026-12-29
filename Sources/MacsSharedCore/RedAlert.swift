@@ -46,12 +46,15 @@ public struct RedAlert: Equatable, Hashable, Sendable {
     return plain.date(from: started) ?? fractional.date(from: started)
   }
 
-  /// The start time in Melbourne, as `22:05`; the raw text when it cannot be read.
-  public var startedText: String {
+  /// The start time in the device's time zone, as `22:05`; the raw text when it cannot be read.
+  public var startedText: String { startedText(in: .current) }
+
+  /// The start time in `timeZone`, as `22:05`; the raw text when it cannot be read.
+  public func startedText(in timeZone: TimeZone) -> String {
     guard let date = startedDate else { return started }
     let formatter = DateFormatter()
     formatter.locale = Locale(identifier: "en_AU_POSIX")
-    formatter.timeZone = TimeZone(identifier: "Australia/Melbourne")
+    formatter.timeZone = timeZone
     formatter.dateFormat = "HH:mm"
     return formatter.string(from: date)
   }
@@ -59,10 +62,22 @@ public struct RedAlert: Equatable, Hashable, Sendable {
   /// The banner's lines, shared by every app.
   public var bannerTitle: String { "Red Alert: \(topic)" }
 
-  public var bannerDetail: String {
+  public var bannerDetail: String { bannerDetail(in: .current) }
+
+  /// The detail line with the start time in `timeZone`, tagged by the zone's city (`20:05 MEL`).
+  public func bannerDetail(in timeZone: TimeZone) -> String {
     let agents = held.count == 1 ? "1 agent held" : "\(held.count) agents held"
     guard startedDate != nil else { return agents }
-    return "since \(startedText) Melbourne, \(agents)"
+    return "since \(startedText(in: timeZone)) \(Self.zoneTag(timeZone)), \(agents)"
+  }
+
+  /// A zone's short tag: the first three capitals of its city (`Australia/Melbourne` is `MEL`); the identifier when it names no city.
+  static func zoneTag(_ timeZone: TimeZone) -> String {
+    let identifier = timeZone.identifier
+    guard identifier.contains("/"), let city = identifier.split(separator: "/").last else {
+      return identifier
+    }
+    return String(city.prefix(3)).uppercased()
   }
 }
 

@@ -86,10 +86,10 @@ public struct ExtraUsageRow: Equatable, Sendable {
   /// The row for `spend` (nil: none yet). `providerReportsFigures` is `provider-changed`'s
   /// `usage_limits`: false hides the row (an API-key provider has no account figures); nil
   /// (the core doesn't say) and true show it. `timeZone` is the one the "as of" time is written
-  /// in (Melbourne, as the user reads times).
+  /// in (the device's, by default).
   public static func make(
     spend: UsageSpend?, providerReportsFigures: Bool? = nil, now: Date = Date(),
-    timeZone: TimeZone = TimeZone(identifier: "Australia/Melbourne") ?? .current
+    timeZone: TimeZone = .current
   ) -> ExtraUsageRow {
     if providerReportsFigures == false {
       return ExtraUsageRow(
