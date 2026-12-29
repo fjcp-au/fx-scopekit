@@ -81,13 +81,13 @@ struct NanoMessageContextTests {
   @Test func theOffsetIsTheOneInForceThen() throws {
     let instant = try date("2026-11-23T11:48:19Z")
     #expect(
-      NanoMessage.nowLine(instant, in: try zone("Australia/Melbourne"))
+      NanoMessage.nowLine(instant, in: try zone("Australia/Sydney"))
         == "[now: 2026-11-23 22:48:19+11:00 (Mon)]")
     #expect(
-      NanoMessage.nowLine(instant, in: try zone("Australia/Melbourne")).contains("+11:00"))
+      NanoMessage.nowLine(instant, in: try zone("Australia/Sydney")).contains("+11:00"))
     let winter = try date("2026-07-15T02:00:00Z")
     #expect(
-      NanoMessage.nowLine(winter, in: try zone("Australia/Melbourne"))
+      NanoMessage.nowLine(winter, in: try zone("Australia/Sydney"))
         == "[now: 2026-07-15 12:00:00+10:00 (Wed)]")
   }
 

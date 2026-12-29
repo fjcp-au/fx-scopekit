@@ -6,7 +6,7 @@ import Testing
 /// Scheduled prompts (fx-microprotocol 7.20.0, `docs/scheduled-prompts.md`): the event, the
 /// model per microspace and the schedule's words.
 struct ScheduledPromptsTests {
-  private let melbourne = TimeZone(identifier: "Australia/Melbourne")!
+  private let sydney = TimeZone(identifier: "Australia/Sydney")!
   private let now = ISO8601DateFormatter().date(from: "2026-12-02T09:00:00+11:00")!
 
   private func prompt(
@@ -73,25 +73,25 @@ struct ScheduledPromptsTests {
   }
 
   @Test func theScheduleIsSaidInWords() {
-    #expect(PromptSchedule(every: "2h").words(timeZone: melbourne) == "every 2h")
-    #expect(PromptSchedule(calendar: "weekdays 09:00").words(timeZone: melbourne) == "weekdays 09:00")
-    #expect(PromptSchedule(calendar: "mon,thu 08:30").words(timeZone: melbourne) == "mon,thu 08:30")
+    #expect(PromptSchedule(every: "2h").words(timeZone: sydney) == "every 2h")
+    #expect(PromptSchedule(calendar: "weekdays 09:00").words(timeZone: sydney) == "weekdays 09:00")
+    #expect(PromptSchedule(calendar: "mon,thu 08:30").words(timeZone: sydney) == "mon,thu 08:30")
     #expect(
-      PromptSchedule(at: "2026-12-01T18:00:00+11:00").words(timeZone: melbourne) == "once at 18:00 Tue")
+      PromptSchedule(at: "2026-12-01T18:00:00+11:00").words(timeZone: sydney) == "once at 18:00 Tue")
     #expect(
       PromptSchedule(at: "2026-12-01T18:00:00+11:00").words(timeZone: TimeZone(identifier: "UTC")!)
         == "once at 07:00 Tue", "the time is shown in the zone asked for")
-    #expect(PromptSchedule(at: "soonish").words(timeZone: melbourne) == "once at soonish")
-    #expect(PromptSchedule().words(timeZone: melbourne) == "no schedule")
+    #expect(PromptSchedule(at: "soonish").words(timeZone: sydney) == "once at soonish")
+    #expect(PromptSchedule().words(timeZone: sydney) == "no schedule")
   }
 
   @Test func theNextDueIsTheTimeTodayAndTheDayOtherwise() {
     #expect(
-      prompt("a", due: "2026-12-02T18:00:00+11:00").nextDueText(now: now, timeZone: melbourne) == "18:00")
+      prompt("a", due: "2026-12-02T18:00:00+11:00").nextDueText(now: now, timeZone: sydney) == "18:00")
     #expect(
-      prompt("a", due: "2026-12-04T09:30:00+11:00").nextDueText(now: now, timeZone: melbourne)
+      prompt("a", due: "2026-12-04T09:30:00+11:00").nextDueText(now: now, timeZone: sydney)
         == "Fri 4 Dec 09:30")
-    #expect(prompt("a", due: "garbage").nextDueText(now: now, timeZone: melbourne) == "")
+    #expect(prompt("a", due: "garbage").nextDueText(now: now, timeZone: sydney) == "")
   }
 
   @Test func anAgentsWordsAreCleanedForDisplay() {
@@ -131,24 +131,24 @@ struct ScheduledPromptsTests {
   }
 
   private func words(_ seconds: TimeInterval) -> String {
-    due(in: seconds).rowTime(now: now, timeZone: melbourne)
+    due(in: seconds).rowTime(now: now, timeZone: sydney)
   }
 
   @Test func aRowCountsDownAndSaysDueInTheAgentsTimeZone() {
     var p = ScheduledPrompt(id: "p", label: "tests", nextDue: "2026-12-02T20:00:00+11:00")
-    #expect(p.rowTime(now: now, timeZone: melbourne) == "in 11h")
-    #expect(p.clockText(now: now, timeZone: melbourne) == "20:00")
+    #expect(p.rowTime(now: now, timeZone: sydney) == "in 11h")
+    #expect(p.clockText(now: now, timeZone: sydney) == "20:00")
     p.nextDue = "2026-12-08T09:00:00+11:00"
-    #expect(p.rowTime(now: now, timeZone: melbourne) == "in 6d")
-    #expect(p.clockText(now: now, timeZone: melbourne) == "Tue 09:00")
+    #expect(p.rowTime(now: now, timeZone: sydney) == "in 6d")
+    #expect(p.clockText(now: now, timeZone: sydney) == "Tue 09:00")
     p.queued = true
-    #expect(p.rowTime(now: now, timeZone: melbourne) == "due Tue 09:00")
+    #expect(p.rowTime(now: now, timeZone: sydney) == "due Tue 09:00")
     p.queued = false
     p.nextDue = "2026-12-02T08:00:00+11:00"
-    #expect(p.rowTime(now: now, timeZone: melbourne) == "due 08:00", "next_due has passed")
+    #expect(p.rowTime(now: now, timeZone: sydney) == "due 08:00", "next_due has passed")
     p.nextDue = "garbage"
-    #expect(p.rowTime(now: now, timeZone: melbourne) == "")
-    #expect(p.clockText(now: now, timeZone: melbourne) == "")
+    #expect(p.rowTime(now: now, timeZone: sydney) == "")
+    #expect(p.clockText(now: now, timeZone: sydney) == "")
   }
 
   @Test func theCountdownRoundsUpAtExactEdges() {
@@ -168,7 +168,7 @@ struct ScheduledPromptsTests {
     #expect(words(3 * 86400 + 4 * 3600) == "in 3d 4h")
     #expect(words(3 * 86400 + 4 * 3600 + 1) == "in 3d 5h")
     #expect(words(0) == "due 09:00")
-    #expect(due(in: 600, queued: true).rowTime(now: now, timeZone: melbourne) == "due 09:10")
+    #expect(due(in: 600, queued: true).rowTime(now: now, timeZone: sydney) == "due 09:10")
   }
 
   @Test func theWordsChangeAtTheNextWholeMinuteBeforeNextDue() {
@@ -183,8 +183,8 @@ struct ScheduledPromptsTests {
     #expect(change(60) == nil, "a minute or less left: the Due span takes over")
     #expect(change(30) == nil)
     #expect(change(-5) == nil)
-    let text = due(in: 125).rowTime(now: now, timeZone: melbourne)
-    let after = due(in: 125).rowTime(now: now.addingTimeInterval(5), timeZone: melbourne)
+    let text = due(in: 125).rowTime(now: now, timeZone: sydney)
+    let after = due(in: 125).rowTime(now: now.addingTimeInterval(5), timeZone: sydney)
     #expect(text == "in 3m" && after == "in 2m")
     #expect(ScheduledPrompt(id: "p", nextDue: "garbage").nextWordsChange(now: now) == nil)
   }

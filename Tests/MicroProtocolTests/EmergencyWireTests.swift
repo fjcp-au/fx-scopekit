@@ -269,8 +269,8 @@ private extension MicaTranscript {
     #expect(UsageGauge.offsetText(plus8, at: work) == "+08:00")
     #expect(UsageGauge.offsetText(.gmt, at: work) == "+00:00")
     #expect(UsageGauge.offsetText(TimeZone(secondsFromGMT: -(3 * 3600 + 1800))!, at: work) == "-03:30")
-    let melbourne = TimeZone(identifier: "Australia/Melbourne")!
-    #expect(UsageGauge.offsetText(melbourne, at: work) == "+11:00")
+    let sydney = TimeZone(identifier: "Australia/Sydney")!
+    #expect(UsageGauge.offsetText(sydney, at: work) == "+11:00")
     #expect(UsageGauge.offsetTime(work, now: work, timeZone: plus8) == "05:00+08:00")
   }
 }

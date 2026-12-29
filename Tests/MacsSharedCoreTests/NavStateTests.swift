@@ -68,7 +68,7 @@ struct NavStateTests {
   }
 
   @Test func thePacerStopNamesItsReset() {
-    let zone = TimeZone(identifier: "Australia/Melbourne")!
+    let zone = TimeZone(identifier: "Australia/Sydney")!
     let window = PaceWindow(name: "five_hour", resetsAt: Date(timeIntervalSince1970: 1_796_108_400))
     let pacing = Pacing(policy: .finish, speed: .stopped, reason: .window, windows: [window])
     #expect(NavState.pacer(pacing, timeZone: zone).words == "Stopped till 18:00")
@@ -126,8 +126,8 @@ struct NavStateTests {
   }
 
   @Test func theClockIsTheZonesTime() {
-    let zone = TimeZone(identifier: "Australia/Melbourne")!
-    // 2026-12-01 07:00 UTC is 18:00 in Melbourne (+11:00).
+    let zone = TimeZone(identifier: "Australia/Sydney")!
+    // 2026-12-01 07:00 UTC is 18:00 in Sydney (+11:00).
     #expect(NavState.clock(epoch: 1_796_108_400, timeZone: zone) == "18:00")
   }
 }

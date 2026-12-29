@@ -15,8 +15,11 @@ struct RedAlertHarnessTests {
     }
     #expect(alert.topic == "builds stuck" && alert.by == "felix")
     #expect(alert.builds == 2 && alert.held.count == 3)
-    #expect(alert.startedText(in: TimeZone(identifier: "Australia/Melbourne")!) == "20:05")
-    #expect(alert.bannerDetail(in: TimeZone(identifier: "Australia/Melbourne")!) == "since 20:05 MEL, 3 agents held")
+    #expect(alert.startedText(in: TimeZone(identifier: "Australia/Sydney")!) == "20:05")
+    let sydney = TimeZone(identifier: "Australia/Sydney")!
+    let perth = TimeZone(identifier: "Australia/Perth")!
+    #expect(alert.bannerDetail(in: sydney) == "since 20:05 Sydney, 3 agents held")
+    #expect(alert.bannerDetail(in: perth) == "since 17:05 Perth, 3 agents held")
   }
 
   @Test func aNullOrMissingAlertMeansNone() {

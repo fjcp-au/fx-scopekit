@@ -15,9 +15,9 @@ import Testing
   }
 
   @Test func theTextIsTheSameAsAFreshFormattersAcrossZonesAndDaylightSavingChanges() throws {
-    let zones = ["Australia/Melbourne", "America/New_York", "Asia/Kolkata", "UTC"]
+    let zones = ["Australia/Sydney", "America/New_York", "Asia/Kolkata", "UTC"]
       .compactMap(TimeZone.init(identifier:))
-    // Melbourne's clocks go forward on 2026-10-04 and back on 2027-04-04; New York's on
+    // Sydney's clocks go forward on 2026-10-04 and back on 2027-04-04; New York's on
     // 2026-03-08 and 2026-11-01. Each instant is asked for before, at and after a change.
     let base = Date(timeIntervalSince1970: 1_775_000_000)
     let instants = stride(from: -400, through: 400, by: 7).map { base + Double($0) * 86_400 }
@@ -46,7 +46,7 @@ import Testing
   }
 
   @Test func theCalendarIsGregorianInTheZone() throws {
-    let zone = try #require(TimeZone(identifier: "Australia/Melbourne"))
+    let zone = try #require(TimeZone(identifier: "Australia/Sydney"))
     let calendar = DateTextCache.calendar(in: zone)
     #expect(calendar.identifier == .gregorian)
     #expect(calendar.timeZone == zone)

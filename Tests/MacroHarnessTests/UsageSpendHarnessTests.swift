@@ -40,7 +40,7 @@ struct UsageSpendHarnessTests {
     }
     let row = ExtraUsageRow.make(
       spend: spend, now: spend.fetchedAt.addingTimeInterval(30),
-      timeZone: TimeZone(identifier: "Australia/Melbourne")!)
+      timeZone: TimeZone(identifier: "Australia/Sydney")!)
     #expect(row.text == "US$5.41 of US$20.00 this month \u{00B7} US$14.59 left")
     #expect(row.balance?.text == "Balance US$99.32")
   }

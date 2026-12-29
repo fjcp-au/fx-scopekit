@@ -64,21 +64,13 @@ public struct RedAlert: Equatable, Hashable, Sendable {
 
   public var bannerDetail: String { bannerDetail(in: .current) }
 
-  /// The detail line with the start time in `timeZone`, tagged by the zone's city (`20:05 MEL`).
+  /// The detail line with the start time in `timeZone`, naming the zone's city (`since 22:05 Sydney`).
   public func bannerDetail(in timeZone: TimeZone) -> String {
     let agents = held.count == 1 ? "1 agent held" : "\(held.count) agents held"
     guard startedDate != nil else { return agents }
-    return "since \(startedText(in: timeZone)) \(Self.zoneTag(timeZone)), \(agents)"
+    return "since \(startedText(in: timeZone)) \(zoneCity(timeZone)), \(agents)"
   }
 
-  /// A zone's short tag: the first three capitals of its city (`Australia/Melbourne` is `MEL`); the identifier when it names no city.
-  static func zoneTag(_ timeZone: TimeZone) -> String {
-    let identifier = timeZone.identifier
-    guard identifier.contains("/"), let city = identifier.split(separator: "/").last else {
-      return identifier
-    }
-    return String(city.prefix(3)).uppercased()
-  }
 }
 
 /// What a client asks of the hub's Red Alert (the `red-alert` request's `action`).

@@ -305,14 +305,8 @@ public struct UsageGauge: Equatable, Sendable {
     return "\(formatter.string(from: date)) \(zoneTag(timeZone))"
   }
 
-  /// A zone's short tag: the city of its identifier, its first three letters in
-  /// capitals (`Australia/Melbourne` → `MEL`, `America/New_York` → `NEW`); a zone whose
-  /// identifier names no city (`GMT`, `UTC`) its own abbreviation.
+  /// A zone's short tag (`America/New_York` → `NEW`); see `MacsSharedCore.zoneTag(_:)`.
   public static func zoneTag(_ timeZone: TimeZone) -> String {
-    let identifier = timeZone.identifier
-    guard identifier.contains("/"), let city = identifier.split(separator: "/").last else {
-      return identifier
-    }
-    return String(city.prefix(3)).uppercased()
+    MacsSharedCore.zoneTag(timeZone)
   }
 }

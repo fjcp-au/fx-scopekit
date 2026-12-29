@@ -6,7 +6,7 @@ import Testing
 /// The row's words for a usage limit (fx-microprotocol 6.6.0, `docs/limits.md`).
 struct LimitStatusTests {
   private let perth = TimeZone(identifier: "Australia/Perth")!
-  private let melbourne = TimeZone(identifier: "Australia/Melbourne")!
+  private let sydney = TimeZone(identifier: "Australia/Sydney")!
   /// 2026-11-26 18:20 in Perth (10:20 UTC): the fixture's `resets_at`.
   private let reset = Date(timeIntervalSince1970: 1_795_688_400)
   /// The same day, 14:10 in Perth.
@@ -23,7 +23,7 @@ struct LimitStatusTests {
   @Test func aWindowSaysWhenItLiftsInTheZone() {
     let status = LimitStatus(kind: .window, resetsAt: reset, topup: true)
     #expect(status.words(now: now, timeZone: perth) == "Limited · until 18:20")
-    #expect(status.words(now: now, timeZone: melbourne) == "Limited · until 21:20")
+    #expect(status.words(now: now, timeZone: sydney) == "Limited · until 21:20")
   }
 
   @Test func aResetOnAnotherDayNamesTheDay() {
@@ -31,8 +31,8 @@ struct LimitStatusTests {
     let tomorrow = now.addingTimeInterval(86_400)
     let words = status.words(now: tomorrow, timeZone: perth)
     #expect(words == "Limited · until Thu 26 Nov 18:20")
-    // in Melbourne the same instant is 21:20, still the 26th
-    #expect(status.words(now: now, timeZone: melbourne) == "Limited · until 21:20")
+    // in Sydney the same instant is 21:20, still the 26th
+    #expect(status.words(now: now, timeZone: sydney) == "Limited · until 21:20")
   }
 
   @Test func creditAndACapWithNoResetSaySoInWords() {

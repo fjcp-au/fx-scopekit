@@ -5,11 +5,11 @@ import Testing
 @testable import MicroProtocol
 
 /// The Pacer row and pane's words (arch's `docs/2026-11-29-pacer-entity-design.md`), on states of
-/// mitp's `docs/fixtures/pacing.jsonl`, in Melbourne time. Now is 08:00 MEL on Tue 1 Dec 2026
+/// mitp's `docs/fixtures/pacing.jsonl`, in Sydney time. Now is 08:00 MEL on Tue 1 Dec 2026
 /// (1796072400); the 5-hour window resets at 1796083200 (11:00 MEL) and the weekly at 1796515200
 /// (Sun 11:00 MEL).
 struct PacerPaneTests {
-  private let melbourne = TimeZone(identifier: "Australia/Melbourne")!
+  private let sydney = TimeZone(identifier: "Australia/Sydney")!
   private let reset = 1_796_083_200
   private let now = 1_796_072_400
 
@@ -34,7 +34,7 @@ struct PacerPaneTests {
   ) -> PacerPane {
     PacerPane(
       json.map(pacing), limits: limits(), accounts: accounts, currency: "USD", held: held,
-      now: at(now), timeZone: melbourne)
+      now: at(now), timeZone: sydney)
   }
 
   private let onCourse = """
@@ -195,7 +195,7 @@ struct PacerPaneTests {
   @Test func theCreditFiguresUseTheCurrencysExponent() {
     let json = #"{"policy":"finish","speed":"on-course","slots":2,"credit_per_day":500,"spent_today":120}"#
     let yen = PacerPane(
-      pacing(json), currency: "JPY", exponent: 0, now: at(now), timeZone: melbourne)
+      pacing(json), currency: "JPY", exponent: 0, now: at(now), timeZone: sydney)
     #expect(yen.reserveRows.map(\.value) == ["JPY 500", "JPY 120"])
   }
 
@@ -299,7 +299,7 @@ struct PacerPaneTests {
 
   @Test func aWindowThatHasResetShowsNoUsedShare() {
     let later = PacerPane(
-      pacing(onCourse), limits: limits(), now: at(reset + 60), timeZone: melbourne)
+      pacing(onCourse), limits: limits(), now: at(reset + 60), timeZone: sydney)
     #expect(later.windowRows[0].used == "\u{2014}")
     #expect(later.windowRows[1].used == "84%")
   }
@@ -315,7 +315,7 @@ struct PacerPaneTests {
 
   @Test func creditWithNoCurrencyIsAPlainAmount() {
     let row = PacerPane(
-      pacing(full), limits: limits(), currency: nil, now: at(now), timeZone: melbourne)
+      pacing(full), limits: limits(), currency: nil, now: at(now), timeZone: sydney)
     #expect(row.reserveRows.last == .init(label: "Spent today", value: "1.25"))
   }
 

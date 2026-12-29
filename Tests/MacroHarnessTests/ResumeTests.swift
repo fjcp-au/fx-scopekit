@@ -39,7 +39,7 @@ private func resumeFixtureLines() throws -> [(dir: String, wire: String)] {
     }
   }
 
-  private let melbourne = TimeZone(identifier: "Australia/Melbourne")!
+  private let sydney = TimeZone(identifier: "Australia/Sydney")!
   private var now: Date { ISO8601DateFormatter().date(from: "2026-11-20T09:30:00+11:00")! }
 
   private func entry(_ snapshot: ResumeSnapshot, _ name: String) throws -> ResumeEntry {
@@ -110,14 +110,14 @@ private func resumeFixtureLines() throws -> [(dir: String, wire: String)] {
     #expect(mitp.target == ResumeTarget(microspace: "_common/fx-microprotocol", stamp: "2026-11-19-101500+1100"))
     #expect(queue.showsStrip)
     #expect(queue.stripText == "Resuming: 2 running, 3 queued")
-    #expect(queue.queueNote(now: now, timeZone: melbourne) == nil)
+    #expect(queue.queueNote(now: now, timeZone: sydney) == nil)
     #expect(queue.controls == ResumeControls(pause: true, resumeNow: false, skipAll: true))
   }
 
   @Test func aPausedQueueCanResumeNowAndNotPause() throws {
     let queue = try snapshots()[2]
     #expect(queue.state == .paused)
-    #expect(queue.queueNote(now: now, timeZone: melbourne) == "Paused: nothing new starts")
+    #expect(queue.queueNote(now: now, timeZone: sydney) == "Paused: nothing new starts")
     #expect(queue.controls == ResumeControls(pause: false, resumeNow: true, skipAll: true, startAll: true))
   }
 
@@ -127,7 +127,7 @@ private func resumeFixtureLines() throws -> [(dir: String, wire: String)] {
     #expect(maha.state == .skipped)
     #expect(queue.stripText == "Resuming: 2 running, 2 queued, 1 skipped")
     #expect(queue.controls(for: maha) == ResumeEntryControls(skip: false, startNow: false))
-    #expect(queue.words(for: maha, now: now, timeZone: melbourne) == "Skipped: not resumed")
+    #expect(queue.words(for: maha, now: now, timeZone: sydney) == "Skipped: not resumed")
     let nano = try entry(queue, "nano")
     // queued: Start this one is on (104536)
     #expect(queue.controls(for: nano) == ResumeEntryControls(skip: true, startNow: true))
@@ -146,14 +146,14 @@ private func resumeFixtureLines() throws -> [(dir: String, wire: String)] {
     #expect(queue.state == .running)
     #expect(queue.pace == .single)
     #expect(
-      queue.queueNote(now: now, timeZone: melbourne)
+      queue.queueNote(now: now, timeZone: sydney)
         == "Starting one at a time to keep to the usage pace")
     #expect(queue.stripText == "Resuming: 1 running, 1 queued, 1 held, 1 skipped")
     let proxy = try entry(queue, "proxy")
     #expect(proxy.state == .held)
     #expect(proxy.reason == .cap)
     #expect(queue.controls(for: proxy) == ResumeEntryControls(skip: true, startNow: true))
-    let words = queue.words(for: proxy, now: now, timeZone: melbourne)
+    let words = queue.words(for: proxy, now: now, timeZone: sydney)
     #expect(words.hasPrefix("Held: its microspace already has as many agents as it allows."))
     #expect(words.contains("Start this one starts it now. Resume now won't."))
   }
@@ -164,12 +164,12 @@ private func resumeFixtureLines() throws -> [(dir: String, wire: String)] {
     #expect(queue.reason == .rejected)
     #expect(queue.resetsAt == 1_796_083_200)
     #expect(
-      queue.queueNote(now: now, timeZone: melbourne)
+      queue.queueNote(now: now, timeZone: sydney)
         == "Held until the usage limit resets, at Tue 1 Dec 11:00")
     // The same day: the clock alone.
     let sameDay = ISO8601DateFormatter().date(from: "2026-12-01T10:00:00+11:00")!
     #expect(
-      queue.queueNote(now: sameDay, timeZone: melbourne)
+      queue.queueNote(now: sameDay, timeZone: sydney)
         == "Held until the usage limit resets, at 11:00")
     // Held by rejected: Resume now does nothing, Start all lifts it (decision 2).
     #expect(queue.controls == ResumeControls(pause: false, resumeNow: false, skipAll: true, startAll: true))
@@ -177,13 +177,13 @@ private func resumeFixtureLines() throws -> [(dir: String, wire: String)] {
     #expect(nano.reason == .rejected)
     #expect(queue.controls(for: nano) == ResumeEntryControls(skip: true, startNow: true))
     #expect(
-      queue.words(for: nano, now: now, timeZone: melbourne)
+      queue.words(for: nano, now: now, timeZone: sydney)
         == "Held until the usage limit resets, at Tue 1 Dec 11:00. Start this one or Start all starts it now; Resume now won't.")
     let proxy = try entry(queue, "proxy")
     #expect(proxy.state == .failed)
     #expect(proxy.detail == "the conversation's lock is held by another process")
     #expect(
-      queue.words(for: proxy, now: now, timeZone: melbourne)
+      queue.words(for: proxy, now: now, timeZone: sydney)
         == "Couldn't start: the conversation's lock is held by another process")
     #expect(queue.controls(for: proxy) == ResumeEntryControls(skip: false, startNow: false))
     #expect(queue.stripText == "Resuming: 1 running, 1 held, 1 skipped, 1 failed")
@@ -206,7 +206,7 @@ private func resumeFixtureLines() throws -> [(dir: String, wire: String)] {
     }
     #expect(snapshot.pace == .paced)
     #expect(
-      snapshot.queueNote(now: now, timeZone: melbourne)
+      snapshot.queueNote(now: now, timeZone: sydney)
         == "Starting a few at a time to keep to the usage pace")
   }
 
@@ -231,7 +231,7 @@ private func resumeFixtureLines() throws -> [(dir: String, wire: String)] {
     #expect(snapshot.entries[0].reason == .other)
     #expect(snapshot.entries[1].reason == .crashLoop)
     #expect(snapshot.entries[1].why == .other)
-    #expect(snapshot.queueNote(now: now, timeZone: melbourne) == nil)
+    #expect(snapshot.queueNote(now: now, timeZone: sydney) == nil)
     #expect(snapshot.words(for: snapshot.entries[0]) == "Waiting")
   }
 
@@ -289,7 +289,7 @@ private func resumeFixtureLines() throws -> [(dir: String, wire: String)] {
     let entry = snapshot.entries[0]
     #expect(entry.reason == .linkedFolder)
     #expect(ResumeHoldReason(rawValue: "linked-folder") == .linkedFolder)
-    let words = snapshot.words(for: entry, now: now, timeZone: melbourne)
+    let words = snapshot.words(for: entry, now: now, timeZone: sydney)
     #expect(words.contains("is a link"))
     #expect(words.contains("Macromail won't follow"))
     #expect(!ResumeHoldReason.linkedFolder.clearedByResumeNow)
@@ -311,7 +311,7 @@ private func resumeFixtureLines() throws -> [(dir: String, wire: String)] {
     }
     #expect(snapshot.reason == .pacer)
     #expect(ResumeHoldReason(rawValue: "pacer") == .pacer)
-    #expect(snapshot.queueNote(now: now, timeZone: melbourne)?.contains("pacer frees a slot") == true)
+    #expect(snapshot.queueNote(now: now, timeZone: sydney)?.contains("pacer frees a slot") == true)
     #expect(ResumeHoldReason.pacer.canStartAlone)
     #expect(!ResumeHoldReason.pacer.clearedByResumeNow)
     #expect(ResumeHoldReason.pacer.shortWords == "the pacer has no slot free")
@@ -324,7 +324,7 @@ private func resumeFixtureLines() throws -> [(dir: String, wire: String)] {
     for reason in reasons {
       let queue = ResumeSnapshot(
         entries: [ResumeEntry(microspace: "m", stamp: "s", state: .held, reason: reason)])
-      #expect(!queue.words(for: queue.entries[0], now: now, timeZone: melbourne).isEmpty)
+      #expect(!queue.words(for: queue.entries[0], now: now, timeZone: sydney).isEmpty)
       #expect(!reason.shortWords.isEmpty)
     }
     #expect(ResumeHoldReason.ask.clearedByResumeNow)
@@ -340,7 +340,7 @@ private func resumeFixtureLines() throws -> [(dir: String, wire: String)] {
       entries: [ResumeEntry(microspace: "m", stamp: "s", state: .held, reason: .ask)])
     #expect(held.controls == ResumeControls(pause: false, resumeNow: true, skipAll: true, startAll: true))
     #expect(
-      held.queueNote(now: now, timeZone: melbourne) == "Waiting for you to press Resume now")
+      held.queueNote(now: now, timeZone: sydney) == "Waiting for you to press Resume now")
     #expect(held.words(for: held.entries[0]) == "Waiting for you. Resume now or Start all starts it.")
   }
 
@@ -349,7 +349,7 @@ private func resumeFixtureLines() throws -> [(dir: String, wire: String)] {
   @Test func noticesFollowTheFixture() throws {
     let s = try snapshots()
     func notices(_ from: ResumeSnapshot?, _ to: ResumeSnapshot) -> [String] {
-      to.notices(since: from, now: now, timeZone: melbourne).map(\.text)
+      to.notices(since: from, now: now, timeZone: sydney).map(\.text)
     }
     #expect(notices(nil, s[0]).isEmpty)
     #expect(notices(nil, s[1]).isEmpty)
@@ -377,9 +377,9 @@ private func resumeFixtureLines() throws -> [(dir: String, wire: String)] {
 
   @Test func theNoticeKinds() throws {
     let s = try snapshots()
-    let kinds = s[7].notices(since: s[6], now: now, timeZone: melbourne).map(\.kind)
+    let kinds = s[7].notices(since: s[6], now: now, timeZone: sydney).map(\.kind)
     #expect(kinds == [.queueHeld, .failed])
-    let failed = s[7].notices(since: s[6], now: now, timeZone: melbourne)[1]
+    let failed = s[7].notices(since: s[6], now: now, timeZone: sydney)[1]
     #expect(failed.entryID == "gateway/fx-microproxy|2026-11-19-163000+1100")
     #expect(ResumeNotice.title == "Resumer")
   }
@@ -391,7 +391,7 @@ private func resumeFixtureLines() throws -> [(dir: String, wire: String)] {
         ResumeEntry(microspace: "m", stamp: "a", name: "one", state: .held, reason: .ask),
         ResumeEntry(microspace: "m", stamp: "b", name: "two", state: .held, reason: .cap),
       ])
-    let notices = queue.notices(since: nil, now: now, timeZone: melbourne)
+    let notices = queue.notices(since: nil, now: now, timeZone: sydney)
     #expect(notices.map(\.kind) == [.queueHeld, .held])
     #expect(notices.last?.text == "two is held: its microspace is full")
   }
@@ -416,9 +416,9 @@ private func resumeFixtureLines() throws -> [(dir: String, wire: String)] {
   @Test func aRejectedHoldWithoutAResetTimeSaysNoTime() {
     let entry = ResumeEntry(microspace: "m", stamp: "s", state: .held, reason: .rejected)
     let queue = ResumeSnapshot(state: .held, reason: .rejected, entries: [entry])
-    #expect(queue.queueNote(now: now, timeZone: melbourne) == "Held until the usage limit resets")
+    #expect(queue.queueNote(now: now, timeZone: sydney) == "Held until the usage limit resets")
     #expect(
-      queue.words(for: entry, now: now, timeZone: melbourne)
+      queue.words(for: entry, now: now, timeZone: sydney)
         == "Held until the usage limit resets. Start this one or Start all starts it now; Resume now won't.")
   }
 
@@ -430,19 +430,19 @@ private func resumeFixtureLines() throws -> [(dir: String, wire: String)] {
     }
     #expect(snapshot.resetsAt == nil)
     #expect(snapshot.reason == .rejected)
-    #expect(snapshot.queueNote(now: now, timeZone: melbourne) == "Held until the usage limit resets")
+    #expect(snapshot.queueNote(now: now, timeZone: sydney) == "Held until the usage limit resets")
   }
 
   @Test func aLoadHoldHoldsTheQueueAndStartAllWaitsForTheHeat() {
     let entry = ResumeEntry(microspace: "m", stamp: "s", state: .held, reason: .load)
     let queue = ResumeSnapshot(state: .held, reason: .load, entries: [entry])
-    #expect(queue.queueNote(now: now, timeZone: melbourne) == "Held while the machine is busy")
+    #expect(queue.queueNote(now: now, timeZone: sydney) == "Held while the machine is busy")
     #expect(queue.controls == ResumeControls(pause: false, resumeNow: false, skipAll: true))
     // Start this one overrides the heat; Start all would only wait, so it is off.
     #expect(!queue.controls.startAll)
     #expect(queue.controls(for: entry) == ResumeEntryControls(skip: true, startNow: true))
     #expect(
-      queue.words(for: entry, now: now, timeZone: melbourne)
+      queue.words(for: entry, now: now, timeZone: sydney)
         == "Held while the machine is busy. Start this one starts it now; Start all waits for it to cool; Resume now won't.")
   }
 
@@ -495,7 +495,7 @@ private func resumeFixtureLines() throws -> [(dir: String, wire: String)] {
   @Test func eachHoldNamesTheButtonsThatActOnIt() {
     func words(_ reason: ResumeHoldReason) -> String {
       let entry = ResumeEntry(microspace: "m", stamp: "s", state: .held, reason: reason)
-      return ResumeSnapshot(entries: [entry]).words(for: entry, now: now, timeZone: melbourne)
+      return ResumeSnapshot(entries: [entry]).words(for: entry, now: now, timeZone: sydney)
     }
     #expect(words(.age).contains("Start this one or Start all starts it; Resume now won't."))
     #expect(words(.load).contains("Start all waits for it to cool"))
@@ -504,7 +504,7 @@ private func resumeFixtureLines() throws -> [(dir: String, wire: String)] {
     #expect(words(.ask).contains("Resume now or Start all starts it"))
     let pacer = ResumeSnapshot(state: .held, reason: .pacer)
     #expect(
-      pacer.queueNote(now: now, timeZone: melbourne)
+      pacer.queueNote(now: now, timeZone: sydney)
         == "Held until the pacer frees a slot. Start this one starts an agent now.")
   }
 }

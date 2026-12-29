@@ -27,7 +27,7 @@ struct ProvidersRowTests {
   ) -> ProvidersRow {
     ProvidersRow(
       accounts: accounts, usage: usage, emergencyCount: count, emergencyProvider: provider,
-      now: now, timeZone: TimeZone(identifier: "Australia/Melbourne")!)
+      now: now, timeZone: TimeZone(identifier: "Australia/Sydney")!)
   }
 
   @Test func theActiveAccountAndItsLimitingWindow() {

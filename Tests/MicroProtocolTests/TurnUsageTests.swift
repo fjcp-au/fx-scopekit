@@ -26,46 +26,46 @@ struct TurnUsageTests {
   }
 
   @Test func theMenuStampAddsTheWeekday() {
-    let melbourne = TimeZone(identifier: "Australia/Melbourne")!
+    let sydney = TimeZone(identifier: "Australia/Sydney")!
     let perth = TimeZone(identifier: "Australia/Perth")!
     let date = Date(timeIntervalSince1970: 1_796_072_400)
-    #expect(TurnUsage.menuStamp(date, in: melbourne) == "2026-12-01 08:00:00+11:00 (Tue)")
+    #expect(TurnUsage.menuStamp(date, in: sydney) == "2026-12-01 08:00:00+11:00 (Tue)")
     #expect(TurnUsage.menuStamp(date, in: perth) == "2026-12-01 05:00:00+08:00 (Tue)")
     let sunday = Date(timeIntervalSince1970: 1_795_915_454)
     #expect(TurnUsage.menuStamp(sunday, in: perth) == "2026-11-29 09:24:14+08:00 (Sun)")
   }
 
   @Test func theMenuTitleIsTheStampAndTheHoverUnderIt() {
-    let melbourne = TimeZone(identifier: "Australia/Melbourne")!
+    let sydney = TimeZone(identifier: "Australia/Sydney")!
     let date = Date(timeIntervalSince1970: 1_796_072_400)
     let stamp = "2026-12-01 08:00:00+11:00 (Tue)"
-    #expect(TurnUsage.menuTitle(at: date, hover: nil, in: melbourne) == stamp)
-    #expect(TurnUsage.menuTitle(at: date, hover: "", in: melbourne) == stamp)
+    #expect(TurnUsage.menuTitle(at: date, hover: nil, in: sydney) == stamp)
+    #expect(TurnUsage.menuTitle(at: date, hover: "", in: sydney) == stamp)
     #expect(
-      TurnUsage.menuTitle(at: date, hover: "12k in · 789 out", in: melbourne)
+      TurnUsage.menuTitle(at: date, hover: "12k in · 789 out", in: sydney)
         == stamp + "\n12k in · 789 out")
     #expect(
-      TurnUsage.menuTitle(at: date, hover: TurnUsage.stamp(date, in: melbourne), in: melbourne)
+      TurnUsage.menuTitle(at: date, hover: TurnUsage.stamp(date, in: sydney), in: sydney)
         == stamp, "a hover that is only the time adds nothing")
-    let end = TurnUsage.stamp(date, in: melbourne)
+    let end = TurnUsage.stamp(date, in: sydney)
     #expect(
-      TurnUsage.menuTitle(at: date, hover: "12k in · 789 out · " + end, in: melbourne)
+      TurnUsage.menuTitle(at: date, hover: "12k in · 789 out · " + end, in: sydney)
         == stamp + "\n12k in · 789 out", "the usage line's end time is the stamp again: dropped")
     #expect(
       TurnUsage.menuTitle(
-        at: date.addingTimeInterval(0.4), hover: "789 out · " + end, in: melbourne)
+        at: date.addingTimeInterval(0.4), hover: "789 out · " + end, in: sydney)
         == "2026-12-01 08:00:00+11:00 (Tue)\n789 out", "the same second, to a fraction")
-    let later = TurnUsage.stamp(date.addingTimeInterval(5), in: melbourne)
+    let later = TurnUsage.stamp(date.addingTimeInterval(5), in: sydney)
     #expect(
-      TurnUsage.menuTitle(at: date, hover: "789 out · " + later, in: melbourne)
+      TurnUsage.menuTitle(at: date, hover: "789 out · " + later, in: sydney)
         == stamp + "\n789 out · " + later, "another second stays")
     #expect(
       TurnUsage.menuTitle(
         at: date, hover: "789 out · " + TurnUsage.stamp(date, in: TimeZone(identifier: "UTC")!),
-        in: melbourne) == stamp + "\n789 out", "the same instant in another zone is dropped")
-    #expect(TurnUsage.menuTitle(at: nil, hover: "5 out · " + end, in: melbourne) == "5 out · " + end)
-    #expect(TurnUsage.menuTitle(at: nil, hover: "5 out", in: melbourne) == "5 out")
-    #expect(TurnUsage.menuTitle(at: nil, hover: nil, in: melbourne) == nil)
+        in: sydney) == stamp + "\n789 out", "the same instant in another zone is dropped")
+    #expect(TurnUsage.menuTitle(at: nil, hover: "5 out · " + end, in: sydney) == "5 out · " + end)
+    #expect(TurnUsage.menuTitle(at: nil, hover: "5 out", in: sydney) == "5 out")
+    #expect(TurnUsage.menuTitle(at: nil, hover: nil, in: sydney) == nil)
   }
 
   @Test func theRateCountsOnlyTimedStreams() {
@@ -84,9 +84,9 @@ struct TurnUsageTests {
     #expect(turn(MicaUsage(output: 10)).tokensPerSecond == nil)
   }
 
-  /// 2026-11-09 06:15:42 UTC: 17:15:42 in Melbourne's summer.
+  /// 2026-11-09 06:15:42 UTC: 17:15:42 in Sydney's summer.
   private let end = Date(timeIntervalSince1970: 1_762_668_942)
-  private let melbourne = TimeZone(identifier: "Australia/Melbourne")!
+  private let sydney = TimeZone(identifier: "Australia/Sydney")!
 
   @Test func theEndIsLastAsALocalDateTimeWithItsOffset() {
     var usage = turn(
@@ -95,7 +95,7 @@ struct TurnUsageTests {
         ttftMS: 412),
       MicaUsage(input: 0, output: 0))
     usage.endedAt = end
-    usage.timeZone = melbourne
+    usage.timeZone = sydney
     #expect(
       usage.summary
         == "2 requests · 12k in (40 cached, 12 written) · 789 out · 384 tok/s · first token 0.4 s"
@@ -105,19 +105,19 @@ struct TurnUsageTests {
   @Test func theEndAloneOrWithAnyItemReadsTheSame() {
     var bare = TurnUsage()
     bare.endedAt = end
-    bare.timeZone = melbourne
+    bare.timeZone = sydney
     #expect(bare.summary == "2025-11-09 17:15:42+11:00")
     var out = turn(MicaUsage(output: 5))
     out.endedAt = end
-    out.timeZone = melbourne
+    out.timeZone = sydney
     #expect(out.summary == "5 out · 2025-11-09 17:15:42+11:00")
     #expect(turn(MicaUsage(output: 5)).summary == "5 out", "no end, no stamp")
   }
 
   @Test func theStampHasSecondsASpaceAndTheOffsetInForceThen() {
-    #expect(TurnUsage.stamp(end, in: melbourne) == "2025-11-09 17:15:42+11:00")
+    #expect(TurnUsage.stamp(end, in: sydney) == "2025-11-09 17:15:42+11:00")
     let winter = Date(timeIntervalSince1970: 1_750_000_000)  // 2025-06-15, AEST
-    #expect(TurnUsage.stamp(winter, in: melbourne).hasSuffix("+10:00"))
+    #expect(TurnUsage.stamp(winter, in: sydney).hasSuffix("+10:00"))
     let utc = TimeZone(identifier: "UTC")!
     #expect(TurnUsage.stamp(end, in: utc) == "2025-11-09 06:15:42+00:00", "never Z")
     let india = TimeZone(secondsFromGMT: 19_800)!
