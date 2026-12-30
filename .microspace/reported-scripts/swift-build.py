@@ -17,7 +17,7 @@
 #
 # when:        you need to build this repo's Swift targets and tests
 # timeout:     3000
-# stdout:      the queue's words first (exit 3 means waiting, nothing built; exit 4 means the queue failed, nothing built), then the command, exit code, error lines, and the tail of the output. on GitHub, the checkout, commit and run lines, then exit 0 for a passed run, 1 for a failed run with the tail of its failed-step log, 2 for a refusal (uncommitted or unpushed work, gh failing), 5 for a run still going or cancelled (run the tool again), 6 for an item sent back (GitHub or local: the run was stopped, nothing to rerun)
+# stdout:      the queue's words first (exit 3 means waiting, nothing built; exit 4 means the queue failed, nothing built), then the command, exit code, error lines, and the tail of the output. on GitHub, the checkout, commit and run lines, then exit 0 for a passed run, 1 for a failed run with the tail of its failed-step log, 2 for a refusal (uncommitted or unpushed work, gh failing), 5 for a run still going or cancelled (run the tool again), 6 for an item sent back (on GitHub or locally, the run was stopped, nothing to rerun)
 # ---
 
 """

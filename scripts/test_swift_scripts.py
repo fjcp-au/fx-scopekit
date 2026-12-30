@@ -175,7 +175,7 @@ def test_a_local_run_stops_when_its_item_is_sent_back(tmp_path: Path, monkeypatc
     started = time.monotonic()
     assert run.run() == _swift.SENT_BACK_EXIT
     assert time.monotonic() - started < 10
-    assert "item was sent back: build stopped, nothing to rerun" in capsys.readouterr().out
+    assert _swift.SENT_BACK_NOTE in capsys.readouterr().out
 
 
 def test_a_local_run_goes_on_while_its_item_is_not_sent_back(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
