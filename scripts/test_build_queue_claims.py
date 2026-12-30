@@ -277,14 +277,19 @@ def test_a_queue_claims_the_size_it_is_given(stub: Path) -> None:
 def test_sent_back_is_yes_only_for_a_plain_yes(stub: Path, monkeypatch: pytest.MonkeyPatch, said: str, code: str, expected: bool) -> None:
     monkeypatch.setenv("STUB_SENT_BACK", said)
     monkeypatch.setenv("STUB_CODE", code)
-    assert queue().is_sent_back(0.0) is expected
-    assert calls(stub)[0].startswith("sent-back --since ")
+    assert queue().is_sent_back("2026-12-30T14:00:00+11:00") is expected
+    assert calls(stub)[0] == "sent-back --since 2026-12-30T14:00:00+11:00"
+
+
+def test_sent_back_without_a_time_asks_with_no_since(stub: Path) -> None:
+    queue().is_sent_back(None)
+    assert calls(stub)[0] == "sent-back"
 
 
 def test_sent_back_is_no_without_a_build_queue(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv("MICA_BUILD_QUEUE", "")
     monkeypatch.setattr(_queue.shutil, "which", lambda name: None)
-    assert queue().is_sent_back(0.0) is False
+    assert queue().is_sent_back(None) is False
 
 
 def test_sent_back_is_no_when_the_tool_cannot_run(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
@@ -292,4 +297,4 @@ def test_sent_back_is_no_when_the_tool_cannot_run(tmp_path: Path, monkeypatch: p
     tool.write_text("#!/nonexistent/interpreter\n", encoding="utf-8")
     tool.chmod(0o755)
     monkeypatch.setenv("MICA_BUILD_QUEUE", str(tool))
-    assert queue().is_sent_back(0.0) is False
+    assert queue().is_sent_back(None) is False

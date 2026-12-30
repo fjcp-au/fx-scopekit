@@ -19,7 +19,9 @@ PASSED_EXIT:   int = 0
 FAILED_EXIT:   int = 1
 REFUSED_EXIT:  int = 2
 WAITING_EXIT:  int = 5
-SENT_BACK_EXIT: int = 6
+# the item was sent back (034137): the run is cancelled, nothing to rerun
+SENT_BACK_EXIT: int = 3
+SENT_BACK_NOTE: str = "item was sent back: run cancelled, nothing to rerun"
 REPO:          str = "fjcp-au/fx-scopekit"
 WORKFLOW:      str = "ci.yml"
 GH_COMMANDS:   frozenset[tuple[str, str]] = frozenset({("workflow", "run"), ("run", "list"), ("run", "view"), ("run", "download"), ("run", "cancel")})
@@ -28,15 +30,12 @@ LOG_TAIL:      int = 40
 FOUND_SECONDS: Seconds = 120
 WAIT_SECONDS:  Seconds = 2700
 POLL_SECONDS:  Seconds = 15
-RUN_FIELDS:    str = "databaseId,status,conclusion,url,headBranch,displayTitle"
+RUN_FIELDS:    str = "databaseId,status,conclusion,url,headBranch,displayTitle,createdAt"
 
 type Command = Callable[[list[str], Path], subprocess.CompletedProcess[str]]
 
 
 class RunRefused(Exception): ...
-
-
-class SentBack(Exception): ...
 
 
 def host_command(argv: list[str], cwd: Path) -> subprocess.CompletedProcess[str]:
@@ -50,7 +49,9 @@ class GitHubRun:
     sleep:   Callable[[Seconds], None] = time.sleep
     suite:   str | None = None
     tag:     str | None = None
-    sent_back: Callable[[float], bool] | None = None
+    # asked on each poll while waiting, with the run's own start time (a mark older than the run is not about it); a yes
+    # ends the wait and cancels the run (034137)
+    sent_back: Callable[[str | None], bool] = lambda since: False
 
     @classmethod
     def from_root(cls, root: Path) -> Self:
@@ -61,13 +62,17 @@ class GitHubRun:
             commit, branch = self.to_pushed_commit()
             print(f"checkout: {self.root}\ncommit: {commit} on {branch}")
             run = self.to_run(commit, branch)
+            # a found run counts as this tool's own on the checkout's branch; until build-queue names the run on the
+            # claim (032439), a found run on any other branch is left running
+            run = {**run, "started": bool(run.get("started")) or run.get("headBranch") == branch}
             print(f"run: {run['url']}")
             run = self.wait_for(run)
         except RunRefused as refusal:
             print(f"refused: {refusal}")
             return REFUSED_EXIT
-        except SentBack:
-            print("item was sent back: run cancelled, nothing to rerun")
+
+        if run.get("sent_back"):
+            print(SENT_BACK_NOTE)
             return SENT_BACK_EXIT
 
         if run["status"] != "completed":
@@ -131,7 +136,7 @@ class GitHubRun:
         while time.monotonic() < deadline:
             self.sleep(POLL_SECONDS)
             if found := self.find(commit):
-                return found
+                return {**found, "started": True}
         raise RunRefused(f"no run of {WORKFLOW} appeared for {commit[:7]} within {FOUND_SECONDS:.0f} s")
 
     def find(self, commit: str) -> dict[str, object] | None:
@@ -148,24 +153,28 @@ class GitHubRun:
 
     def wait_for(self, run: dict[str, object]) -> dict[str, object]:
         deadline = time.monotonic() + WAIT_SECONDS
-        since    = time.time()
+        started  = bool(run.get("started"))
 
         while run["status"] != "completed" and time.monotonic() < deadline:
             self.sleep(POLL_SECONDS)
-            if self.sent_back and self.sent_back(since):
-                self.to_cancelled(run)
-                raise SentBack
+            if self.sent_back(str(run["createdAt"]) if run.get("createdAt") else None):
+                return self.cancelled(run, started)
             run = json.loads(self.gh("run", "view", str(run["databaseId"]), "--json", RUN_FIELDS))
         return run
 
-    def to_cancelled(self, run: dict[str, object]) -> None:
+    def cancelled(self, run: dict[str, object], started: bool) -> dict[str, object]:
         """
-        A cancel that fails is said, and the run ends on its own, as before
+        The run, cancelled on GitHub as its item was sent back; a cancel that fails is said, and the run ends on its own.
+        A run this tool did not start is cancelled only on the checkout's own branch (marked started by execute)
         """
+        if not started:
+            print(f"the run {run['url']} was not started by this tool, nor on this checkout's branch: left running")
+            return {**run, "sent_back": True}
         try:
             self.gh("run", "cancel", str(run["databaseId"]))
         except RunRefused as refusal:
-            print(f"could not cancel the run: {refusal}")
+            print(f"the run could not be cancelled, it ends on its own: {refusal}")
+        return {**run, "sent_back": True}
 
     def to_failure_log(self, run: dict[str, object]) -> str:
         lines = self.gh("run", "view", str(run["databaseId"]), "--log-failed", check=False).splitlines()

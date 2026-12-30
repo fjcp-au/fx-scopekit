@@ -12,7 +12,6 @@ import subprocess
 import sys
 from collections.abc import Callable
 from dataclasses     import dataclass
-from datetime        import datetime
 from pathlib         import Path
 from typing          import Self
 
@@ -102,17 +101,17 @@ class BuildQueue:
         except (OSError, subprocess.TimeoutExpired) as error:
             print(f"could not free the build claim: {error}")
 
-    def is_sent_back(self, since: float) -> bool:
+    def is_sent_back(self, since: str | None) -> bool:
         """
-        Whether the caller's item was sent back after `since` (a clock time): build-queue holds the mark's path and format, and the item comes from MICA_AGENT. An answer that is not a plain yes is no, so a failing queue never cancels a run
+        Whether the caller's item was sent back after `since` (an ISO time, none for any mark): build-queue holds the mark's path and format, and the item comes from MICA_AGENT. An answer that is not a plain yes is no, so a failing queue never cancels a run
         """
         if self.tool is None:
             return False
 
-        stamp = datetime.fromtimestamp(since).astimezone().isoformat(timespec="seconds")
+        stamp = ["--since", since] if since else []
 
         try:
-            done = self._run("sent-back", "--since", stamp)
+            done = self._run("sent-back", *stamp)
         except (OSError, subprocess.TimeoutExpired):
             return False
         return done.returncode == 0 and done.stdout.strip().lower().startswith(SENT_BACK_YES)

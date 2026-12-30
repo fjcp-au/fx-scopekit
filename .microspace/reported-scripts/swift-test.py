@@ -24,7 +24,7 @@
 #
 # when:        you need to run this repo's Swift tests, all or filtered
 # timeout:     3000
-# stdout:      the queue's words first (exit 3 means waiting, nothing tested; exit 4 means the queue failed, nothing tested), then the command, exit code, failure lines, and the tail of the output. on GitHub, the checkout, commit and run lines, then exit 0 for a passed run, 1 for a failed run with the tail of its failed-step log, 2 for a refusal (uncommitted or unpushed work, a filter or skip-build, gh failing), 5 for a run still going or cancelled (run the tool again), 6 for an item sent back (its run was cancelled, nothing to rerun)
+# stdout:      the queue's words first (exit 3 means waiting, nothing tested; exit 4 means the queue failed, nothing tested), then the command, exit code, failure lines, and the tail of the output. on GitHub, the checkout, commit and run lines, then exit 0 for a passed run, 1 for a failed run with the tail of its failed-step log, 2 for a refusal (uncommitted or unpushed work, a filter or skip-build, gh failing), 5 for a run still going or cancelled (run the tool again), 3 for an item sent back (its run was cancelled, nothing to rerun)
 # ---
 
 """

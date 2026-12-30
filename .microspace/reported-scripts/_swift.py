@@ -12,6 +12,7 @@ import sys
 import threading
 import time
 from dataclasses import dataclass, replace
+from datetime    import datetime
 from enum        import Enum
 from collections.abc import Callable
 from pathlib     import Path
@@ -66,7 +67,7 @@ class SwiftRun:
     extra:      tuple[str, ...]
     item:       str = "none"
     priority:   str = "medium"
-    sent_back:  Callable[[float], bool] | None = None
+    sent_back:  Callable[[str | None], bool] | None = None
 
     @classmethod
     def from_environment(cls, subcommand: str, extra: tuple[str, ...], item: str = "none", priority: str = "medium",
@@ -134,7 +135,7 @@ class SwiftRun:
         kept: list[str] = []
         done    = threading.Event()
         stopped = threading.Event()
-        since   = time.time()
+        since   = datetime.now().astimezone().isoformat(timespec="seconds")
 
         def watch() -> None:
             while not done.wait(POLL_SECONDS):
