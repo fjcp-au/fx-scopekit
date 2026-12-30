@@ -205,7 +205,12 @@ How the package is built. What the libraries are for is the functional design (`
     - **By default** they wait for the `ci.yml` run on GitHub for the pushed commit (`_github.py`)
         - it finds the run or starts it with `gh workflow run`, polls to a cap, and prints the end of a failed run's log
         - exit 5 means still running
-        - exit 3 means the item was sent back (034136, `_github.py` is the same file as macs's): every poll it asks `build-queue sent-back --since` the run's start, and on yes cancels a run it started or found on its own branch with `gh run cancel`; a local run ends SwiftPM and then frees its slot
+        - exit 6 means the item was sent back (034136), on GitHub and locally
+            - every poll asks `build-queue sent-back --since` the run's start (`createdAt`); a local run's start is the tool's own
+            - on yes, a GitHub run it started, or found on its own branch, is cancelled with `gh run cancel`
+            - a local run ends SwiftPM (terminate, then kill after the grace) and then frees its claim, a hand claim too
+            - GitHub mode holds no claim, so the design's run id on the claim does not apply
+            - `_github.py` is the same file as macs's, apart from the repo name
         - it refuses uncommitted or unpushed work, and a `filter` or `skip-build`
         - `gh` gives way to `ci-run` once that exists
     - **`gh` runs with no y/N** (the human's ruling, on these conditions)

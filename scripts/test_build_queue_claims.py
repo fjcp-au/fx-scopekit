@@ -145,6 +145,17 @@ def test_a_hand_claim_is_used_and_left_held(stub: Path, monkeypatch: pytest.Monk
     assert "your hand claim" in capsys.readouterr().out
 
 
+def test_a_hand_claim_is_freed_when_the_item_was_sent_back(stub: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("STUB_CLAIM", _queue.GO_BY_HAND)
+    assert _queue.run_in_queue(queue(), lambda: 6) == 6
+    assert "free" in calls(stub)
+
+
+def test_a_first_line_that_is_not_exactly_yes_is_no(stub: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("STUB_SENT_BACK", "yesterday")
+    assert queue().is_sent_back(None) is False
+
+
 def test_a_plain_go_is_not_a_hand_claim(stub: Path) -> None:
     assert queue().claim().outcome == _queue.GO
 

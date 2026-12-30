@@ -20,7 +20,8 @@ FAILED_EXIT:   int = 1
 REFUSED_EXIT:  int = 2
 WAITING_EXIT:  int = 5
 # the item was sent back (034137): the run is cancelled, nothing to rerun
-SENT_BACK_EXIT: int = 3
+# a byte copy of scopekit's, so it can't import _build_slot; a test keeps the two equal. 6 in every tool (3 is the wait limit)
+SENT_BACK_EXIT: int = 6
 SENT_BACK_NOTE: str = "item was sent back: run cancelled, nothing to rerun"
 REPO:          str = "fjcp-au/fx-scopekit"
 WORKFLOW:      str = "ci.yml"

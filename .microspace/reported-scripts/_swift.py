@@ -20,7 +20,7 @@ from typing      import Self, TextIO
 
 from _buildqueue import HEAVY, LIGHT, BuildQueue, run_in_queue
 from _checkout   import CheckoutError, CheckoutRule
-from _github     import POLL_SECONDS, REFUSED_EXIT, SENT_BACK_EXIT, GitHubRun
+from _github     import POLL_SECONDS, REFUSED_EXIT, SENT_BACK_EXIT, SENT_BACK_NOTE, GitHubRun
 
 type LineCount = int
 
@@ -122,7 +122,7 @@ class SwiftRun:
         lines = output.splitlines()
         print("\n".join(self.to_summary(returncode, lines)))
         if returncode == SENT_BACK_EXIT:
-            print("item was sent back: build stopped, nothing to rerun")
+            print(SENT_BACK_NOTE)
         return returncode
 
     def run_swift(self, log: TextIO) -> tuple[int, str]:
@@ -141,7 +141,7 @@ class SwiftRun:
             while not done.wait(POLL_SECONDS):
                 if self.sent_back and self.sent_back(since):
                     stopped.set()
-                    proc.terminate()
+                    _end(proc)
                     return
 
         def take(chunk: bytes, final: bool = False) -> None:

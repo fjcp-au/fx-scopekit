@@ -182,3 +182,12 @@ def test_a_local_run_goes_on_while_its_item_is_not_sent_back(tmp_path: Path, mon
     monkeypatch.setattr(_swift, "POLL_SECONDS", 0.05)
     run = make_script_run(tmp_path, monkeypatch, "import time; time.sleep(0.3)")
     assert _swift.replace(run, sent_back=lambda since: False).run() == 0
+
+
+def test_a_local_run_that_ignores_terminate_is_killed_on_a_send_back(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(_swift, "POLL_SECONDS", 0.05)
+    code    = "import signal, time; signal.signal(signal.SIGTERM, signal.SIG_IGN); print('up', flush=True); time.sleep(60)"
+    run     = _swift.replace(make_script_run(tmp_path, monkeypatch, code), sent_back=lambda since: True)
+    started = time.monotonic()
+    assert run.run() == _swift.SENT_BACK_EXIT == 6
+    assert time.monotonic() - started < 10

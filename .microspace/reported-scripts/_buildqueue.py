@@ -15,6 +15,8 @@ from dataclasses     import dataclass
 from pathlib         import Path
 from typing          import Self
 
+from _github         import SENT_BACK_EXIT
+
 type Item = str
 
 QUEUE_TIMEOUT = 60
@@ -114,7 +116,7 @@ class BuildQueue:
             done = self._run("sent-back", *stamp)
         except (OSError, subprocess.TimeoutExpired):
             return False
-        return done.returncode == 0 and done.stdout.strip().lower().startswith(SENT_BACK_YES)
+        return done.returncode == 0 and (done.stdout.strip().splitlines() or [""])[0].strip() == SENT_BACK_YES
 
     def _run(self, command: str, *extra: str) -> subprocess.CompletedProcess[str]:
         argv = [str(self.tool), "--command", command, *extra]
@@ -123,7 +125,7 @@ class BuildQueue:
 
 def run_in_queue(queue: BuildQueue, work: Callable[[], int]) -> int:
     """
-    Claim, work, and free on every way out (return, error, SIGTERM, SIGINT); a hand claim is used and left held, a waiting one ends the run at once
+    Claim, work, and free on every way out (return, error, SIGTERM, SIGINT); a hand claim is used and left held (but freed when the item was sent back), a waiting one ends the run at once
     """
     claimed = queue.claim()
 
@@ -139,13 +141,16 @@ def run_in_queue(queue: BuildQueue, work: Callable[[], int]) -> int:
 
     previous = {each: signal.signal(each, _raise_exit) for each in (signal.SIGTERM, signal.SIGINT)}
 
+    result = FAILED_EXIT
+
     try:
-        return work()
+        result = work()
+        return result
     finally:
         for each, handler in previous.items():
             signal.signal(each, handler)
 
-        if claimed.outcome != HAND:
+        if claimed.outcome != HAND or result == SENT_BACK_EXIT:
             queue.free()
 
 
