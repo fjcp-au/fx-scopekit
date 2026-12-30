@@ -165,3 +165,20 @@ def test_swift_build_builds_the_tests_too(monkeypatch: pytest.MonkeyPatch) -> No
     monkeypatch.setattr(sys, "argv", ["swift-build", "--item", "051737", "--local", "true"])
     assert load_main("swift-build")() == 0
     assert seen == [("build", "--build-tests")]
+
+
+def test_a_local_run_stops_when_its_item_is_sent_back(tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
+                                                      capsys: pytest.CaptureFixture[str]) -> None:
+    monkeypatch.setattr(_swift, "POLL_SECONDS", 0.05)
+    run     = make_script_run(tmp_path, monkeypatch, "import time; print('started', flush=True); time.sleep(60)")
+    run     = _swift.replace(run, sent_back=lambda since: True)
+    started = time.monotonic()
+    assert run.run() == _swift.SENT_BACK_EXIT
+    assert time.monotonic() - started < 10
+    assert "item was sent back: build stopped, nothing to rerun" in capsys.readouterr().out
+
+
+def test_a_local_run_goes_on_while_its_item_is_not_sent_back(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(_swift, "POLL_SECONDS", 0.05)
+    run = make_script_run(tmp_path, monkeypatch, "import time; time.sleep(0.3)")
+    assert _swift.replace(run, sent_back=lambda since: False).run() == 0

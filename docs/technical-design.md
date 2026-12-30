@@ -205,11 +205,12 @@ How the package is built. What the libraries are for is the functional design (`
     - **By default** they wait for the `ci.yml` run on GitHub for the pushed commit (`_github.py`)
         - it finds the run or starts it with `gh workflow run`, polls to a cap, and prints the end of a failed run's log
         - exit 5 means still running
+        - exit 6 means the item was sent back (034136): every poll it asks `build-queue sent-back`, and on yes cancels its run with `gh run cancel`; a local run ends SwiftPM and then frees its slot
         - it refuses uncommitted or unpushed work, and a `filter` or `skip-build`
         - `gh` gives way to `ci-run` once that exists
     - **`gh` runs with no y/N** (the human's ruling, on these conditions)
         - the repo `fjcp-au/fx-scopekit` and the workflow `ci.yml` are fixed in `_github.py`, and every `gh` call carries `--repo`
-        - only `workflow run`, `run list`, `run view` and `run download` are allowed, with a short list of flags
+        - only `workflow run`, `run list`, `run view`, `run download` and `run cancel` are allowed, with a short list of flags
         - the scripts take no repo, workflow or `gh` argument from the caller
         - `ci.yml` stays `workflow_dispatch` only
     - **`--runner`** is for a workflow step that wants it (`ci.yml` runs `swift` directly, 094501): no slot, refused unless `GITHUB_ACTIONS` is true; it is off the front matter (131309), so no tool call sets it

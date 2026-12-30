@@ -33,6 +33,7 @@ if os.environ.get("STUB_ENVLOG"):
 if os.environ.get("STUB_SLEEP") == command:
     time.sleep(5)
 match command:
+    case "sent-back": print(os.environ.get("STUB_SENT_BACK", "no")); sys.exit(int(os.environ.get("STUB_CODE", "0")))
     case "claim": print(os.environ.get("STUB_CLAIM", "go")); sys.exit(int(os.environ.get("STUB_CODE", "0")))
 """
 
@@ -270,3 +271,25 @@ def test_a_test_run_claims_one_slot(stub: Path, tmp_path: Path) -> None:
 def test_a_queue_claims_the_size_it_is_given(stub: Path) -> None:
     _queue.run_in_queue(_queue.BuildQueue.from_environment("073428", "high", "", _queue.LIGHT), lambda: 0)
     assert calls(stub)[0].startswith("claim --item 073428 --size 1 --priority high")
+
+
+@pytest.mark.parametrize(("said", "code", "expected"), [("yes", "0", True), ("no", "0", False), ("yes", "1", False), ("", "0", False)])
+def test_sent_back_is_yes_only_for_a_plain_yes(stub: Path, monkeypatch: pytest.MonkeyPatch, said: str, code: str, expected: bool) -> None:
+    monkeypatch.setenv("STUB_SENT_BACK", said)
+    monkeypatch.setenv("STUB_CODE", code)
+    assert queue().is_sent_back(0.0) is expected
+    assert calls(stub)[0].startswith("sent-back --since ")
+
+
+def test_sent_back_is_no_without_a_build_queue(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("MICA_BUILD_QUEUE", "")
+    monkeypatch.setattr(_queue.shutil, "which", lambda name: None)
+    assert queue().is_sent_back(0.0) is False
+
+
+def test_sent_back_is_no_when_the_tool_cannot_run(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    tool = tmp_path / "build-queue.py"
+    tool.write_text("#!/nonexistent/interpreter\n", encoding="utf-8")
+    tool.chmod(0o755)
+    monkeypatch.setenv("MICA_BUILD_QUEUE", str(tool))
+    assert queue().is_sent_back(0.0) is False

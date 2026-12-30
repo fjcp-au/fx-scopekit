@@ -289,3 +289,25 @@ def test_a_run_downloads_into_the_folder(tmp_path: Path) -> None:
 @pytest.mark.parametrize("name", ["swift-test", "swift-build"])
 def test_the_front_matter_lists_no_runner(name: str) -> None:
     assert "name:        runner" not in (SCRIPTS / f"{name}.py").read_text(encoding="utf-8")
+
+
+def test_a_sent_back_item_cancels_its_waiting_run_and_exits_6(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    host = FakeHost(run_list=[[BUSY]], run_view=BUSY, run_cancel=(0, ""))
+    run  = _github.GitHubRun(root=tmp_path, command=host, sleep=lambda seconds: None, sent_back=lambda since: True)
+    assert run.execute() == _github.SENT_BACK_EXIT == 6
+    assert ["gh", "run", "cancel", "7", "--repo", "fjcp-au/fx-scopekit"] in host.calls
+    assert "item was sent back: run cancelled, nothing to rerun" in capsys.readouterr().out
+
+
+def test_a_run_is_left_alone_while_its_item_is_not_sent_back(tmp_path: Path) -> None:
+    host = FakeHost(run_list=[[BUSY]], run_view=[BUSY, DONE], run_cancel=(0, ""))
+    run  = _github.GitHubRun(root=tmp_path, command=host, sleep=lambda seconds: None, sent_back=lambda since: False)
+    assert run.execute() == 0
+    assert not host.ran("run", "cancel")
+
+
+def test_a_cancel_that_fails_is_said_and_the_exit_is_still_6(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    host = FakeHost(run_list=[[BUSY]], run_view=BUSY, run_cancel=(1, "no network"))
+    run  = _github.GitHubRun(root=tmp_path, command=host, sleep=lambda seconds: None, sent_back=lambda since: True)
+    assert run.execute() == 6
+    assert "could not cancel the run" in capsys.readouterr().out

@@ -9,8 +9,9 @@ import os
 import selectors
 import subprocess
 import sys
+import threading
 import time
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from enum        import Enum
 from collections.abc import Callable
 from pathlib     import Path
@@ -18,7 +19,7 @@ from typing      import Self, TextIO
 
 from _buildqueue import HEAVY, LIGHT, BuildQueue, run_in_queue
 from _checkout   import CheckoutError, CheckoutRule
-from _github     import REFUSED_EXIT, GitHubRun
+from _github     import POLL_SECONDS, REFUSED_EXIT, SENT_BACK_EXIT, GitHubRun
 
 type LineCount = int
 
@@ -65,6 +66,7 @@ class SwiftRun:
     extra:      tuple[str, ...]
     item:       str = "none"
     priority:   str = "medium"
+    sent_back:  Callable[[float], bool] | None = None
 
     @classmethod
     def from_environment(cls, subcommand: str, extra: tuple[str, ...], item: str = "none", priority: str = "medium",
@@ -91,7 +93,7 @@ class SwiftRun:
         """
         match mode:
             case Mode.GITHUB:
-                return GitHubRun.from_root(self.root).execute()
+                return replace(GitHubRun.from_root(self.root), sent_back=BuildQueue.from_environment(self.item, self.priority).is_sent_back).execute()
             case Mode.LOCAL:
                 return self.execute()
             case Mode.RUNNER if os.environ.get("GITHUB_ACTIONS") == "true":
@@ -101,7 +103,8 @@ class SwiftRun:
                 return REFUSED_EXIT
 
     def execute(self) -> int:
-        return run_in_queue(BuildQueue.from_environment(self.item, self.priority, f"swift {self.subcommand}", self.to_size()), self.run)
+        queue = BuildQueue.from_environment(self.item, self.priority, f"swift {self.subcommand}", self.to_size())
+        return run_in_queue(queue, replace(self, sent_back=queue.is_sent_back).run)
 
     def to_size(self) -> str:
         return LIGHT if self.subcommand == "test" else HEAVY
@@ -117,6 +120,8 @@ class SwiftRun:
 
         lines = output.splitlines()
         print("\n".join(self.to_summary(returncode, lines)))
+        if returncode == SENT_BACK_EXIT:
+            print("item was sent back: build stopped, nothing to rerun")
         return returncode
 
     def run_swift(self, log: TextIO) -> tuple[int, str]:
@@ -127,6 +132,16 @@ class SwiftRun:
         proc    = subprocess.Popen(self.to_argv(), cwd=self.root, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, bufsize=0)
         decoder = codecs.getincrementaldecoder("utf-8")(errors="replace")
         kept: list[str] = []
+        done    = threading.Event()
+        stopped = threading.Event()
+        since   = time.time()
+
+        def watch() -> None:
+            while not done.wait(POLL_SECONDS):
+                if self.sent_back and self.sent_back(since):
+                    stopped.set()
+                    proc.terminate()
+                    return
 
         def take(chunk: bytes, final: bool = False) -> None:
             if text := decoder.decode(chunk, final):
@@ -134,17 +149,23 @@ class SwiftRun:
                 log.write(text)
                 log.flush()
 
+        watcher = threading.Thread(target=watch, daemon=True)
+        watcher.start()
+
         try:
             while chunk := proc.stdout.read(READ_BYTES):
                 take(chunk)
             take(b"", final=True)
             proc.wait()
         except BaseException:
+            done.set()
             _end(proc)
             _drain(proc, take)
             print("\n".join("".join(kept).splitlines()[-TAIL_LINES:]), flush=True)
             raise
-        return proc.returncode, "".join(kept)
+        finally:
+            done.set()
+        return (SENT_BACK_EXIT if stopped.is_set() else proc.returncode), "".join(kept)
 
     def to_summary(self, returncode: int, lines: list[str]) -> list[str]:
         summary = [f"checkout: {self.root}", f"$ {' '.join(self.to_argv())}", f"exit code: {returncode}"]

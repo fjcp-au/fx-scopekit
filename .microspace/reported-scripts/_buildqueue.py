@@ -12,6 +12,7 @@ import subprocess
 import sys
 from collections.abc import Callable
 from dataclasses     import dataclass
+from datetime        import datetime
 from pathlib         import Path
 from typing          import Self
 
@@ -27,6 +28,7 @@ FAILED_EXIT   = 4
 GO_PREFIX     = "go"
 GO_BY_HAND    = "go (your hand claim)"
 WAITING_WORD  = "waiting"
+SENT_BACK_YES = "yes"
 OTHER_ITEM    = re.compile(r"^you already hold a claim for item \S+: ")
 
 type Outcome = str
@@ -99,6 +101,21 @@ class BuildQueue:
             self._run("free")
         except (OSError, subprocess.TimeoutExpired) as error:
             print(f"could not free the build claim: {error}")
+
+    def is_sent_back(self, since: float) -> bool:
+        """
+        Whether the caller's item was sent back after `since` (a clock time): build-queue holds the mark's path and format, and the item comes from MICA_AGENT. An answer that is not a plain yes is no, so a failing queue never cancels a run
+        """
+        if self.tool is None:
+            return False
+
+        stamp = datetime.fromtimestamp(since).astimezone().isoformat(timespec="seconds")
+
+        try:
+            done = self._run("sent-back", "--since", stamp)
+        except (OSError, subprocess.TimeoutExpired):
+            return False
+        return done.returncode == 0 and done.stdout.strip().lower().startswith(SENT_BACK_YES)
 
     def _run(self, command: str, *extra: str) -> subprocess.CompletedProcess[str]:
         argv = [str(self.tool), "--command", command, *extra]
